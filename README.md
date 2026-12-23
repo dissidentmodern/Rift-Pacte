@@ -1,4 +1,4 @@
-# Compagnon Riftbound
+# Rift Pacte
 
 Bibliothèque de cartes Riftbound avec recherche et filtres, pour PC, tablette et téléphone.
 
@@ -9,4 +9,4 @@ Prototype. Les données et images actuelles viennent de sources communautaires e
 - `i/` : les images, par paquets de 18
 - `sw.js` : fonctionnement hors ligne
 
-Compagnon Riftbound was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.
+Rift Pacte was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.
