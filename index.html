@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Compagnon Riftbound</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Base de cartes Riftbound avec recherche et filtres. Projet de fan non officiel.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17191d">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17191d);--ink:light-dark(#17191d,#f1f2f4);--soft:light-dark(#5a606b,#a3a9b4);--panel:light-dark(#f0f1f3,#22252b);--line:light-dark(#c9ccd2,#3b3f48);--on:light-dark(#17191d,#f1f2f4);--onink:light-dark(#fff,#17191d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid #3a8fd8;outline-offset:2px}
+h1{font-size:20px;margin:0}
+.g{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+
+.top{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:12px}
+.doms{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
+.doms button{border-radius:10px;background:var(--panel);display:grid;justify-items:center;align-content:center;gap:2px;padding:8px 0;font-size:13px;min-height:68px;border:2px solid transparent}
+.doms img,.doms i{width:32px;height:32px}
+.doms i{border-radius:50%;background:#8b919c;width:24px;height:24px;margin:4px}
+.doms [aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--ink)}
+.doms [aria-pressed=true] img{filter:brightness(0) invert(1)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border-radius:10px;margin-top:8px;padding:3px}
+.seg button{border-radius:8px;font-size:14px;min-height:40px}
+.seg [aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:600}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:8px}
+.row input{flex:1;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 14px}
+.solid{background:var(--on);color:var(--onink);border-radius:10px;padding:0 16px;font-weight:600}
+.info{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:14px}
+.info b{white-space:nowrap}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+.chips button{flex:none;min-height:36px;background:var(--panel);border-radius:18px;padding:0 12px;font-size:13px}
+.chips button::after{content:" ×"}
+
+.wrap{display:block}
+#list{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:10px;padding-top:12px;padding-bottom:24px}
+#list button{padding:0;text-align:left;display:block;align-self:start}
+.im{display:grid;place-items:center;aspect-ratio:744/1039;border-radius:5% / 3.6%;background:var(--panel);overflow:hidden}
+.im img{width:100%;height:100%;object-fit:contain;display:block}
+.im p{margin:0;padding:8px;font-size:13px;text-align:center;color:var(--soft)}
+#list span{display:block;font-size:13px;line-height:1.25;padding:5px 2px 0}
+.none{padding:40px 0;text-align:center;color:var(--soft)}
+
+#side{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column}
+#side.open{display:flex}
+.sh{display:flex;justify-content:space-between;align-items:center;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sb{overflow-y:auto;flex:1;padding-bottom:20px;overscroll-behavior:contain}
+.sf{display:flex;gap:8px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.sf button{flex:1;border-radius:10px;background:var(--panel)}.sf .solid{background:var(--on)}
+.sb h2{font-size:15px;margin:20px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border-radius:8px;background:var(--panel);padding:0 11px;font-size:14px}
+.opts small{color:var(--soft);font-size:13px;margin-left:4px}
+.opts [aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:600}.opts [aria-pressed=true] small{color:inherit}
+.opts .z{opacity:.45}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px}.ck input{width:20px;height:20px;flex:none}
+.rg{margin:0 0 10px}.rg div:first-child{display:flex;justify-content:space-between;font-size:14px}
+.tr{position:relative;height:44px}
+.tr::before{content:"";position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:var(--line)}
+.tr input{position:absolute;inset:0;width:100%;height:44px;margin:0;appearance:none;background:none;pointer-events:none}
+.tr input::-webkit-slider-thumb{appearance:none;pointer-events:auto;width:28px;height:28px;border-radius:50%;background:var(--on);border:3px solid var(--bg)}
+.tr input::-moz-range-thumb{pointer-events:auto;width:24px;height:24px;border-radius:50%;background:var(--on);border:3px solid var(--bg)}
+.sb select{width:100%;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 10px}
+
+#card{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink)}
+.cd{max-width:520px;margin:auto;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.cn{display:flex;gap:8px;margin-bottom:10px}.cn button{flex:1;background:var(--panel);border-radius:10px}
+.cd .im{background:none;border-radius:16px;max-height:74vh;margin:auto}.cd .im.l{aspect-ratio:1039/744}
+.cd h2{margin:14px 0 2px;font-size:22px;line-height:1.15}.cd p{margin:4px 0}.cd .m{color:var(--soft);font-size:14px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+summary::before{content:"+";width:20px}details[open] summary::before{content:"−"}
+footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;padding-bottom:calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+
+@media(max-width:420px){.doms{gap:4px}.doms button{font-size:12px}}
+@media(min-width:600px){#list{--n:4}}
+@media(min-width:960px){
+ .doms{max-width:760px}.seg{max-width:420px}
+ .wrap{display:grid;grid-template-columns:340px minmax(0,1fr)}
+ #side{position:sticky;top:0;height:100vh;display:flex;border-right:1px solid var(--line);z-index:1}
+ #fb,#sx,#ok{display:none}
+}
+@media(min-width:1300px){#list{--n:6}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside id="side" aria-label="Filtres">
+  <div class="sh g"><b>Filtres</b><button id="sx">Fermer</button></div>
+  <div class="sb g" id="sb"></div>
+  <div class="sf g"><button id="clr">Tout effacer</button><button class="solid" id="ok"></button></div>
+</aside>
+<main>
+  <header class="top g">
+    <h1>Compagnon Riftbound</h1>
+    <div class="doms" id="doms"></div>
+    <div class="seg" id="seg"><button data-m="play">Jouables avec</button><button data-m="any">Contient au moins une</button></div>
+  </header>
+  <div class="bar g">
+    <div class="row"><input id="q" type="search" placeholder="Nom, texte, tag ou code" aria-label="Rechercher une carte" autocomplete="off"><button class="solid" id="fb">Filtres</button></div>
+    <div class="info"><b id="cnt" aria-live="polite"></b><div class="chips" id="chips"></div></div>
+  </div>
+  <div id="list" class="g"></div>
+  <div id="end"></div>
+  <footer class="g">
+    <p>Données : galerie officielle de Riot, relevée le <span id="date"></span>. Images : Piltover Archive. La légalité et les prix ne sont pas inclus.</p>
+    <p>Projet de fan non officiel, gratuit, ni approuvé ni sponsorisé par Riot Games.</p>
+    <p lang="en">Compagnon Riftbound was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
+    <p><a href="legal.html">Conditions d'utilisation et confidentialité</a> · <a href="legal.html#en" lang="en">Terms and privacy</a></p>
+  </footer>
+</main>
+</div>
+<dialog id="card" aria-label="Carte"></dialog>
+<script src="logos.js"></script>
+<script src="cards.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const flat = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’]/g, "'");
+const DOM = { Fury: "#b81c28", Calm: "#0f7d53", Mind: "#1f6b8c", Body: "#b85a06", Chaos: "#6A4890", Order: "#8a6e00", Colorless: "#5a606b" };
+const SETS = { RAD: "Radiance", VEN: "Vendetta", UNL: "Unleashed", SFD: "Spiritforged", OGN: "Origins", OGS: "Proving Grounds" };
+const uniq = (f, order) => { const v = [...new Set(CARDS.flatMap(f))].filter(Boolean); return order ? order.filter(x => v.includes(x)) : v.sort((a, b) => a.localeCompare(b)); };
+const title = c => c.n + (c.s ? ", " + c.s : "");
+const plain = t => t.replace(/:rb_energy_(\d+):/g, "($1)").replace(/:rb_might:/g, "Might").replace(/:rb_exhaust:/g, "(Exhaust)")
+  .replace(/:rb_rune_rainbow:/g, "(any rune)").replace(/:rb_rune_(\w)(\w*):/g, (m, a, b) => "(" + a.toUpperCase() + b + " rune)");
+for (const c of CARDS) c.find = flat([title(c), c.n + " " + (c.s || ""), c.code, c.tags.join(" "), plain(c.t).replace(/<[^>]+>/g, " ")].join(" "));
+
+// Groupes à cocher : [clé, titre, valeurs, lecture sur la carte]
+const GROUPS = [
+  ["type", "Type", uniq(c => c.type, ["Legend", "Unit", "Spell", "Gear", "Battlefield", "Rune", "Token"]), c => [c.type]],
+  ["kw", "Mots-clés", uniq(c => [...c.k, ...c.kc]), c => S.cite ? [...c.k, ...c.kc] : c.k],
+  ["sup", "Supertype", uniq(c => c.sup), c => [c.sup]],
+  ["set", "Extension", Object.keys(SETS), c => [c.set]],
+  ["rar", "Rareté", uniq(c => c.rar, ["Common", "Uncommon", "Rare", "Epic", "Showcase"]), c => [c.rar]],
+  ["pr", "Version", uniq(c => c.pr, ["Standard", "Alternate Art", "Overnumbered", "Signed", "Special"]), c => [c.pr]],
+];
+const RANGES = [["e", "Coût (Energy)"], ["p", "Power"], ["m", "Might"]].map(([k, t]) => [k, t, Math.max(...CARDS.map(c => c[k] ?? 0))]);
+const SELS = [["tag", "Tag", uniq(c => c.tags), c => c.tags], ["art", "Artiste", uniq(c => c.a), c => [c.a]]];
+
+const blank = pr => ({ dom: [], mode: "play", q: "", cite: false, sort: "e", tag: "", art: "", ...Object.fromEntries(GROUPS.map(g => [g[0], []])), ...Object.fromEntries(RANGES.map(r => [r[0], null])), pr });
+let S = blank(["Standard"]);
+try { const o = JSON.parse(localStorage.getItem("rb-filtres")); if (o) S = { ...S, ...o }; } catch (e) {}
+
+function test(c, skip) {
+  if (S.dom.length && skip !== "dom") {
+    if (!c.d.length) return false;
+    if (S.mode === "play" ? !c.d.every(x => S.dom.includes(x)) : !c.d.some(x => S.dom.includes(x))) return false;
+  }
+  for (const [k, , , get] of GROUPS) if (k !== skip && S[k].length && !get(c).some(x => S[k].includes(x))) return false;
+  for (const [k] of RANGES) if (S[k] && (c[k] == null || c[k] < S[k][0] || c[k] > S[k][1])) return false;
+  for (const [k, , , get] of SELS) if (S[k] && !get(c).includes(S[k])) return false;
+  return !words.length || words.every(w => c.find.includes(w));
+}
+let words = [], res = [], shown = 0;
+const SORTS = { e: ["Coût, puis nom", c => c.e ?? 99], n: ["Nom", () => 0], m: ["Might, puis nom", c => c.m ?? 99], x: ["Extension et numéro", null] };
+const so = Object.keys(SETS);
+const cmp = (a, b) => S.sort === "x" ? so.indexOf(a.set) - so.indexOf(b.set) || a.num - b.num || a.code.localeCompare(b.code)
+  : SORTS[S.sort][1](a) - SORTS[S.sort][1](b) || title(a).localeCompare(title(b)) || a.code.localeCompare(b.code);
+
+// Éléments fixes
+$("doms").innerHTML = Object.keys(DOM).map(d => `<button data-d="${d}" style="--c:${DOM[d]}">${LOGOS[d] ? `<img src="${LOGOS[d]}" alt="">` : "<i></i>"}${d === "Colorless" ? "Aucune" : d}</button>`).join("");
+$("doms").lastChild.setAttribute("aria-label", "Incolore");
+$("sb").innerHTML = `<h2>Trier par</h2><select id="sort">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join("")}</select>`
+  + GROUPS.slice(0, 1).map(grp).join("")
+  + `<h2>Stats</h2>` + RANGES.map(([k, t, max]) => `<div class="rg"><div><span>${t}</span><span id="v-${k}"></span></div><div class="tr"><input type="range" id="lo-${k}" min="0" max="${max}" aria-label="${t} minimum"><input type="range" id="hi-${k}" min="0" max="${max}" aria-label="${t} maximum"></div></div>`).join("")
+  + grp(GROUPS[1]) + `<label class="ck"><input type="checkbox" id="cite">Inclure les cartes qui citent seulement le mot-clé</label>`
+  + GROUPS.slice(2).map(grp).join("")
+  + SELS.map(([k, t, v]) => `<h2>${t}</h2><select id="s-${k}" aria-label="${t}"><option value="">Tous</option>${v.map(x => `<option>${esc(x)}</option>`).join("")}</select>`).join("");
+function grp([k, t, v]) { return `<h2>${t}</h2><div class="opts">${v.map(x => `<button data-k="${k}" data-v="${esc(x)}">${esc(SETS[x] || x)}<small></small></button>`).join("")}</div>`; }
+$("date").textContent = CARDS_DATE.split("-").reverse().join("/");
+
+// Les images sont rangées par paquets de 18 (i/00.json…) : on charge un paquet quand une de ses cartes approche de l'écran
+const byId = Object.fromEntries(CARDS.map(c => [c.id, c])), packs = {}, urls = {};
+const pack = z => packs[z] ||= fetch(`i/${String(z).padStart(2, "0")}.json`).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(o => {
+  for (const k in o) urls[k] = URL.createObjectURL(new Blob([Uint8Array.from(atob(o[k]), x => x.charCodeAt(0))], { type: "image/webp" }));
+}).catch(e => { delete packs[z]; throw e; });
+const img = c => c.z == null ? "<p>Image indisponible</p>" : urls[c.id] ? `<img src="${urls[c.id]}" alt="${esc(title(c))}">` : `<p data-p="${esc(c.id)}">Chargement…</p>`;
+const fill = p => { const c = byId[p.dataset.p]; pack(c.z).then(() => { if (p.isConnected) p.outerHTML = img(c); }, () => { p.textContent = "Image non chargée"; }); };
+const near = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { near.unobserve(e.target); fill(e.target); } }, { rootMargin: "500px" });
+addEventListener("claude:export", e => e.detail.setRows("#list", res.map(c => ({ Carte: title(c), Code: c.code, Type: c.type, Domaines: c.d.join(" + "), Coût: c.e ?? "" }))));
+
+function more() {
+  const part = res.slice(shown, shown + 60);
+  $("list").insertAdjacentHTML("beforeend", part.map((c, i) => `<button data-i="${shown + i}"><div class="im">${img(c, 360)}</div><span>${esc(title(c))}</span></button>`).join(""));
+  shown += part.length;
+  for (const p of $("list").querySelectorAll("[data-p]")) near.observe(p);
+}
+function draw() {
+  words = flat(S.q).split(/\s+/).filter(Boolean);
+  res = CARDS.filter(c => test(c)).sort(cmp); shown = 0;
+  near.disconnect(); $("list").innerHTML = res.length ? "" : `<p class="none" style="grid-column:1/-1">Aucune carte ne correspond. Retire un filtre ci-dessus.</p>`; more();
+  const n = res.length + (res.length > 1 ? " cartes" : " carte");
+  $("cnt").textContent = n; $("ok").textContent = "Voir " + n;
+  for (const b of $("doms").children) b.setAttribute("aria-pressed", S.dom.includes(b.dataset.d));
+  for (const b of $("seg").children) b.setAttribute("aria-pressed", S.mode === b.dataset.m);
+  $("seg").hidden = !S.dom.length;
+  for (const [k, , , get] of GROUPS) {
+    const n = {}; for (const c of CARDS) if (test(c, k)) for (const x of get(c)) n[x] = (n[x] || 0) + 1;
+    for (const b of document.querySelectorAll(`[data-k=${k}]`)) {
+      const v = b.dataset.v, on = S[k].includes(v); b.setAttribute("aria-pressed", on);
+      b.lastChild.textContent = " " + (n[v] || 0); b.classList.toggle("z", !n[v] && !on);
+    }
+  }
+  for (const [k, , max] of RANGES) { const [a, b] = S[k] || [0, max]; $("lo-" + k).value = a; $("hi-" + k).value = b; $("v-" + k).textContent = S[k] ? (a === b ? a : a + " à " + b) : "Tous"; }
+  for (const [k] of SELS) $("s-" + k).value = S[k];
+  $("sort").value = S.sort; $("cite").checked = S.cite; if ($("q").value !== S.q) $("q").value = S.q;
+  const ch = [];
+  for (const [k] of GROUPS) for (const v of S[k]) ch.push([k, v, SETS[v] || v]);
+  for (const [k, t] of RANGES) if (S[k]) ch.push([k, "", t.split(" ")[0] + " " + $("v-" + k).textContent]);
+  for (const [k] of SELS) if (S[k]) ch.push([k, "", S[k]]);
+  $("chips").innerHTML = ch.map(([k, v, t]) => `<button data-x="${k}" data-v="${esc(v)}" aria-label="Retirer ${esc(t)}">${esc(t)}</button>`).join("");
+  $("fb").textContent = ch.length ? `Filtres (${ch.length})` : "Filtres";
+  try { localStorage.setItem("rb-filtres", JSON.stringify(S)); } catch (e) {}
+}
+const go = () => { draw(); const y = document.querySelector(".top").offsetHeight; if (scrollY > y) scrollTo(0, y); };
+const flip = (a, v) => a.includes(v) ? a.filter(x => x !== v) : [...a, v];
+
+$("doms").onclick = e => { const b = e.target.closest("button"); if (b) { S.dom = flip(S.dom, b.dataset.d); go(); } };
+$("seg").onclick = e => { const b = e.target.closest("button"); if (b) { S.mode = b.dataset.m; go(); } };
+$("sb").onclick = e => { const b = e.target.closest("[data-k]"); if (b) { S[b.dataset.k] = flip(S[b.dataset.k], b.dataset.v); go(); } };
+$("chips").onclick = e => { const b = e.target.closest("button"); if (!b) return; const { x, v } = b.dataset; S[x] = v ? S[x].filter(y => y !== v) : RANGES.some(r => r[0] === x) ? null : ""; go(); };
+let tm; $("q").oninput = e => { S.q = e.target.value; clearTimeout(tm); tm = setTimeout(go, 150); };
+$("cite").onchange = e => { S.cite = e.target.checked; go(); };
+$("sort").onchange = e => { S.sort = e.target.value; go(); };
+for (const [k] of SELS) $("s-" + k).onchange = e => { S[k] = e.target.value; go(); };
+for (const [k, , max] of RANGES) for (const s of ["lo", "hi"]) $(s + "-" + k).oninput = () => {
+  let a = +$("lo-" + k).value, b = +$("hi-" + k).value;
+  if (a > b) s === "lo" ? b = a : a = b;
+  $("lo-" + k).style.zIndex = a > max / 2 ? 2 : 0;
+  S[k] = a === 0 && b === max ? null : [a, b]; go();
+};
+$("clr").onclick = () => { S = blank([]); go(); };
+
+// Panneau et fiche : le bouton Retour du téléphone les ferme
+let back = false;
+const push = () => { try { history.pushState({ o: 1 }, ""); back = true; } catch (e) { back = false; } };
+const shut = () => { $("side").classList.remove("open"); document.body.style.overflow = ""; if ($("card").open) $("card").close(); };
+const close = () => { if (back) { back = false; history.back(); } shut(); };
+addEventListener("popstate", () => { back = false; shut(); });
+$("fb").onclick = () => { $("side").classList.add("open"); document.body.style.overflow = "hidden"; push(); };
+$("sx").onclick = $("ok").onclick = close;
+$("card").addEventListener("cancel", e => { e.preventDefault(); close(); });
+
+let cur = 0;
+function show(i) {
+  cur = i; const c = res[i];
+  const st = [["Coût", c.e], ["Power", c.p], ["Might", c.mb || c.m]].filter(x => x[1] != null).map(x => x[0] + " " + x[1]).join(" · ");
+  const txt = plain(c.t).split(/<[^>]+>/).map(s => s.trim()).filter(Boolean).map(s => `<p>${s.replace(/&(?!\w+;|#)/g, "&amp;")}</p>`).join("");
+  $("card").innerHTML = `<div class="cd g"><div class="cn"><button data-g="-1" ${i ? "" : "disabled"}>Précédente</button><button data-g="0">Fermer</button><button data-g="1" ${i < res.length - 1 ? "" : "disabled"}>Suivante</button></div>
+  <div class="im ${c.l ? "l" : ""}">${img(c, 744)}</div><h2>${esc(title(c))}</h2>
+  <p>${esc([c.sup, c.type].filter(Boolean).join(" "))} · ${esc(c.d.join(" + ") || "Sans domaine")}${st ? " · " + st : ""}</p>
+  <p class="m">${esc([c.code, SETS[c.set], c.rar, c.pr].join(" · "))}</p><p class="m">${esc([c.tags.join(", "), "Illustration : " + c.a].filter(Boolean).join(" · "))}</p>
+  ${txt ? `<details><summary>Texte officiel</summary>${txt}</details>` : ""}</div>`;
+  const w = $("card").querySelector("[data-p]"); if (w) fill(w);
+  if (!$("card").open) { $("card").showModal(); push(); } $("card").scrollTop = 0;
+}
+$("list").onclick = e => { const b = e.target.closest("[data-i]"); if (b) show(+b.dataset.i); };
+$("card").onclick = e => { const b = e.target.closest("[data-g]"); if (b) +b.dataset.g ? show(cur + +b.dataset.g) : close(); };
+addEventListener("keydown", e => { if (!$("card").open) return; const n = cur + ({ ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0); if (n !== cur && res[n]) show(n); });
+
+new IntersectionObserver(e => { if (e[0].isIntersecting && shown < res.length) more(); }, { rootMargin: "1200px" }).observe($("end"));
+draw();
+if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
