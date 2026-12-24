@@ -201,6 +201,8 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 @media(min-width:960px){.pg{padding-top:18px}}
 .gros #zone .ti span{font-size:17px}
 .gros .cd{max-width:720px;font-size:19px}.gros .cd .im{max-height:none}.gros .cd .m{font-size:17px}.gros .cd h2{font-size:28px}
+/* Téléphone et tablette : même espace de 10 px entre toutes les rangées et tous les menus */
+@media(max-width:959px){.top{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:0}.doms,.lw{margin-top:10px}.bar{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px}#list{padding-top:10px}.row,.lw{gap:10px}}
 </style>
 </head>
 <body>
