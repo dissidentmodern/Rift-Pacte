@@ -104,27 +104,21 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 .pop{padding:2px 0 16px}.pop h2:first-child{margin-top:4px}
 #kq{width:100%;height:44px;margin-bottom:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 12px}
 #o-kw .z,#o-kw .no{display:none}.nk{margin:4px 0;color:var(--soft);font-size:14px}
+#bd{display:none;position:fixed;inset:0;z-index:19;background:#0005}
 .so{padding:14px 0}.so h2{margin-top:0}
 
 @media(min-width:960px){
  .top{display:grid;grid-template-columns:minmax(0,760px) minmax(240px,1fr);column-gap:16px;align-items:start}
  .hd{grid-column:1/-1}.doms{grid-row:2/4}#leg{margin-top:10px;max-width:380px}.seg{max-width:380px}.seg{margin-top:6px}.seg button{min-height:34px}
  .top:has(.seg[hidden]) #leg{height:68px}
- #fb,.sh,#ok{display:none}
- .bar{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:10px 14px;align-items:center;padding-top:12px;padding-bottom:12px}
- .info{grid-column:1/-1;margin:0}
- #side,#side.open{position:static;display:flex;flex-direction:row;align-items:center;background:none}
- .sb{display:flex;align-items:center;gap:8px;overflow:visible;padding:0}
- .sf{border:0;padding:0}.sf button{background:none;color:var(--soft);padding:0 6px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
- #sb details{position:relative;border:0}
- #sb summary{min-height:46px;padding:0 14px;border-radius:10px;background:var(--panel);font-size:15px;white-space:nowrap}
- #sb details[open]>summary{background:var(--on);color:var(--onink)}#sb details[open]>summary b{background:var(--onink);color:var(--on)}
- .pop{position:absolute;top:54px;left:0;width:340px;max-height:min(62vh,540px);overflow-y:auto;padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line);box-shadow:0 14px 40px #0007}
- #d-kw .pop{width:460px}#d-more .pop{left:auto;right:0}
- .so{padding:0;order:9}.so h2{display:none}.so select{width:auto;height:46px}
+ .bar{padding-top:12px;padding-bottom:12px}
+ #side{right:auto;width:380px;border-right:1px solid var(--line);box-shadow:0 0 40px #0008}
+ #side.open{animation:tir .18s ease-out}
+ #side.open~#bd{display:block}
  #list{--n:5;padding-top:18px}
 }
-@media(min-width:960px) and (max-width:1239px){.bar{grid-template-columns:1fr}}
+@keyframes tir{from{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){#side.open{animation:none}}
 @media(min-width:1300px){#list{--n:7}}
 @media(min-width:1800px){#list{--n:9}}
 </style>
@@ -145,6 +139,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
       <div class="sb g" id="sb"></div>
       <div class="sf g"><button id="clr" data-t="clear">Clear all</button><button class="solid" id="ok"></button></div>
     </aside>
+    <div id="bd"></div>
     <div class="info"><b id="cnt" aria-live="polite"></b><div class="chips" id="chips"></div></div>
   </div>
   <div id="list" class="g"></div>
@@ -355,8 +350,8 @@ const push = () => { try { history.pushState({ o: 1 }, ""); back = true; } catch
 const shut = () => { $("side").classList.remove("open"); document.body.style.overflow = ""; if ($("card").open) $("card").close(); };
 const close = () => { if (back) { back = false; history.back(); } shut(); };
 addEventListener("popstate", () => { back = false; shut(); });
-$("fb").onclick = () => { $("side").classList.add("open"); document.body.style.overflow = "hidden"; push(); };
-$("sx").onclick = $("ok").onclick = close;
+$("fb").onclick = () => { $("side").classList.add("open"); if (!wide.matches) document.body.style.overflow = "hidden"; push(); };
+$("sx").onclick = $("ok").onclick = $("bd").onclick = close;
 $("card").addEventListener("cancel", e => { e.preventDefault(); close(); });
 
 let cur = 0;
@@ -394,9 +389,8 @@ $("lb").onclick = () => { const o = $("lm").hidden; $("lm").hidden = !o; $("lb")
 $("lm").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; lang = b.dataset.l; try { localStorage.setItem("rp-langue", lang); } catch (e) {} build(); draw(); shutLang(); $("lb").focus(); };
 const shutLang = () => { $("lm").hidden = true; $("lb").setAttribute("aria-expanded", false); };
 const wide = matchMedia("(min-width:960px)");
-const shutPop = keep => { for (const d of $("sb").querySelectorAll("details[open]")) if (d !== keep) d.open = false; };
-addEventListener("click", e => { if (!e.target.closest(".lg")) shutLang(); if (wide.matches && e.target.isConnected) shutPop(e.target.closest("#sb details")); });
-addEventListener("keydown", e => { if (e.key === "Escape") { shutLang(); if (wide.matches) shutPop(); } });
+addEventListener("click", e => { if (!e.target.closest(".lg")) shutLang(); });
+addEventListener("keydown", e => { if (e.key === "Escape") { shutLang(); if ($("side").classList.contains("open") && !$("card").open) close(); } });
 build(); theme(); draw();
 if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
