@@ -203,7 +203,7 @@ const TX = {
     ph: "Name, text, tag or code", search: "Search for a card", none: "None", less: "Colorless", legend: "Legend", pick: "Or pick a Legend",
     sort: "Sort by", s_e: "Energy, then name", s_n: "Name", s_m: "Might, then name", s_x: "Set and number",
     type: "Type", kw: "Keywords", sup: "Supertype", set: "Set", rar: "Rarity", pr: "Printing", tag: "Tag", art: "Artist", e: "Energy", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
-    cite: "Include cards that only mention the keyword", all: "All", more: "More", fav: "Add to favorites", unfav: "Remove from favorites", favs: "Favorites", favonly: "Favorites only", nofav: "No favorites yet. Tap the star under a card to add it.", lgl: "Legality", p_std: "Regular art", l_std: "Standard legal", l_duo: "2v2 legal", l_ban: "Banned", ban1: "Banned", ban2: "Banned in 2v2", since1: d => `Banned in Standard and 2v2 since ${d}`, since2: d => `Banned in 2v2 only since ${d}`, bnote: d => `Riot's tournament ban list, last changed ${d}. Dates may differ in Korean and Traditional Chinese regions. Before an event, check the`, blink: "official list", pin: "Pin", unpin: "Unpin", find: "Find a keyword", nokw: "No keyword found.", to: "to", remove: "Remove", empty: "No card matches. Remove a filter above.",
+    cite: "Include cards that only mention the keyword", all: "All", more: "More", fav: "Add to favorites", unfav: "Remove from favorites", favs: "Favorites", favonly: "Favorites only", fav_l: x => `Add to ${x} favorites`, unfav_l: x => `Remove from ${x} favorites`, favs_l: x => `${x} favorites`, favonly_l: x => `${x} favorites only`, nofav: "No favorites yet. Tap the star under a card to add it.", lgl: "Legality", p_std: "Regular art", l_std: "Standard legal", l_duo: "2v2 legal", l_ban: "Banned", ban1: "Banned", ban2: "Banned in 2v2", since1: d => `Banned in Standard and 2v2 since ${d}`, since2: d => `Banned in 2v2 only since ${d}`, bnote: d => `Riot's tournament ban list, last changed ${d}. Dates may differ in Korean and Traditional Chinese regions. Before an event, check the`, blink: "official list", pin: "Pin", unpin: "Unpin", find: "Find a keyword", nokw: "No keyword found.", to: "to", remove: "Remove", empty: "No card matches. Remove a filter above.",
     n: n => n + (n === 1 ? " card" : " cards"), see: n => "Show " + n, card: "Card", noimg: "Image unavailable", load: "Loading…", fail: "Image not loaded",
     prev: "Previous", next: "Next", nodom: "No domain", illus: "Illustrated by ", text: "Official text",
     f1: d => `Data: Riot's official card gallery, retrieved ${d}. Images: Piltover Archive. Ban list: Riot, ${day(BANS.date)}. Prices are not included.`,
@@ -214,7 +214,7 @@ const TX = {
     ph: "Nom, texte, tag ou code", search: "Rechercher une carte", none: "Aucune", less: "Incolore", legend: "Légende", pick: "Ou choisis une légende",
     sort: "Trier par", s_e: "Coût, puis nom", s_n: "Nom", s_m: "Might, puis nom", s_x: "Extension et numéro",
     type: "Type", kw: "Mots-clés", sup: "Supertype", set: "Extension", rar: "Rareté", pr: "Version", tag: "Tag", art: "Artiste", e: "Coût", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
-    cite: "Inclure les cartes qui citent seulement le mot-clé", all: "Tous", more: "Plus", fav: "Ajouter aux favoris", unfav: "Retirer des favoris", favs: "Favoris", favonly: "Favoris seulement", nofav: "Aucun favori pour l'instant. Touche l'étoile sous une carte pour l'ajouter.", lgl: "Légalité", p_std: "Version normale", l_std: "Légale en Standard", l_duo: "Légale en 2v2", l_ban: "Bannie", ban1: "Bannie", ban2: "Bannie en 2v2", since1: d => `Bannie en Standard et en 2v2 depuis le ${d}`, since2: d => `Bannie en 2v2 seulement depuis le ${d}`, bnote: d => `Liste des cartes bannies en tournoi par Riot, modifiée le ${d}. Les dates peuvent différer en Corée et dans les régions en chinois traditionnel. Avant un tournoi, vérifie la`, blink: "liste officielle", pin: "Épingler", unpin: "Détacher", find: "Chercher un mot-clé", nokw: "Aucun mot-clé trouvé.", to: "à", remove: "Retirer", empty: "Aucune carte ne correspond. Retire un filtre ci-dessus.",
+    cite: "Inclure les cartes qui citent seulement le mot-clé", all: "Tous", more: "Plus", fav: "Ajouter aux favoris", unfav: "Retirer des favoris", favs: "Favoris", favonly: "Favoris seulement", fav_l: x => `Ajouter aux favoris pour ${x}`, unfav_l: x => `Retirer des favoris pour ${x}`, favs_l: x => `Favoris pour ${x}`, favonly_l: x => `Favoris pour ${x} seulement`, nofav: "Aucun favori pour l'instant. Touche l'étoile sous une carte pour l'ajouter.", lgl: "Légalité", p_std: "Version normale", l_std: "Légale en Standard", l_duo: "Légale en 2v2", l_ban: "Bannie", ban1: "Bannie", ban2: "Bannie en 2v2", since1: d => `Bannie en Standard et en 2v2 depuis le ${d}`, since2: d => `Bannie en 2v2 seulement depuis le ${d}`, bnote: d => `Liste des cartes bannies en tournoi par Riot, modifiée le ${d}. Les dates peuvent différer en Corée et dans les régions en chinois traditionnel. Avant un tournoi, vérifie la`, blink: "liste officielle", pin: "Épingler", unpin: "Détacher", find: "Chercher un mot-clé", nokw: "Aucun mot-clé trouvé.", to: "à", remove: "Retirer", empty: "Aucune carte ne correspond. Retire un filtre ci-dessus.",
     n: n => n + (n > 1 ? " cartes" : " carte"), see: n => "Voir " + n, card: "Carte", noimg: "Image indisponible", load: "Chargement…", fail: "Image non chargée",
     prev: "Précédente", next: "Suivante", nodom: "Sans domaine", illus: "Illustration : ", text: "Texte officiel",
     f1: d => `Données : galerie officielle de Riot, relevée le ${d}. Images : Piltover Archive. Cartes bannies : liste de Riot du ${day(BANS.date)}. Les prix ne sont pas inclus.`,
@@ -232,8 +232,11 @@ const title = c => c.n + (c.s ? ", " + c.s : "");
 // Légalité : c.ban = [date, vrai si 2v2 seulement] ; les jetons ne font pas partie d'un deck
 const BAN = {}; for (const [k, duo] of [["std", false], ["duo", true]]) for (const d in BANS[k]) for (const x of BANS[k][d]) BAN[x] = [d, duo];
 for (const c of CARDS) { c.ban = BAN[title(c)]; c.lgl = c.type === "Token" || c.sup === "Token" ? [] : !c.ban ? ["std", "duo"] : c.ban[1] ? ["std", "ban"] : ["ban"]; }
-// Favoris : gardés sur l'appareil, par nom de carte (toutes ses versions)
+// Favoris : gardés sur l'appareil, par nom de carte (toutes ses versions). Une liste générale, et une par légende
 let FAV = new Set(); try { FAV = new Set(JSON.parse(localStorage.getItem("rp-favoris")) || []); } catch (e) {}
+const FLEG = {}; try { const o = JSON.parse(localStorage.getItem("rp-favoris-legendes")) || {}; for (const k in o) FLEG[k] = new Set(o[k]); } catch (e) {}
+const favs = () => LEG[S.leg] ? FLEG[S.leg] ||= new Set() : FAV;
+const favTx = k => LEG[S.leg] ? t(k + "_l")(LEG[S.leg].tag) : t(k);
 const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg>';
 const lbl = v => ({ Standard: t("p_std"), std: t("l_std"), duo: t("l_duo"), ban: t("l_ban") })[v] || SETS[v] || v;
 const band = c => c.ban ? `<div class="rb${c.l ? " l" : ""}${c.ban[1] ? " d" : ""}"><b>${t(c.ban[1] ? "ban2" : "ban1")}</b></div>` : "";
@@ -275,7 +278,7 @@ function test(c, skip) {
     if (!c.d.length) return false;
     if (S.mode === "play" ? !c.d.every(x => S.dom.includes(x)) : !c.d.some(x => S.dom.includes(x))) return false;
   }
-  if (S.fav && !FAV.has(title(c))) return false;
+  if (S.fav && !favs().has(title(c))) return false;
   for (const [k, , , get] of GROUPS) if (k !== skip && S[k].length && !get(c).some(x => S[k].includes(x))) return false;
   for (const [k] of RANGES) if (S[k] && (c[k] == null || c[k] < S[k][0] || c[k] > S[k][1])) return false;
   for (const [k, , , get] of SELS) if (S[k] && !get(c).includes(S[k])) return false;
@@ -284,7 +287,7 @@ function test(c, skip) {
 let words = [], res = [], shown = 0;
 const SORTS = { e: ["s_e", c => c.e ?? 99], n: ["s_n", () => 0], m: ["s_m", c => c.m ?? 99], x: ["s_x", null] };
 const so = Object.keys(SETS);
-const cmp = (a, b) => FAV.has(title(b)) - FAV.has(title(a)) || byS(a, b);
+const cmp = (a, b) => favs().has(title(b)) - favs().has(title(a)) || byS(a, b);
 const byS = (a, b) => S.sort === "x" ? so.indexOf(a.set) - so.indexOf(b.set) || a.num - b.num || a.code.localeCompare(b.code)
   : SORTS[S.sort][1](a) - SORTS[S.sort][1](b) || title(a).localeCompare(title(b)) || a.code.localeCompare(b.code);
 
@@ -340,13 +343,13 @@ const fill = p => { const c = byId[p.dataset.p]; pack(c.z).then(() => { if (p.is
 const near = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { near.unobserve(e.target); fill(e.target); } }, { rootMargin: "500px" });
 addEventListener("claude:export", e => e.detail.setRows("#list", res.map(c => ({ Carte: title(c), Code: c.code, Type: c.type, Domaines: c.d.join(" + "), Coût: c.e ?? "" }))));
 
-const stBtn = (c, txt) => { const on = FAV.has(title(c)), x = t(on ? "unfav" : "fav"); return `<button class="st" data-f="${esc(title(c))}" aria-pressed="${on}" ${txt ? "" : `aria-label="${x} : ${esc(title(c))}" title="${x}"`}>${star}${txt ? x : ""}</button>`; };
+const stBtn = (c, txt) => { const on = favs().has(title(c)), x = favTx(on ? "unfav" : "fav"); return `<button class="st" data-f="${esc(title(c))}" aria-pressed="${on}" ${txt ? "" : `aria-label="${x} : ${esc(title(c))}" title="${x}"`}>${star}${txt ? x : ""}</button>`; };
 // Redessine en gardant la place dans la page
 function redraw() { const n = shown, y = scrollY; draw(); while (shown < n && shown < res.length) more(); scrollTo(0, y); }
 let late = false;
 function toggleFav(b) {
-  const n = b.dataset.f; FAV.has(n) ? FAV.delete(n) : FAV.add(n);
-  try { localStorage.setItem("rp-favoris", JSON.stringify([...FAV])); } catch (e) {}
+  const n = b.dataset.f, F = favs(); F.has(n) ? F.delete(n) : F.add(n);
+  try { localStorage.setItem("rp-favoris", JSON.stringify([...FAV])); localStorage.setItem("rp-favoris-legendes", JSON.stringify(Object.fromEntries(Object.entries(FLEG).filter(x => x[1].size).map(([k, v]) => [k, [...v]])))); } catch (e) {}
   if ($("card").open) { late = true; b.outerHTML = stBtn({ n, s: null }, true); $("card").querySelector(".st").focus(); }
   else { redraw(); const s = [...$("list").querySelectorAll(".st")].find(x => x.dataset.f === n); if (s) s.focus({ preventScroll: true }); }
 }
@@ -363,7 +366,7 @@ function draw() {
   const L = LEG[S.leg], ln = L && esc(L.tag + ", " + S.leg);
   $("lt").hidden = !L; $("lt").innerHTML = L ? `<div class="im">${img(L.c)}${band(L.c)}</div>` : ""; if (L) $("lt").setAttribute("aria-label", L.tag + ", " + S.leg);
   for (const p of $("lt").querySelectorAll("[data-p]")) near.observe(p);
-  $("list").innerHTML = (L ? `<button class="big" data-leg><div class="im">${img(L.c)}${band(L.c)}</div><span>${ln}</span></button>` : "") + (res.length ? "" : `<p class="none" style="grid-column:1/-1">${t(S.fav && !FAV.size ? "nofav" : "empty")}</p>`); more();
+  $("list").innerHTML = (L ? `<button class="big" data-leg><div class="im">${img(L.c)}${band(L.c)}</div><span>${ln}</span></button>` : "") + (res.length ? "" : `<p class="none" style="grid-column:1/-1">${t(S.fav && !favs().size ? "nofav" : "empty")}</p>`); more();
   const n = t("n")(res.length);
   $("cnt").textContent = n; $("ok").textContent = t("see")(n);
   for (const b of $("doms").children) b.setAttribute("aria-pressed", S.dom.includes(b.dataset.d));
@@ -385,10 +388,10 @@ function draw() {
   const nb = { type: S.type.length, kw: S.kw.length, stats: RANGES.filter(r => S[r[0]]).length, set: S.set.length, rar: S.rar.length, lgl: S.lgl.length, more: S.pr.length + S.sup.length + !!S.tag + !!S.art };
   for (const k in nb) { const b = $("d-" + k).querySelector("summary b"); b.textContent = nb[k]; b.hidden = !nb[k]; }
   findKw();
-  $("sort").value = S.sort; $("cite").checked = S.cite; $("fav").checked = S.fav; $("fvt").textContent = t("favonly") + " (" + FAV.size + ")"; if ($("q").value !== S.q) $("q").value = S.q;
+  $("sort").value = S.sort; $("cite").checked = S.cite; $("fav").checked = S.fav; $("fvt").textContent = favTx("favonly") + " (" + favs().size + ")"; if ($("q").value !== S.q) $("q").value = S.q;
   const ch = [];
   if (S.leg) ch.push(["leg", "", LEG[S.leg].tag]);
-  if (S.fav) ch.push(["fav", "", "★ " + t("favs")]);
+  if (S.fav) ch.push(["fav", "", "★ " + favTx("favs")]);
   for (const [k] of GROUPS) for (const v of S[k]) ch.push([k, v, lbl(v)]);
   for (const [k] of RANGES) if (S[k]) ch.push([k, "", t(k) + " " + $("v-" + k).textContent]);
   for (const [k] of SELS) if (S[k]) ch.push([k, "", S[k]]);
