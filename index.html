@@ -49,14 +49,13 @@ h1{font-size:20px;margin:0}
 
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px;border-bottom:1px solid var(--line)}
 .row{display:flex;gap:8px}
-.row input{flex:1;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 14px}
+.sq input{flex:1;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 14px}
 .solid{background:var(--on);color:var(--onink);border-radius:10px;padding:0 16px;font-weight:600}
-.info{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:14px}
-/* Le nombre de cartes tient dans le champ de recherche ; la ligne du dessous disparaît si elle est vide */
+/* Le nombre de cartes tient dans le champ de recherche */
 .sq{position:relative;flex:1;min-width:0;display:flex}.sq input{min-width:0;padding-right:58px!important}#cnt{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:14px;font-weight:700;color:var(--soft);white-space:pre}#cnt i{font-style:normal}
 @media(max-width:599px){#cnt i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}@media(min-width:600px){.sq input{padding-right:112px!important}}
-.info:has(.chips:empty):not(:has(.zz)){display:none}
-.chips{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+/* Filtres actifs, en haut du panneau */
+.chips{flex:none;display:flex;flex-wrap:wrap;gap:6px;max-height:34vh;overflow-y:auto;padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}.chips:empty{display:none}
 .chips button{flex:none;min-height:36px;background:var(--panel);border-radius:18px;padding:0 12px;font-size:13px}
 .chips button::after{content:" ×"}
 
@@ -184,7 +183,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 #zi::-webkit-slider-runnable-track{height:40px;background:none}#zi::-moz-range-track{height:40px;background:none}
 #zi::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:12px;margin-top:14px;border:0;border-radius:6px;background:var(--ink)}
 #zi::-moz-range-thumb{width:22px;height:12px;border:0;border-radius:6px;background:var(--ink)}
-.info .zz{height:38px}.info .zz button,.info .zr{height:36px}.info .zr{width:calc(20px*var(--k,6))}
+.lw .zz{height:46px}@media(max-width:599px){.lw .zr{width:calc(20px*var(--k,6))}.lw{flex-wrap:wrap}#leg{flex:1 1 102px}}@media(max-width:359px){#leg img{display:none}}
 /* Légende et Signature en tête, collées en haut pendant le défilement */
 #zone{position:relative}#pins{position:relative;height:0;z-index:4}#pins.up{position:sticky;top:var(--bh,100px)}
 .pg{display:grid;grid-template-columns:repeat(var(--nz,2),minmax(0,1fr));gap:10px;padding-top:12px;pointer-events:none}.pg>*{pointer-events:auto}
@@ -216,11 +215,11 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
     <div class="row"><div class="sq"><input id="q" type="search" placeholder="Name, text, tag or code" aria-label="Search for a card" autocomplete="off"><span id="cnt" aria-live="polite"></span></div><button class="solid" id="fb">Filters</button></div>
     <aside id="side" aria-label="Filters">
       <div class="sh g"><b data-t="filters">Filters</b><button id="pn" hidden></button><button id="sx" data-t="close">Close</button></div>
+      <div class="chips g" id="chips"></div>
       <div class="sb g" id="sb"></div>
       <div class="sf g"><button id="clr" data-t="clear">Clear all</button><button class="solid" id="ok"></button></div>
     </aside>
     <div id="bd"></div>
-    <div class="info"><div class="chips" id="chips"></div></div>
   </div>
   <div id="zone"><div id="pins" hidden></div><div id="list" class="g"></div></div>
   <div id="end"></div>
@@ -535,8 +534,8 @@ const stops = () => ZF.map((_, z) => z).filter(z => z === 2 || cols(z) !== cols(
 const roomy = matchMedia("(min-width:1300px)"), roomyPin = matchMedia("(min-width:1640px)");
 function drawZoom() {
   const s = stops(), n = cols(zoom), de = document.documentElement; let i = s.findIndex(z => cols(z) === n); if (i < 0) i = s.indexOf(2);
-  // En haut avec les autres réglages s'il y a la place, sinon sur la ligne du compteur
-  const zz = $("zz"), top = docked() ? roomyPin.matches : roomy.matches, home = top ? document.querySelector(".hd") : document.querySelector(".info");
+  // En haut avec les autres réglages s'il y a la place, sinon à côté du menu des légendes
+  const zz = $("zz"), top = docked() ? roomyPin.matches : roomy.matches, home = top ? document.querySelector(".hd") : document.querySelector(".lw");
   if (zz.parentElement !== home) top ? $("tm").after(zz) : home.append(zz);
    de.classList.toggle("gros", n < cols(2)); $("zone").style.setProperty("--nz", n); stick();
   zz.style.setProperty("--k", s.length); $("zd").innerHTML = "<b></b>".repeat(s.length);
