@@ -197,6 +197,8 @@ const t = k => TX[lang][k];
 const DOM = { Fury: "#b81c28", Calm: "#0f7d53", Mind: "#1f6b8c", Body: "#b85a06", Chaos: "#6A4890", Order: "#8a6e00", Colorless: "#5a606b" };
 const INK = { Fury: "light-dark(#ca202d,#e02a38)", Calm: "light-dark(#0f8a5b,#12a56b)", Mind: "light-dark(#22769a,#2c8fbb)", Body: "light-dark(#d9640a,#e8720f)", Chaos: "light-dark(#6a4890,#8259b3)", Order: "light-dark(#f0c800,#ffe14a)", Colorless: "light-dark(#6d737e,#8b919c)" };
 const SETS = { RAD: "Radiance", VEN: "Vendetta", UNL: "Unleashed", SFD: "Spiritforged", OGN: "Origins", OGS: "Proving Grounds" };
+// Quick-Draw et Ambush donnent Reaction (texte officiel de rappel) : ces cartes répondent aussi au filtre Reaction
+for (const c of CARDS) if (!c.k.includes("Reaction") && c.k.some(k => k === "Quick-Draw" || k === "Ambush")) { c.k.push("Reaction"); c.kc = c.kc.filter(k => k !== "Reaction"); }
 const uniq = (f, first = []) => { const v = [...new Set(CARDS.flatMap(f))].filter(Boolean).sort((a, b) => a.localeCompare(b)); return [...first.filter(x => v.includes(x)), ...v.filter(x => !first.includes(x))]; };
 const title = c => c.n + (c.s ? ", " + c.s : "");
 const plain = t => t.replace(/:rb_energy_(\d+):/g, "($1)").replace(/:rb_might:/g, "Might").replace(/:rb_exhaust:/g, "(Exhaust)")
