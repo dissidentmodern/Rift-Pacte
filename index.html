@@ -633,12 +633,14 @@ $("pn").onclick = () => { setPin(!pin); if (!pin) push(); else if (back) { back 
 dock.addEventListener("change", () => { drawPin(); if (pin && !dock.matches) shut(); });
 $("card").addEventListener("cancel", e => { e.preventDefault(); close(); });
 
+// Fiches : la légende et ses Signatures d'abord, puis la liste, dans le même ordre qu'à l'écran
 let cur = 0;
-function show(i, solo) {
-  cur = solo ? null : i; const c = solo || res[i];
+const seq = () => [...tops, ...res];
+function show(i) {
+  const all = seq(), c = all[i]; cur = i;
   const st = [[t("e"), c.e], [t("p"), c.p], [t("m"), c.mb || c.m]].filter(x => x[1] != null).map(x => x[0] + " " + x[1]).join(" · ");
   const txt = plain(c.t).split(/<[^>]+>/).map(s => s.trim()).filter(Boolean).map(s => `<p>${s.replace(/&(?!\w+;|#)/g, "&amp;")}</p>`).join("");
-  $("card").innerHTML = `<div class="cd g"><div class="cn"><button data-g="-1" ${i && !solo ? "" : "disabled"}>${t("prev")}</button><button data-g="0">${t("close")}</button><button data-g="1" ${!solo && i < res.length - 1 ? "" : "disabled"}>${t("next")}</button></div>
+  $("card").innerHTML = `<div class="cd g"><div class="cn"><button data-g="-1" ${i ? "" : "disabled"}>${t("prev")}</button><button data-g="0">${t("close")}</button><button data-g="1" ${i < all.length - 1 ? "" : "disabled"}>${t("next")}</button></div>
   <div class="im ${c.l ? "l" : ""}">${img(c, 744)}${band(c)}</div><h2>${esc(title(c))}</h2>${stBtn(c, true)}${c.ban ? `<p class="bl">${t(c.ban[1] ? "since2" : "since1")(day(c.ban[0]))}</p>` : ""}
   <p>${esc([c.sup, c.type].filter(Boolean).join(" "))} · ${esc(c.d.join(" + ") || t("nodom"))}${st ? " · " + st : ""}</p>
   <p class="m">${esc([c.code, SETS[c.set], c.rar, c.pr].join(" · "))}</p><p class="m">${esc([c.tags.join(", "), t("illus") + c.a].filter(Boolean).join(" · "))}</p>
@@ -646,10 +648,10 @@ function show(i, solo) {
   const w = $("card").querySelector("[data-p]"); if (w) fill(w);
   if (!$("card").open) { $("card").showModal(); push(); } $("card").scrollTop = 0;
 }
-$("zone").onclick = e => { if (e.target.closest("#pk")) return setKeep(!keep); const f = e.target.closest(".st"); if (f) return toggleFav(f); const s = e.target.closest("[data-s]"); if (s) return show(0, byId[s.dataset.s]); const b = e.target.closest("[data-i]"); if (b) show(+b.dataset.i); };
+$("zone").onclick = e => { if (e.target.closest("#pk")) return setKeep(!keep); const f = e.target.closest(".st"); if (f) return toggleFav(f); const s = e.target.closest("[data-s]"); if (s) return show(tops.indexOf(byId[s.dataset.s])); const b = e.target.closest("[data-i]"); if (b) show(tops.length + +b.dataset.i); };
 $("card").addEventListener("close", () => { if (late) { late = false; redraw(); } });
 $("card").onclick = e => { const f = e.target.closest(".st"); if (f) return toggleFav(f); const b = e.target.closest("[data-g]"); if (b) +b.dataset.g ? show(cur + +b.dataset.g) : close(); };
-addEventListener("keydown", e => { if (!$("card").open || cur === null) return; const n = cur + ({ ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0); if (n !== cur && res[n]) show(n); });
+addEventListener("keydown", e => { if (!$("card").open) return; const n = cur + ({ ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0); if (n !== cur && seq()[n]) show(n); });
 
 new IntersectionObserver(e => { if (e[0].isIntersecting && shown < res.length) more(); }, { rootMargin: "1200px" }).observe($("end"));
 // Jour / nuit : suit l'appareil tant qu'on n'a pas choisi
