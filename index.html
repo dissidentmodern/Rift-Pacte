@@ -233,7 +233,7 @@ for (const c of CARDS) c.find = flat([title(c), c.n + " " + (c.s || ""), c.code,
 // Groupes à cocher : [clé, titre, valeurs, lecture sur la carte]
 const GROUPS = [
   ["type", "type", uniq(c => c.type, ["Legend", "Unit", "Spell", "Gear", "Battlefield", "Rune", "Token"]), c => [c.type]],
-  ["kw", "kw", uniq(c => [...c.k, ...c.kc], ["Action", "Reaction", "Hidden"]), c => S.cite ? [...c.k, ...c.kc] : S.leg === "Grandmaster at Arms" && c.n === "Jax" && c.s === "Unmatched" ? [...c.k, "Reaction"] : c.k],
+  ["kw", "kw", uniq(c => [...c.k, ...c.kc], ["Action", "Reaction", "Hidden", "Ambush", "Quick-Draw"]), c => S.cite ? [...c.k, ...c.kc] : S.leg === "Grandmaster at Arms" && c.n === "Jax" && c.s === "Unmatched" ? [...c.k, "Reaction"] : c.k],
   ["sup", "sup", uniq(c => c.sup), c => [c.sup]],
   ["set", "set", Object.keys(SETS), c => [c.set]],
   ["rar", "rar", uniq(c => c.rar, ["Common", "Uncommon", "Rare", "Epic", "Showcase"]), c => [c.rar]],
