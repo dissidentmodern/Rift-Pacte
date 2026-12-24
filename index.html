@@ -26,7 +26,8 @@ h1{font-size:20px;margin:0}
 .hd{display:flex;align-items:center;gap:8px}.hd h1{flex:1;font-size:clamp(20px,7.2vw,36px);font-weight:900;line-height:1.1;letter-spacing:.01em;white-space:nowrap}.hd i{font-style:normal}
 /* Titre : PACTE doré ; avec une ou deux couleurs choisies, il les prend avec un contour doré */
 #logo i:last-child{background:linear-gradient(180deg,light-dark(#c79a3e,#f3dc9a),light-dark(#a87a1f,#c79a3e) 55%,light-dark(#7d5813,#8f6722));-webkit-background-clip:text;background-clip:text;color:transparent}
-#logo.on i{background:none;color:var(--a);-webkit-text-stroke:.1em light-dark(#b98a2c,#dcb557);paint-order:stroke fill;letter-spacing:.04em}#logo.on i:last-child{color:var(--b)}
+/* Lettres réduites de l'épaisseur du contour, pour que le titre garde la même taille */
+#logo.on i{--o:light-dark(#b98a2c,#dcb557);background:none;color:var(--a);-webkit-text-stroke:.09em var(--o);paint-order:stroke fill;font-size:.9em;letter-spacing:.085em;position:relative;top:-.045em;left:.04em}#logo.on i:last-child{color:var(--b)}#logo i.y{--o:light-dark(#7d5813,#94600f)!important}
 #th{flex:none;width:44px;display:grid;place-items:center;border-radius:10px;background:var(--panel)}#th svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lg{position:relative;flex:none}.lg img{width:30px;height:20px;border-radius:3px;display:block;box-shadow:0 0 0 1px var(--line)}
 #lb,#lm button{display:flex;align-items:center;gap:10px;border-radius:10px;padding:0 12px}#lb{background:var(--panel);font-size:14px;font-weight:600}
@@ -174,7 +175,7 @@ try { const l = localStorage.getItem("rp-langue"); if (LANGS[l]) lang = l; } cat
 const t = k => TX[lang][k];
 
 const DOM = { Fury: "#b81c28", Calm: "#0f7d53", Mind: "#1f6b8c", Body: "#b85a06", Chaos: "#6A4890", Order: "#8a6e00", Colorless: "#5a606b" };
-const INK = { Fury: "light-dark(#ca202d,#e02a38)", Calm: "light-dark(#0f8a5b,#12a56b)", Mind: "light-dark(#22769a,#2c8fbb)", Body: "light-dark(#d9640a,#e8720f)", Chaos: "light-dark(#6a4890,#8259b3)", Order: "light-dark(#d8b400,#f0d02a)", Colorless: "light-dark(#6d737e,#8b919c)" };
+const INK = { Fury: "light-dark(#ca202d,#e02a38)", Calm: "light-dark(#0f8a5b,#12a56b)", Mind: "light-dark(#22769a,#2c8fbb)", Body: "light-dark(#d9640a,#e8720f)", Chaos: "light-dark(#6a4890,#8259b3)", Order: "light-dark(#f0c800,#ffe14a)", Colorless: "light-dark(#6d737e,#8b919c)" };
 const SETS = { RAD: "Radiance", VEN: "Vendetta", UNL: "Unleashed", SFD: "Spiritforged", OGN: "Origins", OGS: "Proving Grounds" };
 const uniq = (f, order) => { const v = [...new Set(CARDS.flatMap(f))].filter(Boolean); return order ? order.filter(x => v.includes(x)) : v.sort((a, b) => a.localeCompare(b)); };
 const title = c => c.n + (c.s ? ", " + c.s : "");
@@ -279,6 +280,7 @@ function draw() {
   const lc = Object.keys(DOM).filter(d => S.dom.includes(d)), two = lc.length > 0 && lc.length < 3;
   $("logo").classList.toggle("on", two);
   if (two) { $("logo").style.setProperty("--a", INK[lc[0]]); $("logo").style.setProperty("--b", INK[lc[lc.length - 1]]); }
+  $("logo").querySelectorAll("i").forEach((x, i) => x.classList.toggle("y", two && lc[i ? lc.length - 1 : 0] === "Order"));
   $("seg").hidden = !S.dom.length || !!S.leg; $("leg").value = S.leg;
   for (const [k, , , get] of GROUPS) {
     const n = {}; for (const c of CARDS) if (test(c, k)) for (const x of get(c)) n[x] = (n[x] || 0) + 1;
