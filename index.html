@@ -39,7 +39,8 @@ h1{font-size:20px;margin:0}
 .doms i{border-radius:50%;background:#8b919c;width:24px;height:24px;margin:4px}
 .doms [aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--ink)}
 .doms [aria-pressed=true] img{filter:brightness(0) invert(1)}
-#leg{width:100%;height:46px;margin-top:8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 10px}
+.lw{display:flex;gap:10px;align-items:center;margin-top:8px}#lt{flex:none;width:72px;padding:0}
+#leg{flex:1;min-width:0;width:100%;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 10px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border-radius:10px;margin-top:8px;padding:3px}
 .seg button{border-radius:8px;font-size:14px;min-height:40px}
 .seg [aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:600}
@@ -94,7 +95,9 @@ summary::before{content:"+";width:20px}details[open] summary::before{content:"�
 footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;padding-bottom:calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 
 @media(max-width:420px){.doms{gap:4px}.doms button{font-size:12px}}
-@media(min-width:600px){#list{--n:4}}
+/* Carte de la légende choisie : vignette en haut sur téléphone, grande carte en tête de liste ailleurs */
+#list .big{display:none}
+@media(min-width:600px){#list{--n:4}#lt{display:none}#list .big{display:block;grid-column:1/3;grid-row:1/3}#list .big span{font-size:15px;font-weight:600}}
 /* Sections de filtres : accordéon sur téléphone, menus déroulants sur PC */
 #sb details{border-bottom:1px solid var(--line)}
 #sb summary{min-height:54px;gap:8px;list-style:none;font-size:16px}#sb summary::-webkit-details-marker{display:none}
@@ -109,7 +112,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 
 @media(min-width:960px){
  .top{display:grid;grid-template-columns:minmax(0,760px) minmax(240px,1fr);column-gap:16px;align-items:start}
- .hd{grid-column:1/-1}.doms{grid-row:2/4}#leg{margin-top:10px;max-width:380px}.seg{max-width:380px}.seg{margin-top:6px}.seg button{min-height:34px}
+ .hd{grid-column:1/-1}.doms{grid-row:2/4}.lw{margin-top:10px;max-width:380px}.seg{max-width:380px}.seg{margin-top:6px}.seg button{min-height:34px}
  .top:has(.seg[hidden]) #leg{height:68px}
  .bar{padding-top:12px;padding-bottom:12px}
  #side{right:auto;width:380px;border-right:1px solid var(--line);box-shadow:0 0 40px #0008}
@@ -129,7 +132,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
   <header class="top g">
     <div class="hd"><img class="tete" src="tete.webp" alt="" width="96" height="96"><h1 id="logo" aria-label="Rift Pacte"><span aria-hidden="true"><i>RIFT</i> <i>PACTE</i></span></h1><button id="th"></button><div class="lg"><button id="lb" aria-expanded="false" aria-controls="lm"></button><div id="lm" hidden></div></div></div>
     <div class="doms" id="doms"></div>
-    <select id="leg" aria-label="Legend"></select>
+    <div class="lw"><select id="leg" aria-label="Legend"></select><button id="lt" hidden></button></div>
     <div class="seg" id="seg"><button data-m="play" data-t="play">Playable with</button><button data-m="any" data-t="any">Contains at least one</button></div>
   </header>
   <div class="bar g">
@@ -208,7 +211,7 @@ for (const c of CARDS) c.find = flat([title(c), c.n + " " + (c.s || ""), c.code,
 // Groupes à cocher : [clé, titre, valeurs, lecture sur la carte]
 const GROUPS = [
   ["type", "type", uniq(c => c.type, ["Legend", "Unit", "Spell", "Gear", "Battlefield", "Rune", "Token"]), c => [c.type]],
-  ["kw", "kw", uniq(c => [...c.k, ...c.kc], ["Action", "Reaction", "Hidden"]), c => S.cite ? [...c.k, ...c.kc] : c.k],
+  ["kw", "kw", uniq(c => [...c.k, ...c.kc], ["Action", "Reaction", "Hidden"]), c => S.cite ? [...c.k, ...c.kc] : S.leg === "Grandmaster at Arms" && c.n === "Jax" && c.s === "Unmatched" ? [...c.k, "Reaction"] : c.k],
   ["sup", "sup", uniq(c => c.sup), c => [c.sup]],
   ["set", "set", Object.keys(SETS), c => [c.set]],
   ["rar", "rar", uniq(c => c.rar, ["Common", "Uncommon", "Rare", "Epic", "Showcase"]), c => [c.rar]],
@@ -220,7 +223,7 @@ const SELS = [["tag", "tag", uniq(c => c.tags), c => c.tags], ["art", "art", uni
 // Légendes : une entrée par titre, rangée au nom du champion
 const champs = new Set(CARDS.filter(c => c.sup === "Champion").map(c => c.n));
 const LEG = {};
-for (const c of CARDS) if (c.type === "Legend" && c.pr === "Standard") LEG[c.n] = { d: c.d, tag: c.tags.find(t => champs.has(t)) || c.tags[0] };
+for (const c of CARDS) if (c.type === "Legend" && c.pr === "Standard") LEG[c.n] = { c, d: c.d, tag: c.tags.find(t => champs.has(t)) || c.tags[0] };
 // Règles de construction : couleurs de la légende, cartes sans couleur, et seulement ses propres cartes Signature
 const fits = (c, l) => c.type === "Legend" ? c.n === S.leg : c.sup !== "Token" && (c.sup !== "Signature" || c.tags.includes(l.tag)) && c.d.length > 0 && c.d.every(x => x === "Colorless" || l.d.includes(x));
 
@@ -303,7 +306,11 @@ function more() {
 function draw() {
   words = flat(S.q).split(/\s+/).filter(Boolean);
   res = CARDS.filter(c => test(c)).sort(cmp); shown = 0;
-  near.disconnect(); $("list").innerHTML = res.length ? "" : `<p class="none" style="grid-column:1/-1">${t("empty")}</p>`; more();
+  near.disconnect();
+  const L = LEG[S.leg], ln = L && esc(L.tag + ", " + S.leg);
+  $("lt").hidden = !L; $("lt").innerHTML = L ? `<div class="im">${img(L.c)}</div>` : ""; if (L) $("lt").setAttribute("aria-label", L.tag + ", " + S.leg);
+  for (const p of $("lt").querySelectorAll("[data-p]")) near.observe(p);
+  $("list").innerHTML = (L ? `<button class="big" data-leg><div class="im">${img(L.c)}</div><span>${ln}</span></button>` : "") + (res.length ? "" : `<p class="none" style="grid-column:1/-1">${t("empty")}</p>`); more();
   const n = t("n")(res.length);
   $("cnt").textContent = n; $("ok").textContent = t("see")(n);
   for (const b of $("doms").children) b.setAttribute("aria-pressed", S.dom.includes(b.dataset.d));
@@ -357,11 +364,11 @@ $("sx").onclick = $("ok").onclick = $("bd").onclick = close;
 $("card").addEventListener("cancel", e => { e.preventDefault(); close(); });
 
 let cur = 0;
-function show(i) {
-  cur = i; const c = res[i];
+function show(i, solo) {
+  cur = solo ? null : i; const c = solo || res[i];
   const st = [[t("e"), c.e], [t("p"), c.p], [t("m"), c.mb || c.m]].filter(x => x[1] != null).map(x => x[0] + " " + x[1]).join(" · ");
   const txt = plain(c.t).split(/<[^>]+>/).map(s => s.trim()).filter(Boolean).map(s => `<p>${s.replace(/&(?!\w+;|#)/g, "&amp;")}</p>`).join("");
-  $("card").innerHTML = `<div class="cd g"><div class="cn"><button data-g="-1" ${i ? "" : "disabled"}>${t("prev")}</button><button data-g="0">${t("close")}</button><button data-g="1" ${i < res.length - 1 ? "" : "disabled"}>${t("next")}</button></div>
+  $("card").innerHTML = `<div class="cd g"><div class="cn"><button data-g="-1" ${i && !solo ? "" : "disabled"}>${t("prev")}</button><button data-g="0">${t("close")}</button><button data-g="1" ${!solo && i < res.length - 1 ? "" : "disabled"}>${t("next")}</button></div>
   <div class="im ${c.l ? "l" : ""}">${img(c, 744)}</div><h2>${esc(title(c))}</h2>
   <p>${esc([c.sup, c.type].filter(Boolean).join(" "))} · ${esc(c.d.join(" + ") || t("nodom"))}${st ? " · " + st : ""}</p>
   <p class="m">${esc([c.code, SETS[c.set], c.rar, c.pr].join(" · "))}</p><p class="m">${esc([c.tags.join(", "), t("illus") + c.a].filter(Boolean).join(" · "))}</p>
@@ -369,9 +376,10 @@ function show(i) {
   const w = $("card").querySelector("[data-p]"); if (w) fill(w);
   if (!$("card").open) { $("card").showModal(); push(); } $("card").scrollTop = 0;
 }
-$("list").onclick = e => { const b = e.target.closest("[data-i]"); if (b) show(+b.dataset.i); };
+$("lt").onclick = () => show(0, LEG[S.leg].c);
+$("list").onclick = e => { if (e.target.closest("[data-leg]")) return show(0, LEG[S.leg].c); const b = e.target.closest("[data-i]"); if (b) show(+b.dataset.i); };
 $("card").onclick = e => { const b = e.target.closest("[data-g]"); if (b) +b.dataset.g ? show(cur + +b.dataset.g) : close(); };
-addEventListener("keydown", e => { if (!$("card").open) return; const n = cur + ({ ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0); if (n !== cur && res[n]) show(n); });
+addEventListener("keydown", e => { if (!$("card").open || cur === null) return; const n = cur + ({ ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0); if (n !== cur && res[n]) show(n); });
 
 new IntersectionObserver(e => { if (e[0].isIntersecting && shown < res.length) more(); }, { rootMargin: "1200px" }).observe($("end"));
 // Jour / nuit : suit l'appareil tant qu'on n'a pas choisi
