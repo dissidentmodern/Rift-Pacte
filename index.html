@@ -30,8 +30,8 @@ h1{font-size:20px;margin:0}
 /* Lettres réduites de l'épaisseur du contour, pour que le titre garde la même taille */
 #logo.on i{--o:light-dark(#b98a2c,#dcb557);background:none;color:var(--a);-webkit-text-stroke:.09em var(--o);paint-order:stroke fill;font-size:.9em;letter-spacing:.085em;position:relative;top:-.045em;left:.04em}#logo.on i:last-child{color:var(--b)}#logo i.y{--o:light-dark(#7d5813,#94600f)!important}
 /* Réglages : un engrenage regroupe mode nuit, thème de couleurs et langue */
-.lg{position:relative;flex:none}#gb{width:44px;display:grid;place-items:center;border-radius:10px;background:var(--panel)}#gb[aria-expanded=true]{background:var(--on);color:var(--onink)}
-.lg svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#tm .d{fill:currentColor;stroke:none}
+.lg{position:relative;flex:none}#sb1{flex:none}#gb,#sb1{width:44px;display:grid;place-items:center;border-radius:10px;background:var(--panel)}#gb[aria-expanded=true]{background:var(--on);color:var(--onink)}
+.lg svg,#sb1 svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#tm .d{fill:currentColor;stroke:none}
 .lg img{flex:none;width:30px;height:20px;border-radius:3px;display:block;box-shadow:0 0 0 1px var(--line)}
 #gm{position:absolute;right:0;top:52px;z-index:10;width:min(300px,calc(100vw - 32px));padding:8px;border-radius:14px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 34px #0007}
 #gm h2{margin:8px 12px 4px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
@@ -135,7 +135,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
  /* Ligne 1 : titre, domaines, réglages. Ligne 2 : légende, recherche, filtres */
  .top{display:flex;align-items:center;gap:8px;padding-bottom:4px}
  .hd{display:contents}.hd h1{flex:none;font-size:clamp(26px,2.6vw,36px)}
- .doms{flex:1;max-width:760px;margin:0 auto;padding:0 12px}.lg{order:2}
+ .doms{flex:1;max-width:760px;margin:0 auto;padding:0 12px}#sb1,.lg{order:2}
  .doms button{min-height:62px;padding:5px 0}.doms img{width:28px;height:28px}.doms i{width:20px;height:20px}
  .lw{flex:none;margin:0}#leg{flex:none;width:clamp(210px,20vw,340px)}
  .bar{padding-top:12px;padding-bottom:12px}
@@ -162,7 +162,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 .amb{--c1:42%;--c2:58%;--g1:light-dark(color-mix(in srgb,var(--t1) var(--j1),#fff),color-mix(in srgb,var(--t1) var(--n1),#17191d));--g2:light-dark(color-mix(in srgb,var(--t2) var(--j2),#fff),color-mix(in srgb,var(--t2) var(--n2),#17191d));--on:linear-gradient(100deg,var(--t1),var(--t2));--onink:#fff;--ink:light-dark(#0e1013,#f1f2f4);--soft:light-dark(#0e1013,#d3d7de);--panel:light-dark(#ffffffd0,#0e101459);--line:light-dark(#17191d38,#ffffff30)}
 .amb main{min-height:100vh}.amb main,.amb .bar,.amb #side{background:linear-gradient(90deg,var(--g1),light-dark(#fff,#17191d) var(--c1) var(--c2),var(--g2))}
 /* Le dégradé couvre tout l'écran, panneau épinglé compris */
-.amb #side{background-size:100vw 100%}.amb .pin main,.amb .pin .bar{background-size:100vw 100%;background-position:-340px 0}.amb .doms button:not([aria-pressed=true]),.amb .chips button,.amb #gb,.amb .opts button{box-shadow:inset 0 0 0 1px light-dark(#17191d26,#ffffff24)}.amb #logo span{--h:light-dark(#fff,transparent);filter:drop-shadow(0 0 1px var(--h)) drop-shadow(0 0 1px var(--h)) drop-shadow(0 0 3px var(--h))}.amb input::placeholder{color:var(--soft);opacity:.72}/* Choix de la légende : chaque ligne porte ses deux couleurs */
+.amb #side{background-size:100vw 100%}.amb .pin main,.amb .pin .bar{background-size:100vw 100%;background-position:-340px 0}.amb .doms button:not([aria-pressed=true]),.amb .chips button,.amb #gb,.amb #sb1,.amb .opts button{box-shadow:inset 0 0 0 1px light-dark(#17191d26,#ffffff24)}.amb #logo span{--h:light-dark(#fff,transparent);filter:drop-shadow(0 0 1px var(--h)) drop-shadow(0 0 1px var(--h)) drop-shadow(0 0 3px var(--h))}.amb input::placeholder{color:var(--soft);opacity:.72}/* Choix de la légende : chaque ligne porte ses deux couleurs */
 #leg{display:flex;align-items:center;gap:8px;text-align:left}#leg span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#leg img{flex:none;width:20px;height:20px}
 #leg::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 2px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
 #lgd{border:0;padding:0;width:min(1000px,calc(100vw - 24px));max-width:none;height:min(860px,calc(100dvh - 32px));max-height:none;border-radius:18px;background:var(--bg);color:var(--ink);overflow:hidden}
@@ -208,13 +208,27 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 .gros .cd{max-width:720px;font-size:19px}.gros .cd .im{max-height:none}.gros .cd .m{font-size:17px}.gros .cd h2{font-size:28px}
 /* Téléphone et tablette : même espace de 10 px entre toutes les rangées et tous les menus */
 @media(max-width:959px){.top{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:0}.doms,.lw{margin-top:10px}.bar{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px}#list{padding-top:10px}.row,.lw{gap:10px}}
+/* Compteur de points */
+#sc{border:0;padding:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;background:#0c0d10;color:#fff}
+#sc[open]{display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);gap:8px;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}#st.tour .jo{transform:rotate(180deg)}
+.jo{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(120deg,var(--a) 15%,var(--b) 85%);display:grid;grid-template-columns:1fr 1fr;container-type:size;user-select:none;-webkit-user-select:none}
+.jo button{min-height:0;color:#fff;touch-action:manipulation;display:flex;align-items:center;font-size:clamp(34px,20cqmin,72px);line-height:1;opacity:.9}.jo button:first-child{padding-left:6%}.jo button:last-of-type{justify-content:flex-end;padding-right:6%}
+.jo button:active{background:#ffffff26}.jo button:focus-visible{outline-offset:-5px;outline-color:#fff}
+.jo div{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;pointer-events:none;text-align:center}
+.jo output{font-size:min(58cqh,44cqw);font-weight:900;line-height:.95;font-variant-numeric:tabular-nums;text-shadow:0 3px 14px #0007}.jo p{margin:0;font-size:clamp(14px,5cqmin,20px);font-weight:600}
+.jo.fin{box-shadow:inset 0 0 0 5px #f3dc9a}.jo.fin p{background:#f3dc9a;color:#17191d;border-radius:20px;padding:2px 14px}
+.sm{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px}.sm button{min-width:44px;padding:0 12px;border-radius:10px;background:#24272e;font-size:15px;font-weight:600}
+.sm [aria-pressed=true]{background:#f1f2f4;color:#17191d}.sm span{display:flex;align-items:center;gap:4px}.sm span button{padding:0 10px}.sm b{min-width:74px;text-align:center;font-size:15px}.sm small{flex-basis:100%;text-align:center;color:#b3b8c2;font-size:12.5px;line-height:1.3}
+.sm button{display:inline-flex;align-items:center;justify-content:center;gap:8px}.sm svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.sm i{font-style:normal}@media(max-width:799px){.sm i{display:none}}
+.sm .sur{background:#b81c28}
 </style>
 </head>
 <body>
 <div class="wrap">
 <main>
   <header class="top g">
-    <div class="hd"><img class="tete" src="tete.webp" alt="" width="96" height="96"><h1 id="logo" aria-label="Rift Pacte"><span aria-hidden="true"><i>RIFT</i> <i>PACTE</i></span></h1><div class="lg"><button id="gb" aria-expanded="false" aria-controls="gm"></button><div id="gm" hidden><button id="th" role="switch"></button><button id="tm" role="switch"></button><h2 data-t="size">Card size</h2><div class="zz" id="zz"><button id="zm"><i></i></button><div class="zr"><div id="zd"></div><input type="range" id="zi" min="0" step="1"></div><button id="zp"><i></i></button></div><h2 data-t="lang">Language</h2><div id="lm"></div></div></div></div>
+    <div class="hd"><img class="tete" src="tete.webp" alt="" width="96" height="96"><h1 id="logo" aria-label="Rift Pacte"><span aria-hidden="true"><i>RIFT</i> <i>PACTE</i></span></h1><button id="sb1"></button><div class="lg"><button id="gb" aria-expanded="false" aria-controls="gm"></button><div id="gm" hidden><button id="th" role="switch"></button><button id="tm" role="switch"></button><h2 data-t="size">Card size</h2><div class="zz" id="zz"><button id="zm"><i></i></button><div class="zr"><div id="zd"></div><input type="range" id="zi" min="0" step="1"></div><button id="zp"><i></i></button></div><h2 data-t="lang">Language</h2><div id="lm"></div></div></div></div>
     <div class="doms" id="doms"></div>
     <div class="lw"><button id="leg" aria-haspopup="dialog"></button><button id="seg" hidden></button></div>
   </header>
@@ -239,6 +253,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 </main>
 </div>
 <dialog id="card" aria-label="Card"></dialog>
+<dialog id="sc"><div class="sg" id="st"></div><div class="sm" id="sm"></div><div class="sg" id="sf"></div></dialog>
 <dialog id="lgd"><div class="lh"><input id="lq" type="search" autocomplete="off"><button id="lx" data-t="close">Close</button></div><div class="ll" id="ll"></div><p class="none" id="ln" hidden></p></dialog>
 <script src="logos.js"></script>
 <script src="cards.js"></script>
@@ -260,7 +275,7 @@ const TX = {
     ph: "Name, text, tag or code", search: "Search for a card", none: "None", less: "Colorless", legend: "Legend", pick: "Or pick a Legend",
     sort: "Sort by", s_e: "Energy, then name", s_n: "Name", s_m: "Might, then name", s_x: "Set and number",
     type: "Type", kw: "Keywords", sup: "Supertype", set: "Set", rar: "Rarity", pr: "Printing", tag: "Tag", art: "Artist", e: "Energy", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
-    cite: "Include cards that only mention the keyword", all: "All", more: "More", prefs: "Settings", night: "Night mode", noleg: "No Legend", findleg: "Find a Legend", noleg2: "No Legend found.", keep: "Keep the Legend and its Signature in view", unkeep: "Stop keeping them in view", size: "Card size", smaller: "Smaller cards", larger: "Larger cards", perrow: n => `${n} per row`, tint: "Color theme", tinton: "Turn on color theme", tintoff: "Turn off color theme", fav: "Add to favorites", unfav: "Remove from favorites", favs: "Favorites", favonly: "Favorites only", fav_l: x => `Add to ${x} favorites`, unfav_l: x => `Remove from ${x} favorites`, favs_l: x => `${x} favorites`, favonly_l: x => `${x} favorites only`, nofav: "No favorites yet. Tap the star under a card to add it.", lgl: "Legality", p_std: "Regular art", l_std: "Standard legal", l_duo: "2v2 legal", l_ban: "Banned", ban1: "Banned", ban2: "Banned in 2v2", since1: d => `Banned in Standard and 2v2 since ${d}`, since2: d => `Banned in 2v2 only since ${d}`, bnote: d => `Riot's tournament ban list, last changed ${d}. Dates may differ in Korean and Traditional Chinese regions. Before an event, check the`, blink: "official list", pin: "Pin", unpin: "Unpin", find: "Find a keyword", nokw: "No keyword found.", to: "to", remove: "Remove", empty: "No card matches. Remove a filter above.",
+    cite: "Include cards that only mention the keyword", all: "All", more: "More", score: "Score tracker", sP: (i, n) => i ? (n === 2 ? "Opponent" : "Player " + (i + 1)) : "You", sT: i => i ? "Opponents" : "Your team", sWin: "Victory Score reached", sM: { duo: "1v1", tri: "3-player free-for-all", qua: "4-player free-for-all", team: "2v2" }, sBut: "Goal", sTurn: "Face to face", sNew: "New game", sSure: "Reset scores?", sNote: "For friendly and Casual games. At Competitive and Professional events, keep score in writing.", prefs: "Settings", night: "Night mode", noleg: "No Legend", findleg: "Find a Legend", noleg2: "No Legend found.", keep: "Keep the Legend and its Signature in view", unkeep: "Stop keeping them in view", size: "Card size", smaller: "Smaller cards", larger: "Larger cards", perrow: n => `${n} per row`, tint: "Color theme", tinton: "Turn on color theme", tintoff: "Turn off color theme", fav: "Add to favorites", unfav: "Remove from favorites", favs: "Favorites", favonly: "Favorites only", fav_l: x => `Add to ${x} favorites`, unfav_l: x => `Remove from ${x} favorites`, favs_l: x => `${x} favorites`, favonly_l: x => `${x} favorites only`, nofav: "No favorites yet. Tap the star under a card to add it.", lgl: "Legality", p_std: "Regular art", l_std: "Standard legal", l_duo: "2v2 legal", l_ban: "Banned", ban1: "Banned", ban2: "Banned in 2v2", since1: d => `Banned in Standard and 2v2 since ${d}`, since2: d => `Banned in 2v2 only since ${d}`, bnote: d => `Riot's tournament ban list, last changed ${d}. Dates may differ in Korean and Traditional Chinese regions. Before an event, check the`, blink: "official list", pin: "Pin", unpin: "Unpin", find: "Find a keyword", nokw: "No keyword found.", to: "to", remove: "Remove", empty: "No card matches. Remove a filter above.",
     n: n => n + (n === 1 ? " card" : " cards"), see: n => "Show " + n, card: "Card", noimg: "Image unavailable", load: "Loading…", fail: "Image not loaded",
     prev: "Previous", next: "Next", nodom: "No domain", illus: "Illustrated by ", text: "Official text",
     f1: d => `Data: Riot's official card gallery, retrieved ${d}. Images: Piltover Archive. Ban list: Riot, ${day(BANS.date)}. Prices are not included.`,
@@ -271,7 +286,7 @@ const TX = {
     ph: "Nom, texte, tag ou code", search: "Rechercher une carte", none: "Aucune", less: "Incolore", legend: "Légende", pick: "Ou choisis une légende",
     sort: "Trier par", s_e: "Coût, puis nom", s_n: "Nom", s_m: "Might, puis nom", s_x: "Extension et numéro",
     type: "Type", kw: "Mots-clés", sup: "Supertype", set: "Extension", rar: "Rareté", pr: "Version", tag: "Tag", art: "Artiste", e: "Coût", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
-    cite: "Inclure les cartes qui citent seulement le mot-clé", all: "Tous", more: "Plus", prefs: "Réglages", night: "Mode nuit", noleg: "Aucune légende", findleg: "Chercher une légende", noleg2: "Aucune légende trouvée.", keep: "Garder la légende et sa Signature en vue", unkeep: "Ne plus les garder en vue", size: "Taille des cartes", smaller: "Cartes plus petites", larger: "Cartes plus grandes", perrow: n => `${n} par ligne`, tint: "Thème de couleurs", tinton: "Activer le thème de couleurs", tintoff: "Désactiver le thème de couleurs", fav: "Ajouter aux favoris", unfav: "Retirer des favoris", favs: "Favoris", favonly: "Favoris seulement", fav_l: x => `Ajouter aux favoris pour ${x}`, unfav_l: x => `Retirer des favoris pour ${x}`, favs_l: x => `Favoris pour ${x}`, favonly_l: x => `Favoris pour ${x} seulement`, nofav: "Aucun favori pour l'instant. Touche l'étoile sous une carte pour l'ajouter.", lgl: "Légalité", p_std: "Version normale", l_std: "Légale en Standard", l_duo: "Légale en 2v2", l_ban: "Bannie", ban1: "Bannie", ban2: "Bannie en 2v2", since1: d => `Bannie en Standard et en 2v2 depuis le ${d}`, since2: d => `Bannie en 2v2 seulement depuis le ${d}`, bnote: d => `Liste des cartes bannies en tournoi par Riot, modifiée le ${d}. Les dates peuvent différer en Corée et dans les régions en chinois traditionnel. Avant un tournoi, vérifie la`, blink: "liste officielle", pin: "Épingler", unpin: "Détacher", find: "Chercher un mot-clé", nokw: "Aucun mot-clé trouvé.", to: "à", remove: "Retirer", empty: "Aucune carte ne correspond. Retire un filtre ci-dessus.",
+    cite: "Inclure les cartes qui citent seulement le mot-clé", all: "Tous", more: "Plus", score: "Compteur de points", sP: (i, n) => i ? (n === 2 ? "Adversaire" : "Joueur " + (i + 1)) : "Toi", sT: i => i ? "Adversaires" : "Ton équipe", sWin: "Score de victoire atteint", sM: { duo: "1 contre 1", tri: "Chacun pour soi à 3", qua: "Chacun pour soi à 4", team: "2 contre 2" }, sBut: "Objectif", sTurn: "Face à face", sNew: "Nouvelle partie", sSure: "Remettre à zéro ?", sNote: "Parties amicales et Casual. En Competitive et Professional, le score se note par écrit.", prefs: "Réglages", night: "Mode nuit", noleg: "Aucune légende", findleg: "Chercher une légende", noleg2: "Aucune légende trouvée.", keep: "Garder la légende et sa Signature en vue", unkeep: "Ne plus les garder en vue", size: "Taille des cartes", smaller: "Cartes plus petites", larger: "Cartes plus grandes", perrow: n => `${n} par ligne`, tint: "Thème de couleurs", tinton: "Activer le thème de couleurs", tintoff: "Désactiver le thème de couleurs", fav: "Ajouter aux favoris", unfav: "Retirer des favoris", favs: "Favoris", favonly: "Favoris seulement", fav_l: x => `Ajouter aux favoris pour ${x}`, unfav_l: x => `Retirer des favoris pour ${x}`, favs_l: x => `Favoris pour ${x}`, favonly_l: x => `Favoris pour ${x} seulement`, nofav: "Aucun favori pour l'instant. Touche l'étoile sous une carte pour l'ajouter.", lgl: "Légalité", p_std: "Version normale", l_std: "Légale en Standard", l_duo: "Légale en 2v2", l_ban: "Bannie", ban1: "Bannie", ban2: "Bannie en 2v2", since1: d => `Bannie en Standard et en 2v2 depuis le ${d}`, since2: d => `Bannie en 2v2 seulement depuis le ${d}`, bnote: d => `Liste des cartes bannies en tournoi par Riot, modifiée le ${d}. Les dates peuvent différer en Corée et dans les régions en chinois traditionnel. Avant un tournoi, vérifie la`, blink: "liste officielle", pin: "Épingler", unpin: "Détacher", find: "Chercher un mot-clé", nokw: "Aucun mot-clé trouvé.", to: "à", remove: "Retirer", empty: "Aucune carte ne correspond. Retire un filtre ci-dessus.",
     n: n => n + (n > 1 ? " cartes" : " carte"), see: n => "Voir " + n, card: "Carte", noimg: "Image indisponible", load: "Chargement…", fail: "Image non chargée",
     prev: "Précédente", next: "Suivante", nodom: "Sans domaine", illus: "Illustration : ", text: "Texte officiel",
     f1: d => `Données : galerie officielle de Riot, relevée le ${d}. Images : Piltover Archive. Cartes bannies : liste de Riot du ${day(BANS.date)}. Les prix ne sont pas inclus.`,
@@ -387,6 +402,8 @@ document.documentElement.lang = lang;
 for (const x of document.querySelectorAll("[data-t]")) x.textContent = t(x.dataset.t);
 $("side").setAttribute("aria-label", t("filters")); $("card").setAttribute("aria-label", t("card"));
 $("q").placeholder = t("ph"); $("q").setAttribute("aria-label", t("search")); $("fl").href = t("href");
+$("sb1").setAttribute("aria-label", t("score")); $("sb1").title = t("score"); $("sc").setAttribute("aria-label", t("score"));
+$("sb1").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M12 5v14M6 10l1.500-1v6M16.200 10l1.500-1v6"/></svg>';
 $("gb").setAttribute("aria-label", t("prefs")); $("gb").title = t("prefs");
 $("gb").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="' + GEAR + '"/></svg>';
 $("lm").innerHTML = Object.entries(LANGS).map(([k, l]) => `<button data-l="${k}" lang="${k}" aria-pressed="${k === lang}"><img src="${l.flag}" alt=""><span>${l.name}${l.cards ? "" : `<small>${TX[k].soon}</small>`}</span></button>`).join("");
@@ -559,6 +576,41 @@ function setZoom(i) {
 $("zi").oninput = e => setZoom(+e.target.value);
 $("zm").onclick = () => setZoom(+$("zi").value - 1); $("zp").onclick = () => setZoom(+$("zi").value + 1);
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawZoom, 100); });
+// Compteur de points : 8 pour gagner, 11 en 2 contre 2 (règles officielles) ; l'objectif se règle, certaines cartes le changent
+const MODES = { duo: ["1v1", 2, 8], tri: ["3", 3, 8], qua: ["4", 4, 8], team: ["2v2", 2, 11] };
+let P = { m: "duo", but: 8, s: [0, 0], tour: null }; try { const o = JSON.parse(localStorage.getItem("rp-score")); if (o && MODES[o.m]) P = { ...P, ...o }; } catch (e) {}
+const keepP = () => { try { localStorage.setItem("rp-score", JSON.stringify(P)); } catch (e) {} };
+const turned = () => P.tour ?? (innerHeight > innerWidth && matchMedia("(pointer:coarse)").matches);
+let sure = false, wake = null;
+const awake = async () => { try { wake = await navigator.wakeLock.request("screen"); } catch (e) {} };
+function drawScore() {
+  const n = P.s.length, L = LEG[S.leg], C = [["Mind", "Mind"], ["Fury", "Fury"], ["Calm", "Calm"], ["Chaos", "Chaos"]]; if (L) C[0] = [L.d[0], L.d[L.d.length - 1]];
+  const box = i => {
+    const v = P.s[i], win = v >= P.but && P.s.every((x, j) => j === i || x < v), nm = t(P.m === "team" ? "sT" : "sP")(i, n);
+    return `<section class="jo${win ? " fin" : ""}" style="--a:${DOM[C[i][0]]};--b:${DOM[C[i][1]]}" aria-label="${nm}"><button data-p="${i}" data-v="-1" aria-label="${nm} : -1">−</button><button data-p="${i}" data-v="1" aria-label="${nm} : +1">+</button><div><output>${v}</output><p>${win ? t("sWin") : nm + " · " + v + "/" + P.but}</p></div></section>`;
+  };
+  // Le joueur 1 est en bas ; les autres sont en face
+  $("st").innerHTML = (n === 4 ? [1, 2] : n === 3 ? [1, 2] : [1]).map(box).join(""); $("sf").innerHTML = (n === 4 ? [0, 3] : [0]).map(box).join("");
+  $("st").classList.toggle("tour", turned());
+  $("sm").innerHTML = `<button data-c="x" aria-label="${t("close")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><i>${t("close")}</i></button><span>${Object.entries(MODES).map(([k, m]) => `<button data-m="${k}" aria-pressed="${k === P.m}" aria-label="${t("sM")[k]}">${m[0]}</button>`).join("")}</span>`
+    + `<span><button data-b="-1" aria-label="${t("sBut")} -1">−</button><b>${t("sBut")} ${P.but}</b><button data-b="1" aria-label="${t("sBut")} +1">+</button></span><button data-c="t" aria-pressed="${turned()}" aria-label="${t("sTurn")}" title="${t("sTurn")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg><i>${t("sTurn")}</i></button><button data-c="r"${sure ? ' class="sur"' : ""} aria-label="${t(sure ? "sSure" : "sNew")}" title="${t("sNew")}">${sure ? "0 ?" : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12a7.500 7.500 0 1 0 2.500-5.600M4 3.500v4h4"/></svg>'}<i>${t(sure ? "sSure" : "sNew")}</i></button><small>${t("sNote")}</small>`;
+}
+$("sb1").onclick = () => { sure = false; drawScore(); $("sc").showModal(); push(); awake(); };
+$("sc").addEventListener("close", () => { if (wake) { wake.release().catch(() => {}); wake = null; } });
+$("sc").addEventListener("cancel", e => { e.preventDefault(); close(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && $("sc").open) awake(); });
+$("sc").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return; const d = { ...b.dataset }, was = sure; sure = false;
+  if (d.c === "x") return close();
+  if (d.p) P.s[d.p] = Math.max(0, P.s[d.p] + +d.v);
+  else if (d.m) { if (d.m !== P.m) { P.m = d.m; P.but = MODES[d.m][2]; P.s = Array(MODES[d.m][1]).fill(0); } }
+  else if (d.b) P.but = Math.max(1, P.but + +d.b);
+  else if (d.c === "t") P.tour = !turned();
+  else if (d.c === "r") { if (was || P.s.every(x => !x)) { P.s = P.s.map(() => 0); P.but = MODES[P.m][2]; } else sure = true; }
+  keepP(); drawScore();
+  const q = d.p ? `[data-p="${d.p}"][data-v="${d.v}"]` : d.m ? `[data-m="${d.m}"]` : d.b ? `[data-b="${d.b}"]` : `[data-c="${d.c}"]`; $("sc").querySelector(q).focus({ preventScroll: true });
+};
+addEventListener("resize", () => { if ($("sc").open) drawScore(); });
 // Panneau et fiche : le bouton Retour du téléphone les ferme
 let back = false;
 const push = () => { try { history.pushState({ o: 1 }, ""); back = true; } catch (e) { back = false; } };
@@ -571,7 +623,7 @@ function drawPin() {
   $("pn").hidden = !dock.matches; $("pn").textContent = t(pin ? "unpin" : "pin");
 }
 const setPin = v => { pin = v; try { localStorage.setItem("rp-epingle", v ? "1" : "0"); } catch (e) {} drawPin(); };
-const shut = () => { $("side").classList.toggle("open", docked()); document.body.style.overflow = ""; if ($("card").open) $("card").close(); if ($("lgd").open) $("lgd").close(); };
+const shut = () => { $("side").classList.toggle("open", docked()); document.body.style.overflow = ""; if ($("card").open) $("card").close(); if ($("lgd").open) $("lgd").close(); if ($("sc").open) $("sc").close(); };
 const close = () => { if (back) { back = false; history.back(); } shut(); };
 addEventListener("popstate", () => { back = false; shut(); });
 $("fb").onclick = () => { $("side").classList.add("open"); if (!wide.matches) document.body.style.overflow = "hidden"; push(); };
