@@ -283,7 +283,7 @@ for (const c of CARDS) c.find = flat([title(c), c.n + " " + (c.s || ""), c.code,
 // Une Signature compte aussi comme sort, unité ou équipement
 const kinds = c => c.sup === "Signature" ? [c.type, "Signature"] : [c.type];
 const GROUPS = [
-  ["type", "type", uniq(c => kinds(c), ["Legend", "Unit", "Spell", "Gear", "Signature", "Battlefield", "Rune", "Token"]), c => kinds(c)],
+  ["type", "type", uniq(c => kinds(c), ["Legend", "Signature", "Unit", "Spell", "Gear", "Battlefield", "Rune", "Token"]), c => kinds(c)],
   ["kw", "kw", uniq(c => [...c.k, ...c.kc], ["Action", "Reaction", "Hidden", "Ambush", "Quick-Draw"]), c => S.cite ? [...c.k, ...c.kc] : S.leg === "Grandmaster at Arms" && c.n === "Jax" && c.s === "Unmatched" ? [...c.k, "Reaction"] : c.k],
   ["sup", "sup", uniq(c => c.sup), c => [c.sup]],
   ["set", "set", Object.keys(SETS), c => [c.set]],
