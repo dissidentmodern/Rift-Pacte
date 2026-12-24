@@ -28,6 +28,7 @@ h1{font-size:20px;margin:0}
 .doms i{border-radius:50%;background:#8b919c;width:24px;height:24px;margin:4px}
 .doms [aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--ink)}
 .doms [aria-pressed=true] img{filter:brightness(0) invert(1)}
+#leg{width:100%;height:46px;margin-top:8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 10px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border-radius:10px;margin-top:8px;padding:3px}
 .seg button{border-radius:8px;font-size:14px;min-height:40px}
 .seg [aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:600}
@@ -84,7 +85,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 @media(max-width:420px){.doms{gap:4px}.doms button{font-size:12px}}
 @media(min-width:600px){#list{--n:4}}
 @media(min-width:960px){
- .doms{max-width:760px}.seg{max-width:420px}
+ .doms{max-width:760px}.seg,#leg{max-width:420px}
  .wrap{display:grid;grid-template-columns:340px minmax(0,1fr)}
  #side{position:sticky;top:0;height:100vh;display:flex;border-right:1px solid var(--line);z-index:1}
  #fb,#sx,#ok{display:none}
@@ -103,6 +104,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
   <header class="top g">
     <h1>Rift Pacte</h1>
     <div class="doms" id="doms"></div>
+    <select id="leg" aria-label="Légende"></select>
     <div class="seg" id="seg"><button data-m="play">Jouables avec</button><button data-m="any">Contient au moins une</button></div>
   </header>
   <div class="bar g">
@@ -147,12 +149,20 @@ const GROUPS = [
 const RANGES = [["e", "Coût (Energy)"], ["p", "Power"], ["m", "Might"]].map(([k, t]) => [k, t, Math.max(...CARDS.map(c => c[k] ?? 0))]);
 const SELS = [["tag", "Tag", uniq(c => c.tags), c => c.tags], ["art", "Artiste", uniq(c => c.a), c => [c.a]]];
 
-const blank = pr => ({ dom: [], mode: "play", q: "", cite: false, sort: "e", tag: "", art: "", ...Object.fromEntries(GROUPS.map(g => [g[0], []])), ...Object.fromEntries(RANGES.map(r => [r[0], null])), pr });
+// Légendes : une entrée par titre, rangée au nom du champion
+const champs = new Set(CARDS.filter(c => c.sup === "Champion").map(c => c.n));
+const LEG = {};
+for (const c of CARDS) if (c.type === "Legend" && c.pr === "Standard") LEG[c.n] = { d: c.d, tag: c.tags.find(t => champs.has(t)) || c.tags[0] };
+// Règles de construction : couleurs de la légende, cartes sans couleur, et seulement ses propres cartes Signature
+const fits = (c, l) => c.type === "Legend" ? c.n === S.leg : c.sup !== "Token" && (c.sup !== "Signature" || c.tags.includes(l.tag)) && c.d.length > 0 && c.d.every(x => x === "Colorless" || l.d.includes(x));
+
+const blank = pr => ({ leg: "", dom: [], mode: "play", q: "", cite: false, sort: "e", tag: "", art: "", ...Object.fromEntries(GROUPS.map(g => [g[0], []])), ...Object.fromEntries(RANGES.map(r => [r[0], null])), pr });
 let S = blank(["Standard"]);
-try { const o = JSON.parse(localStorage.getItem("rb-filtres")); if (o) S = { ...S, ...o }; } catch (e) {}
+try { const o = JSON.parse(localStorage.getItem("rb-filtres")); if (o) S = { ...S, ...o }; if (!LEG[S.leg]) S.leg = ""; } catch (e) {}
 
 function test(c, skip) {
-  if (S.dom.length && skip !== "dom") {
+  if (LEG[S.leg]) { if (!fits(c, LEG[S.leg])) return false; }
+  else if (S.dom.length && skip !== "dom") {
     if (!c.d.length) return false;
     if (S.mode === "play" ? !c.d.every(x => S.dom.includes(x)) : !c.d.some(x => S.dom.includes(x))) return false;
   }
@@ -170,6 +180,7 @@ const cmp = (a, b) => S.sort === "x" ? so.indexOf(a.set) - so.indexOf(b.set) || 
 // Éléments fixes
 $("doms").innerHTML = Object.keys(DOM).map(d => `<button data-d="${d}" style="--c:${DOM[d]}">${LOGOS[d] ? `<img src="${LOGOS[d]}" alt="">` : "<i></i>"}${d === "Colorless" ? "Aucune" : d}</button>`).join("");
 $("doms").lastChild.setAttribute("aria-label", "Incolore");
+$("leg").innerHTML = `<option value="">Ou choisis une légende</option>` + Object.entries(LEG).map(([n, l]) => [n, l.tag + ", " + n]).sort((a, b) => a[1].localeCompare(b[1])).map(([n, t]) => `<option value="${esc(n)}">${esc(t)}</option>`).join("");
 $("sb").innerHTML = `<h2>Trier par</h2><select id="sort">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join("")}</select>`
   + GROUPS.slice(0, 1).map(grp).join("")
   + `<h2>Stats</h2>` + RANGES.map(([k, t, max]) => `<div class="rg"><div><span>${t}</span><span id="v-${k}"></span></div><div class="tr"><input type="range" id="lo-${k}" min="0" max="${max}" aria-label="${t} minimum"><input type="range" id="hi-${k}" min="0" max="${max}" aria-label="${t} maximum"></div></div>`).join("")
@@ -203,7 +214,7 @@ function draw() {
   $("cnt").textContent = n; $("ok").textContent = "Voir " + n;
   for (const b of $("doms").children) b.setAttribute("aria-pressed", S.dom.includes(b.dataset.d));
   for (const b of $("seg").children) b.setAttribute("aria-pressed", S.mode === b.dataset.m);
-  $("seg").hidden = !S.dom.length;
+  $("seg").hidden = !S.dom.length || !!S.leg; $("leg").value = S.leg;
   for (const [k, , , get] of GROUPS) {
     const n = {}; for (const c of CARDS) if (test(c, k)) for (const x of get(c)) n[x] = (n[x] || 0) + 1;
     for (const b of document.querySelectorAll(`[data-k=${k}]`)) {
@@ -215,6 +226,7 @@ function draw() {
   for (const [k] of SELS) $("s-" + k).value = S[k];
   $("sort").value = S.sort; $("cite").checked = S.cite; if ($("q").value !== S.q) $("q").value = S.q;
   const ch = [];
+  if (S.leg) ch.push(["leg", "", LEG[S.leg].tag]);
   for (const [k] of GROUPS) for (const v of S[k]) ch.push([k, v, SETS[v] || v]);
   for (const [k, t] of RANGES) if (S[k]) ch.push([k, "", t.split(" ")[0] + " " + $("v-" + k).textContent]);
   for (const [k] of SELS) if (S[k]) ch.push([k, "", S[k]]);
@@ -225,10 +237,11 @@ function draw() {
 const go = () => { draw(); const y = document.querySelector(".top").offsetHeight; if (scrollY > y) scrollTo(0, y); };
 const flip = (a, v) => a.includes(v) ? a.filter(x => x !== v) : [...a, v];
 
-$("doms").onclick = e => { const b = e.target.closest("button"); if (b) { S.dom = flip(S.dom, b.dataset.d); go(); } };
+$("doms").onclick = e => { const b = e.target.closest("button"); if (b) { S.leg = ""; S.dom = flip(S.dom, b.dataset.d); go(); } };
+$("leg").onchange = e => { S.leg = e.target.value; S.dom = S.leg ? [...LEG[S.leg].d] : []; S.mode = "play"; go(); };
 $("seg").onclick = e => { const b = e.target.closest("button"); if (b) { S.mode = b.dataset.m; go(); } };
 $("sb").onclick = e => { const b = e.target.closest("[data-k]"); if (b) { S[b.dataset.k] = flip(S[b.dataset.k], b.dataset.v); go(); } };
-$("chips").onclick = e => { const b = e.target.closest("button"); if (!b) return; const { x, v } = b.dataset; S[x] = v ? S[x].filter(y => y !== v) : RANGES.some(r => r[0] === x) ? null : ""; go(); };
+$("chips").onclick = e => { const b = e.target.closest("button"); if (!b) return; const { x, v } = b.dataset; if (x === "leg") S.dom = []; S[x] = v ? S[x].filter(y => y !== v) : RANGES.some(r => r[0] === x) ? null : ""; go(); };
 let tm; $("q").oninput = e => { S.q = e.target.value; clearTimeout(tm); tm = setTimeout(go, 150); };
 $("cite").onchange = e => { S.cite = e.target.checked; go(); };
 $("sort").onchange = e => { S.sort = e.target.value; go(); };
