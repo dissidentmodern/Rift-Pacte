@@ -185,7 +185,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
     <div class="hd"><img class="tete" src="tete.webp" alt="" width="96" height="96"><h1 id="logo" aria-label="Rift Pacte"><span aria-hidden="true"><i>RIFT</i> <i>PACTE</i></span></h1><button id="th"></button><button id="tm"></button><div class="zz" id="zz"><button id="zm"><i></i></button><div class="zr"><div id="zd"></div><input type="range" id="zi" min="0" step="1"></div><button id="zp"><i></i></button></div><div class="lg"><button id="lb" aria-expanded="false" aria-controls="lm"></button><div id="lm" hidden></div></div></div>
     <div class="doms" id="doms"></div>
     <div class="lw"><select id="leg" aria-label="Legend"></select><button id="lt" hidden></button></div>
-    <div class="seg" id="seg"><button data-m="play" data-t="play">Playable with</button><button data-m="any" data-t="any">Contains at least one</button></div>
+    <div class="seg" id="seg"><button data-m="play"></button><button data-m="any"></button></div>
   </header>
   <div class="bar g">
     <div class="row"><input id="q" type="search" placeholder="Name, text, tag or code" aria-label="Search for a card" autocomplete="off"><button class="solid" id="fb">Filters</button></div>
@@ -224,7 +224,7 @@ const LANGS = {
 };
 const TX = {
   en: {
-    lang: "Language", dark: "Switch to dark mode", light: "Switch to light mode", soon: "", filters: "Filters", close: "Close", clear: "Clear all", play: "Playable with", any: "Contains at least one",
+    lang: "Language", dark: "Switch to dark mode", light: "Switch to light mode", soon: "", filters: "Filters", close: "Close", clear: "Clear all", play1: d => `${d} only`, any1: d => `${d} + dual`, play: "Only these colors", any: "At least one of them",
     ph: "Name, text, tag or code", search: "Search for a card", none: "None", less: "Colorless", legend: "Legend", pick: "Or pick a Legend",
     sort: "Sort by", s_e: "Energy, then name", s_n: "Name", s_m: "Might, then name", s_x: "Set and number",
     type: "Type", kw: "Keywords", sup: "Supertype", set: "Set", rar: "Rarity", pr: "Printing", tag: "Tag", art: "Artist", e: "Energy", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
@@ -235,7 +235,7 @@ const TX = {
     f2: "Rift Pacte is a free, unofficial fan-made card library for Riftbound.", legal: "Terms and privacy", href: "legal.html#en",
   },
   fr: {
-    lang: "Langue", dark: "Passer en mode nuit", light: "Passer en mode jour", soon: "cartes en anglais pour l'instant", filters: "Filtres", close: "Fermer", clear: "Tout effacer", play: "Jouables avec", any: "Contient au moins une",
+    lang: "Langue", dark: "Passer en mode nuit", light: "Passer en mode jour", soon: "cartes en anglais pour l'instant", filters: "Filtres", close: "Fermer", clear: "Tout effacer", play1: d => `${d} seulement`, any1: d => `${d} + bicolores`, play: "Seulement ces couleurs", any: "Au moins une d'elles",
     ph: "Nom, texte, tag ou code", search: "Rechercher une carte", none: "Aucune", less: "Incolore", legend: "Légende", pick: "Ou choisis une légende",
     sort: "Trier par", s_e: "Coût, puis nom", s_n: "Nom", s_m: "Might, puis nom", s_x: "Extension et numéro",
     type: "Type", kw: "Mots-clés", sup: "Supertype", set: "Extension", rar: "Rareté", pr: "Version", tag: "Tag", art: "Artiste", e: "Coût", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
@@ -404,7 +404,7 @@ function draw() {
   const n = t("n")(res.length);
   $("cnt").textContent = n; $("ok").textContent = t("see")(n);
   for (const b of $("doms").children) b.setAttribute("aria-pressed", S.dom.includes(b.dataset.d));
-  for (const b of $("seg").children) b.setAttribute("aria-pressed", S.mode === b.dataset.m);
+  for (const b of $("seg").children) { const m = b.dataset.m; b.setAttribute("aria-pressed", S.mode === m); b.textContent = S.dom.length === 1 ? t(m + "1")(S.dom[0]) : t(m); }
   const lc = Object.keys(DOM).filter(d => S.dom.includes(d)), two = lc.length > 0 && lc.length < 3;
   $("logo").classList.toggle("on", two);
   if (two) { $("logo").style.setProperty("--a", INK[lc[0]]); $("logo").style.setProperty("--b", INK[lc[lc.length - 1]]); }
@@ -413,7 +413,7 @@ function draw() {
   const pick = LEG[S.leg] ? LEG[S.leg].d : Object.keys(DOM).filter(d => d !== "Colorless" && S.dom.includes(d));
   const amb = tint && pick.length > 0 && pick.length < 3, de = document.documentElement; de.classList.toggle("amb", amb);
   if (amb) [pick[0], pick[pick.length - 1]].forEach((d, i) => { const [n, j] = DOSE[d] || [34, 17]; de.style.setProperty("--t" + ++i, DOM[d]); de.style.setProperty("--n" + i, n + "%"); de.style.setProperty("--j" + i, j + "%"); });
-  $("seg").hidden = !S.dom.length || !!S.leg; $("leg").value = S.leg;
+  $("seg").hidden = !S.dom.some(d => d !== "Colorless") || !!S.leg; $("leg").value = S.leg;
   for (const [k, , , get] of GROUPS) {
     const n = {}; for (const c of CARDS) if (test(c, k)) for (const x of get(c)) n[x] = (n[x] || 0) + 1;
     for (const b of document.querySelectorAll(`[data-k=${k}]`)) {
