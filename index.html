@@ -111,9 +111,13 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 .so{padding:14px 0}.so h2{margin-top:0}
 
 @media(min-width:960px){
- .top{display:grid;grid-template-columns:minmax(0,760px) minmax(240px,1fr);column-gap:16px;align-items:start}
- .hd{grid-column:1/-1}.doms{grid-row:2/4}.lw{margin-top:10px;max-width:380px}.seg{max-width:380px}.seg{margin-top:6px}.seg button{min-height:34px}
- .top:has(.seg[hidden]) #leg{height:68px}
+ /* Ligne 1 : titre, domaines, réglages. Ligne 2 : légende, recherche, filtres */
+ .top{display:flex;align-items:center;gap:8px;padding-bottom:4px}
+ .hd{display:contents}.hd h1{flex:none;font-size:clamp(26px,2.6vw,36px)}
+ .doms{flex:1;max-width:760px;margin:0 auto;padding:0 12px}#th,.lg{order:2}
+ .doms button{min-height:62px;padding:5px 0}.doms img{width:28px;height:28px}.doms i{width:20px;height:20px}
+ .lw{flex:none;width:clamp(210px,20vw,340px);margin:0}
+ .seg{flex:none;width:320px;margin:0}.seg button{min-height:40px;padding:0 6px;line-height:1.1}
  .bar{padding-top:12px;padding-bottom:12px}
  #side{right:auto;width:380px;border-right:1px solid var(--line);box-shadow:0 0 40px #0008}
  #side.open{animation:tir .18s ease-out}
@@ -398,7 +402,9 @@ sys.addEventListener("change", theme);
 $("lb").onclick = () => { const o = $("lm").hidden; $("lm").hidden = !o; $("lb").setAttribute("aria-expanded", o); };
 $("lm").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; lang = b.dataset.l; try { localStorage.setItem("rp-langue", lang); } catch (e) {} build(); draw(); shutLang(); $("lb").focus(); };
 const shutLang = () => { $("lm").hidden = true; $("lb").setAttribute("aria-expanded", false); };
-const wide = matchMedia("(min-width:960px)");
+const wide = matchMedia("(min-width:960px)"), lw = document.querySelector(".lw");
+const place = () => wide.matches ? $("q").before(lw, $("seg")) : $("doms").after(lw, $("seg"));
+wide.addEventListener("change", place); place();
 addEventListener("click", e => { if (!e.target.closest(".lg")) shutLang(); });
 addEventListener("keydown", e => { if (e.key === "Escape") { shutLang(); if ($("side").classList.contains("open") && !$("card").open) close(); } });
 build(); theme(); draw();
