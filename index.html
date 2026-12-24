@@ -72,6 +72,7 @@ h1{font-size:20px;margin:0}
 .im img{width:100%;height:100%;object-fit:contain;display:block}
 .im p{margin:0;padding:8px;font-size:13px;text-align:center;color:var(--soft)}
 #list span{display:block;font-size:13px;line-height:1.25;padding:5px 2px 0}
+.fil{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 /* Bandoulière des cartes bannies, en travers de l'illustration */
 .im{position:relative}.rb{position:absolute;inset:0;overflow:hidden;container-type:size;pointer-events:none}
 .rb b{position:absolute;left:50%;top:30%;width:150%;transform:translate(-50%,-50%) rotate(-24deg);padding:.22em 0;background:#cf5a5ac7;color:#fbf4e6;font-size:13cqw;line-height:1.1;font-weight:800;letter-spacing:.06em;text-align:center;text-transform:uppercase;text-shadow:0 1px 3px #5a1010b0;box-shadow:0 2px 8px #0005}
@@ -280,12 +281,21 @@ const plain = t => t.replace(/:rb_energy_(\d+):/g, "($1)").replace(/:rb_might:/g
 for (const c of CARDS) c.find = flat([title(c), c.n + " " + (c.s || ""), c.code, c.tags.join(" "), plain(c.t).replace(/<[^>]+>/g, " ")].join(" "));
 
 // Groupes à cocher : [clé, titre, valeurs, lecture sur la carte]
-// Une Signature compte aussi comme sort, unité ou équipement
-const kinds = c => c.sup === "Signature" ? [c.type, "Signature"] : [c.type];
+// Supertypes rangés dans Type. "Basic" n'est pas repris (ce sont exactement les runes), ni "Champion" sur les 4 légendes de démarrage
+const supOf = c => c.type === "Legend" || c.sup === "Basic" ? null : c.sup;
+// Un supertype précise les types cochés qui peuvent l'avoir (Unit + Champion = unités championnes) ; sinon il s'ajoute (Legend + Signature = les deux)
+const PAIR = new Set(CARDS.filter(supOf).map(c => c.type + "/" + c.sup));
+function kindOk(c) {
+  const T = S.type, P = S.sup; if (!T.length && !P.length) return true;
+  const can = ty => P.some(s => PAIR.has(ty + "/" + s)), in2 = P.includes(supOf(c));
+  // Supertypes qui ne précisent aucun type coché : ils s'ajoutent tout seuls
+  if (in2 && !T.some(ty => PAIR.has(ty + "/" + supOf(c)))) return true;
+  return T.includes(c.type) && (!can(c.type) || in2);
+}
 const GROUPS = [
-  ["type", "type", uniq(c => kinds(c), ["Legend", "Signature", "Unit", "Spell", "Gear", "Battlefield", "Rune", "Token"]), c => kinds(c)],
+  ["type", "type", uniq(c => c.type === "Token" ? [] : c.type, ["Legend", "Unit", "Spell", "Gear", "Battlefield", "Rune"]), c => [c.type]],
   ["kw", "kw", uniq(c => [...c.k, ...c.kc], ["Action", "Reaction", "Hidden", "Ambush", "Quick-Draw"]), c => S.cite ? [...c.k, ...c.kc] : S.leg === "Grandmaster at Arms" && c.n === "Jax" && c.s === "Unmatched" ? [...c.k, "Reaction"] : c.k],
-  ["sup", "sup", uniq(c => c.sup), c => [c.sup]],
+  ["sup", "sup", uniq(supOf, ["Signature", "Champion", "Token"]), c => [supOf(c)]],
   ["set", "set", Object.keys(SETS), c => [c.set]],
   ["rar", "rar", uniq(c => c.rar, ["Common", "Uncommon", "Rare", "Epic", "Showcase"]), c => [c.rar]],
   ["lgl", "lgl", ["std", "duo", "ban"], c => c.lgl],
@@ -303,7 +313,7 @@ const fits = (c, l) => c.type === "Legend" ? c.n === S.leg : c.sup !== "Token" &
 
 const blank = pr => ({ leg: "", dom: [], mode: "play", q: "", fav: false, cite: false, sort: "e", tag: "", art: "", ...Object.fromEntries(GROUPS.map(g => [g[0], []])), ...Object.fromEntries(RANGES.map(r => [r[0], null])), pr });
 let S = blank(["Standard"]);
-try { const o = JSON.parse(localStorage.getItem("rb-filtres")); if (o) S = { ...S, ...o }; if (!LEG[S.leg]) S.leg = ""; } catch (e) {}
+try { const o = JSON.parse(localStorage.getItem("rb-filtres")); if (o) S = { ...S, ...o }; if (!LEG[S.leg]) S.leg = ""; const ok = (k, v) => S[k] = [...new Set(v)].filter(x => GROUPS.find(g => g[0] === k)[2].includes(x)); ok("sup", [...S.sup, ...S.type]); ok("type", S.type); } catch (e) {}
 
 // « + Bicolores » ne sert qu'avec une seule couleur
 const mono = () => !LEG[S.leg] && S.dom.filter(d => d !== "Colorless").length === 1;
@@ -314,7 +324,8 @@ function test(c, skip) {
     if (S.mode === "play" || !mono() ? !c.d.every(x => S.dom.includes(x)) : !c.d.some(x => S.dom.includes(x))) return false;
   }
   if (S.fav && !favs().has(title(c))) return false;
-  for (const [k, , , get] of GROUPS) if (k !== skip && S[k].length && !get(c).some(x => S[k].includes(x))) return false;
+  if (skip !== "type" && skip !== "sup" && !kindOk(c)) return false;
+  for (const [k, , , get] of GROUPS) if (k !== skip && k !== "type" && k !== "sup" && S[k].length && !get(c).some(x => S[k].includes(x))) return false;
   for (const [k] of RANGES) if (S[k] && (c[k] == null || c[k] < S[k][0] || c[k] > S[k][1])) return false;
   for (const [k, , , get] of SELS) if (S[k] && !get(c).includes(S[k])) return false;
   return !words.length || words.every(w => c.find.includes(w));
@@ -346,14 +357,19 @@ $("doms").lastChild.setAttribute("aria-label", t("less"));
 $("leg").innerHTML = `<option value="">${t("pick")}</option>` + Object.entries(LEG).map(([n, l]) => [n, l.tag + ", " + n]).sort((a, b) => a[1].localeCompare(b[1])).map(([n, x]) => `<option value="${esc(n)}">${esc(x)}</option>`).join("");
 const sec = (id, k, inner) => `<details id="d-${id}" name="f"><summary>${t(k)}<b hidden></b></summary><div class="pop">${inner}</div></details>`;
 const opts = ([k, , v]) => `<div class="opts" id="o-${k}">${v.map(x => `<button data-k="${k}" data-v="${esc(x)}">${esc(lbl(x))}<small></small></button>`).join("")}</div>`;
+// Signature à côté de Legend, les autres supertypes sous un filet
+const kindOpts = () => {
+  const b = (k, x) => `<button data-k="${k}" data-v="${esc(x)}">${esc(lbl(x))}<small></small></button>`, sig = G.sup[2].includes("Signature");
+  return `<div class="opts" id="o-type">${G.type[2].map(x => b("type", x) + (x === "Legend" && sig ? b("sup", "Signature") : "")).join("")}</div><div class="opts fil">${G.sup[2].filter(x => x !== "Signature").map(x => b("sup", x)).join("")}</div>`;
+};
 const G = Object.fromEntries(GROUPS.map(g => [g[0], g])), sub = k => `<h2>${t(k)}</h2>`;
 $("sb").innerHTML = `<div class="so"><h2>${t("sort")}</h2><select id="sort" aria-label="${t("sort")}">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${t(v[0])}</option>`).join("")}</select><label class="ck" id="fl0"><input type="checkbox" id="fav"><span id="fvt"></span></label></div>`
-  + sec("type", "type", opts(G.type))
+  + sec("type", "type", kindOpts())
   + sec("kw", "kw", `<input id="kq" type="search" placeholder="${t("find")}" aria-label="${t("find")}" autocomplete="off">` + opts(G.kw) + `<p class="nk" id="nk" hidden>${t("nokw")}</p><label class="ck"><input type="checkbox" id="cite">${t("cite")}</label>`)
   + sec("stats", "stats", RANGES.map(([k, , max]) => `<div class="rg"><div><span>${t(k)}</span><span id="v-${k}"></span></div><div class="tr"><input type="range" id="lo-${k}" min="0" max="${max}" aria-label="${t(k)} ${t("min")}"><input type="range" id="hi-${k}" min="0" max="${max}" aria-label="${t(k)} ${t("max")}"></div></div>`).join(""))
   + sec("set", "set", opts(G.set)) + sec("rar", "rar", opts(G.rar))
   + sec("lgl", "lgl", opts(G.lgl) + `<p class="nk">${t("bnote")(day(BANS.date))} <a href="${BANS.url}" target="_blank" rel="noopener">${t("blink")}</a></p>`)
-  + sec("more", "more", sub("pr") + opts(G.pr) + sub("sup") + opts(G.sup) + SELS.map(([k, , v]) => sub(k) + `<select id="s-${k}" aria-label="${t(k)}"><option value="">${t("all")}</option>${v.map(x => `<option>${esc(x)}</option>`).join("")}</select>`).join(""));
+  + sec("more", "more", sub("pr") + opts(G.pr) + SELS.map(([k, , v]) => sub(k) + `<select id="s-${k}" aria-label="${t(k)}"><option value="">${t("all")}</option>${v.map(x => `<option>${esc(x)}</option>`).join("")}</select>`).join(""));
 $("kq").oninput = findKw;
 $("f1").textContent = t("f1")(new Date(CARDS_DATE + "T12:00").toLocaleDateString(lang === "en" ? "en-GB" : lang, { day: "numeric", month: "long", year: "numeric" }));
 $("fav").onchange = e => { S.fav = e.target.checked; go(); };
@@ -424,7 +440,7 @@ function draw() {
   }
   for (const [k, , max] of RANGES) { const [a, b] = S[k] || [0, max]; $("lo-" + k).value = a; $("hi-" + k).value = b; $("v-" + k).textContent = S[k] ? (a === b ? a : a + " " + t("to") + " " + b) : t("all"); }
   for (const [k] of SELS) $("s-" + k).value = S[k];
-  const nb = { type: S.type.length, kw: S.kw.length, stats: RANGES.filter(r => S[r[0]]).length, set: S.set.length, rar: S.rar.length, lgl: S.lgl.length, more: S.pr.length + S.sup.length + !!S.tag + !!S.art };
+  const nb = { type: S.type.length + S.sup.length, kw: S.kw.length, stats: RANGES.filter(r => S[r[0]]).length, set: S.set.length, rar: S.rar.length, lgl: S.lgl.length, more: S.pr.length + !!S.tag + !!S.art };
   for (const k in nb) { const b = $("d-" + k).querySelector("summary b"); b.textContent = nb[k]; b.hidden = !nb[k]; }
   findKw();
   $("sort").value = S.sort; $("cite").checked = S.cite; $("fav").checked = S.fav; $("fvt").textContent = favTx("favonly") + " (" + favs().size + ")"; if ($("q").value !== S.q) $("q").value = S.q;
