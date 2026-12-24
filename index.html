@@ -62,6 +62,7 @@ h1{font-size:20px;margin:0}
 .im img{width:100%;height:100%;object-fit:contain;display:block}
 .im p{margin:0;padding:8px;font-size:13px;text-align:center;color:var(--soft)}
 #list span{display:block;font-size:13px;line-height:1.25;padding:5px 2px 0}
+#list .bn{display:inline-block;margin-right:6px;padding:0 7px;border-radius:9px;background:#c62f35;color:#fff;font-size:12px;font-style:normal;font-weight:700;line-height:18px}.cd .bl{color:light-dark(#b3242a,#ff8286);font-weight:600}.nk a{color:inherit}
 .none{padding:40px 0;text-align:center;color:var(--soft)}
 
 #side{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column}
@@ -172,6 +173,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 <dialog id="card" aria-label="Card"></dialog>
 <script src="logos.js"></script>
 <script src="cards.js"></script>
+<script src="bans.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i);
@@ -189,7 +191,7 @@ const TX = {
     ph: "Name, text, tag or code", search: "Search for a card", none: "None", less: "Colorless", legend: "Legend", pick: "Or pick a Legend",
     sort: "Sort by", s_e: "Energy, then name", s_n: "Name", s_m: "Might, then name", s_x: "Set and number",
     type: "Type", kw: "Keywords", sup: "Supertype", set: "Set", rar: "Rarity", pr: "Printing", tag: "Tag", art: "Artist", e: "Energy", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
-    cite: "Include cards that only mention the keyword", all: "All", more: "More", pin: "Pin", unpin: "Unpin", find: "Find a keyword", nokw: "No keyword found.", to: "to", remove: "Remove", empty: "No card matches. Remove a filter above.",
+    cite: "Include cards that only mention the keyword", all: "All", more: "More", lgl: "Legality", p_std: "Regular art", l_std: "Standard legal", l_duo: "2v2 legal", l_ban: "Banned", ban1: "Banned", ban2: "Banned in 2v2", since1: d => `Banned in Standard and 2v2 since ${d}`, since2: d => `Banned in 2v2 only since ${d}`, bnote: d => `Riot's tournament ban list, last changed ${d}. Dates may differ in Korean and Traditional Chinese regions. Before an event, check the`, blink: "official list", pin: "Pin", unpin: "Unpin", find: "Find a keyword", nokw: "No keyword found.", to: "to", remove: "Remove", empty: "No card matches. Remove a filter above.",
     n: n => n + (n === 1 ? " card" : " cards"), see: n => "Show " + n, card: "Card", noimg: "Image unavailable", load: "Loading…", fail: "Image not loaded",
     prev: "Previous", next: "Next", nodom: "No domain", illus: "Illustrated by ", text: "Official text",
     f1: d => `Data: Riot's official card gallery, retrieved ${d}. Images: Piltover Archive. Legality and prices are not included.`,
@@ -200,7 +202,7 @@ const TX = {
     ph: "Nom, texte, tag ou code", search: "Rechercher une carte", none: "Aucune", less: "Incolore", legend: "Légende", pick: "Ou choisis une légende",
     sort: "Trier par", s_e: "Coût, puis nom", s_n: "Nom", s_m: "Might, puis nom", s_x: "Extension et numéro",
     type: "Type", kw: "Mots-clés", sup: "Supertype", set: "Extension", rar: "Rareté", pr: "Version", tag: "Tag", art: "Artiste", e: "Coût", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
-    cite: "Inclure les cartes qui citent seulement le mot-clé", all: "Tous", more: "Plus", pin: "Épingler", unpin: "Détacher", find: "Chercher un mot-clé", nokw: "Aucun mot-clé trouvé.", to: "à", remove: "Retirer", empty: "Aucune carte ne correspond. Retire un filtre ci-dessus.",
+    cite: "Inclure les cartes qui citent seulement le mot-clé", all: "Tous", more: "Plus", lgl: "Légalité", p_std: "Version normale", l_std: "Légale en Standard", l_duo: "Légale en 2v2", l_ban: "Bannie", ban1: "Bannie", ban2: "Bannie en 2v2", since1: d => `Bannie en Standard et en 2v2 depuis le ${d}`, since2: d => `Bannie en 2v2 seulement depuis le ${d}`, bnote: d => `Liste des cartes bannies en tournoi par Riot, modifiée le ${d}. Les dates peuvent différer en Corée et dans les régions en chinois traditionnel. Avant un tournoi, vérifie la`, blink: "liste officielle", pin: "Épingler", unpin: "Détacher", find: "Chercher un mot-clé", nokw: "Aucun mot-clé trouvé.", to: "à", remove: "Retirer", empty: "Aucune carte ne correspond. Retire un filtre ci-dessus.",
     n: n => n + (n > 1 ? " cartes" : " carte"), see: n => "Voir " + n, card: "Carte", noimg: "Image indisponible", load: "Chargement…", fail: "Image non chargée",
     prev: "Précédente", next: "Suivante", nodom: "Sans domaine", illus: "Illustration : ", text: "Texte officiel",
     f1: d => `Données : galerie officielle de Riot, relevée le ${d}. Images : Piltover Archive. La légalité et les prix ne sont pas inclus.`,
@@ -214,10 +216,16 @@ const t = k => TX[lang][k];
 const DOM = { Fury: "#b81c28", Calm: "#0f7d53", Mind: "#1f6b8c", Body: "#b85a06", Chaos: "#6A4890", Order: "#8a6e00", Colorless: "#5a606b" };
 const INK = { Fury: "light-dark(#ca202d,#e02a38)", Calm: "light-dark(#0f8a5b,#12a56b)", Mind: "light-dark(#22769a,#2c8fbb)", Body: "light-dark(#d9640a,#e8720f)", Chaos: "light-dark(#6a4890,#8259b3)", Order: "light-dark(#f0c800,#ffe14a)", Colorless: "light-dark(#6d737e,#8b919c)" };
 const SETS = { RAD: "Radiance", VEN: "Vendetta", UNL: "Unleashed", SFD: "Spiritforged", OGN: "Origins", OGS: "Proving Grounds" };
+const title = c => c.n + (c.s ? ", " + c.s : "");
+// Légalité : c.ban = [date, vrai si 2v2 seulement] ; les jetons ne font pas partie d'un deck
+const BAN = {}; for (const [k, duo] of [["std", false], ["duo", true]]) for (const d in BANS[k]) for (const x of BANS[k][d]) BAN[x] = [d, duo];
+for (const c of CARDS) { c.ban = BAN[title(c)]; c.lgl = c.type === "Token" || c.sup === "Token" ? [] : !c.ban ? ["std", "duo"] : c.ban[1] ? ["std", "ban"] : ["ban"]; }
+const lbl = v => ({ Standard: t("p_std"), std: t("l_std"), duo: t("l_duo"), ban: t("l_ban") })[v] || SETS[v] || v;
+const tagBan = c => c.ban ? `<em class="bn">${t(c.ban[1] ? "ban2" : "ban1")}</em>` : "";
+const day = d => new Date(d + "T12:00:00").toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" });
 // Quick-Draw et Ambush donnent Reaction (texte officiel de rappel) : ces cartes répondent aussi au filtre Reaction
 for (const c of CARDS) if (!c.k.includes("Reaction") && c.k.some(k => k === "Quick-Draw" || k === "Ambush")) { c.k.push("Reaction"); c.kc = c.kc.filter(k => k !== "Reaction"); }
 const uniq = (f, first = []) => { const v = [...new Set(CARDS.flatMap(f))].filter(Boolean).sort((a, b) => a.localeCompare(b)); return [...first.filter(x => v.includes(x)), ...v.filter(x => !first.includes(x))]; };
-const title = c => c.n + (c.s ? ", " + c.s : "");
 const plain = t => t.replace(/:rb_energy_(\d+):/g, "($1)").replace(/:rb_might:/g, "Might").replace(/:rb_exhaust:/g, "(Exhaust)")
   .replace(/:rb_rune_rainbow:/g, "(any rune)").replace(/:rb_rune_(\w)(\w*):/g, (m, a, b) => "(" + a.toUpperCase() + b + " rune)");
 for (const c of CARDS) c.find = flat([title(c), c.n + " " + (c.s || ""), c.code, c.tags.join(" "), plain(c.t).replace(/<[^>]+>/g, " ")].join(" "));
@@ -229,6 +237,7 @@ const GROUPS = [
   ["sup", "sup", uniq(c => c.sup), c => [c.sup]],
   ["set", "set", Object.keys(SETS), c => [c.set]],
   ["rar", "rar", uniq(c => c.rar, ["Common", "Uncommon", "Rare", "Epic", "Showcase"]), c => [c.rar]],
+  ["lgl", "lgl", ["std", "duo", "ban"], c => c.lgl],
   ["pr", "pr", uniq(c => c.pr, ["Standard", "Alternate Art", "Overnumbered", "Signed", "Special"]), c => [c.pr]],
 ];
 const RANGES = [["e", "e"], ["p", "p"], ["m", "m"]].map(([k, n]) => [k, n, Math.max(...CARDS.map(c => c[k] ?? 0))]);
@@ -281,13 +290,14 @@ $("doms").innerHTML = Object.keys(DOM).map(d => `<button data-d="${d}" style="--
 $("doms").lastChild.setAttribute("aria-label", t("less"));
 $("leg").innerHTML = `<option value="">${t("pick")}</option>` + Object.entries(LEG).map(([n, l]) => [n, l.tag + ", " + n]).sort((a, b) => a[1].localeCompare(b[1])).map(([n, x]) => `<option value="${esc(n)}">${esc(x)}</option>`).join("");
 const sec = (id, k, inner) => `<details id="d-${id}" name="f"><summary>${t(k)}<b hidden></b></summary><div class="pop">${inner}</div></details>`;
-const opts = ([k, , v]) => `<div class="opts" id="o-${k}">${v.map(x => `<button data-k="${k}" data-v="${esc(x)}">${esc(SETS[x] || x)}<small></small></button>`).join("")}</div>`;
+const opts = ([k, , v]) => `<div class="opts" id="o-${k}">${v.map(x => `<button data-k="${k}" data-v="${esc(x)}">${esc(lbl(x))}<small></small></button>`).join("")}</div>`;
 const G = Object.fromEntries(GROUPS.map(g => [g[0], g])), sub = k => `<h2>${t(k)}</h2>`;
 $("sb").innerHTML = `<div class="so"><h2>${t("sort")}</h2><select id="sort" aria-label="${t("sort")}">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${t(v[0])}</option>`).join("")}</select></div>`
   + sec("type", "type", opts(G.type))
   + sec("kw", "kw", `<input id="kq" type="search" placeholder="${t("find")}" aria-label="${t("find")}" autocomplete="off">` + opts(G.kw) + `<p class="nk" id="nk" hidden>${t("nokw")}</p><label class="ck"><input type="checkbox" id="cite">${t("cite")}</label>`)
   + sec("stats", "stats", RANGES.map(([k, , max]) => `<div class="rg"><div><span>${t(k)}</span><span id="v-${k}"></span></div><div class="tr"><input type="range" id="lo-${k}" min="0" max="${max}" aria-label="${t(k)} ${t("min")}"><input type="range" id="hi-${k}" min="0" max="${max}" aria-label="${t(k)} ${t("max")}"></div></div>`).join(""))
   + sec("set", "set", opts(G.set)) + sec("rar", "rar", opts(G.rar))
+  + sec("lgl", "lgl", opts(G.lgl) + `<p class="nk">${t("bnote")(day(BANS.date))} <a href="${BANS.url}" target="_blank" rel="noopener">${t("blink")}</a></p>`)
   + sec("more", "more", sub("pr") + opts(G.pr) + sub("sup") + opts(G.sup) + SELS.map(([k, , v]) => sub(k) + `<select id="s-${k}" aria-label="${t(k)}"><option value="">${t("all")}</option>${v.map(x => `<option>${esc(x)}</option>`).join("")}</select>`).join(""));
 $("kq").oninput = findKw;
 $("f1").textContent = t("f1")(new Date(CARDS_DATE + "T12:00").toLocaleDateString(lang === "en" ? "en-GB" : lang, { day: "numeric", month: "long", year: "numeric" }));
@@ -314,7 +324,7 @@ addEventListener("claude:export", e => e.detail.setRows("#list", res.map(c => ({
 
 function more() {
   const part = res.slice(shown, shown + 60);
-  $("list").insertAdjacentHTML("beforeend", part.map((c, i) => `<button data-i="${shown + i}"><div class="im">${img(c, 360)}</div><span>${esc(title(c))}</span></button>`).join(""));
+  $("list").insertAdjacentHTML("beforeend", part.map((c, i) => `<button data-i="${shown + i}"><div class="im">${img(c, 360)}</div><span>${tagBan(c)}${esc(title(c))}</span></button>`).join(""));
   shown += part.length;
   for (const p of $("list").querySelectorAll("[data-p]")) near.observe(p);
 }
@@ -325,7 +335,7 @@ function draw() {
   const L = LEG[S.leg], ln = L && esc(L.tag + ", " + S.leg);
   $("lt").hidden = !L; $("lt").innerHTML = L ? `<div class="im">${img(L.c)}</div>` : ""; if (L) $("lt").setAttribute("aria-label", L.tag + ", " + S.leg);
   for (const p of $("lt").querySelectorAll("[data-p]")) near.observe(p);
-  $("list").innerHTML = (L ? `<button class="big" data-leg><div class="im">${img(L.c)}</div><span>${ln}</span></button>` : "") + (res.length ? "" : `<p class="none" style="grid-column:1/-1">${t("empty")}</p>`); more();
+  $("list").innerHTML = (L ? `<button class="big" data-leg><div class="im">${img(L.c)}</div><span>${tagBan(L.c)}${ln}</span></button>` : "") + (res.length ? "" : `<p class="none" style="grid-column:1/-1">${t("empty")}</p>`); more();
   const n = t("n")(res.length);
   $("cnt").textContent = n; $("ok").textContent = t("see")(n);
   for (const b of $("doms").children) b.setAttribute("aria-pressed", S.dom.includes(b.dataset.d));
@@ -344,13 +354,13 @@ function draw() {
   }
   for (const [k, , max] of RANGES) { const [a, b] = S[k] || [0, max]; $("lo-" + k).value = a; $("hi-" + k).value = b; $("v-" + k).textContent = S[k] ? (a === b ? a : a + " " + t("to") + " " + b) : t("all"); }
   for (const [k] of SELS) $("s-" + k).value = S[k];
-  const nb = { type: S.type.length, kw: S.kw.length, stats: RANGES.filter(r => S[r[0]]).length, set: S.set.length, rar: S.rar.length, more: S.pr.length + S.sup.length + !!S.tag + !!S.art };
+  const nb = { type: S.type.length, kw: S.kw.length, stats: RANGES.filter(r => S[r[0]]).length, set: S.set.length, rar: S.rar.length, lgl: S.lgl.length, more: S.pr.length + S.sup.length + !!S.tag + !!S.art };
   for (const k in nb) { const b = $("d-" + k).querySelector("summary b"); b.textContent = nb[k]; b.hidden = !nb[k]; }
   findKw();
   $("sort").value = S.sort; $("cite").checked = S.cite; if ($("q").value !== S.q) $("q").value = S.q;
   const ch = [];
   if (S.leg) ch.push(["leg", "", LEG[S.leg].tag]);
-  for (const [k] of GROUPS) for (const v of S[k]) ch.push([k, v, SETS[v] || v]);
+  for (const [k] of GROUPS) for (const v of S[k]) ch.push([k, v, lbl(v)]);
   for (const [k] of RANGES) if (S[k]) ch.push([k, "", t(k) + " " + $("v-" + k).textContent]);
   for (const [k] of SELS) if (S[k]) ch.push([k, "", S[k]]);
   $("chips").innerHTML = ch.map(([k, v, x]) => `<button data-x="${k}" data-v="${esc(v)}" aria-label="${t("remove")} ${esc(x)}">${esc(x)}</button>`).join("");
@@ -396,7 +406,7 @@ function show(i, solo) {
   const st = [[t("e"), c.e], [t("p"), c.p], [t("m"), c.mb || c.m]].filter(x => x[1] != null).map(x => x[0] + " " + x[1]).join(" · ");
   const txt = plain(c.t).split(/<[^>]+>/).map(s => s.trim()).filter(Boolean).map(s => `<p>${s.replace(/&(?!\w+;|#)/g, "&amp;")}</p>`).join("");
   $("card").innerHTML = `<div class="cd g"><div class="cn"><button data-g="-1" ${i && !solo ? "" : "disabled"}>${t("prev")}</button><button data-g="0">${t("close")}</button><button data-g="1" ${!solo && i < res.length - 1 ? "" : "disabled"}>${t("next")}</button></div>
-  <div class="im ${c.l ? "l" : ""}">${img(c, 744)}</div><h2>${esc(title(c))}</h2>
+  <div class="im ${c.l ? "l" : ""}">${img(c, 744)}</div><h2>${esc(title(c))}</h2>${c.ban ? `<p class="bl">${t(c.ban[1] ? "since2" : "since1")(day(c.ban[0]))}</p>` : ""}
   <p>${esc([c.sup, c.type].filter(Boolean).join(" "))} · ${esc(c.d.join(" + ") || t("nodom"))}${st ? " · " + st : ""}</p>
   <p class="m">${esc([c.code, SETS[c.set], c.rar, c.pr].join(" · "))}</p><p class="m">${esc([c.tags.join(", "), t("illus") + c.a].filter(Boolean).join(" · "))}</p>
   ${txt ? `<details><summary>${t("text")}</summary>${txt}</details>` : ""}</div>`;
