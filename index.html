@@ -174,7 +174,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 /* Légende et Signature en tête, collées en haut pendant le défilement (cartes réduites si elles prennent trop de place) */
 #zone{position:relative}#pins{position:sticky;top:var(--bh,100px);height:0;z-index:4}
 .pg{display:grid;grid-template-columns:repeat(var(--nz,2),minmax(0,1fr));gap:10px;padding-top:12px;pointer-events:none}.pg>*{pointer-events:auto}
-#pins.up .pg{display:flex;align-items:flex-start;width:max-content;max-width:100%;padding-top:8px;padding-bottom:10px;background:var(--bg);border-bottom-right-radius:16px;box-shadow:0 8px 22px #0007;pointer-events:auto}
+#pins.up .pg{display:flex;align-items:flex-start;width:max-content;max-width:100%;padding-top:8px;padding-bottom:8px;padding-right:5px;background:var(--bg);border-bottom-right-radius:16px;box-shadow:0 8px 22px #0007;pointer-events:auto}
 .amb #pins.up .pg{background:var(--g1)}#pins.up .ti{width:var(--pw)}#pins.up .ti span,#pins.up .ti .st{display:none}
 .ph{visibility:hidden}
 #pk{position:absolute;right:-3px;bottom:0;width:40px;height:40px;min-height:0;display:grid;place-items:center;padding:0}
@@ -407,8 +407,12 @@ const setKeep = v => { keep = v; try { localStorage.setItem("rp-collees", v ? "1
 function stick() {
   const bar = document.querySelector(".bar").offsetHeight, up = $("zone").getBoundingClientRect().top < bar - 24, first = $("list").querySelector(".ti");
   $("zone").style.setProperty("--bh", bar - 1 + "px"); $("pins").classList.toggle("up", up);
-  // Même taille que les autres cartes, sans dépasser une part raisonnable de l'écran
-  if (first) $("zone").style.setProperty("--pw", Math.min(first.offsetWidth, (innerHeight - bar) * (innerWidth < 600 ? .2 : .45) * 744 / 1039, (innerWidth - 60) / Math.max(tops.length, 1)) + "px");
+  // Même taille que les autres cartes si possible ; sinon plus petites, mais le cadre s'arrête toujours entre deux colonnes
+  if (!first || !tops.length) return;
+  const m = tops.length, w = first.offsetWidth, cap = Math.min(w, (innerHeight - bar) * (innerWidth < 600 ? .2 : .45) * 744 / 1039), n = cols(zoom);
+  let pw = Math.min(cap, (n * (w + 10) - 10 * m) / m), best = 0;
+  for (let k = 1; k <= Math.min(n, m); k++) { const x = (k * (w + 10) - 10 * m) / m; if (x <= Math.min(w, cap * 1.4) && x > cap * .62) best = x; }
+  $("zone").style.setProperty("--pw", (best || pw) + "px");
 }
 addEventListener("scroll", stick, { passive: true });
 // Redessine en gardant la place dans la page
