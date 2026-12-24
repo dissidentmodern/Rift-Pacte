@@ -62,7 +62,11 @@ h1{font-size:20px;margin:0}
 .im img{width:100%;height:100%;object-fit:contain;display:block}
 .im p{margin:0;padding:8px;font-size:13px;text-align:center;color:var(--soft)}
 #list span{display:block;font-size:13px;line-height:1.25;padding:5px 2px 0}
-#list .bn{display:inline-block;margin-right:6px;padding:0 7px;border-radius:9px;background:#c62f35;color:#fff;font-size:12px;font-style:normal;font-weight:700;line-height:18px}.cd .bl{color:light-dark(#b3242a,#ff8286);font-weight:600}.nk a{color:inherit}
+/* Bandoulière des cartes bannies, en travers de l'illustration */
+.im{position:relative}.rb{position:absolute;inset:0;overflow:hidden;container-type:size;pointer-events:none}
+.rb b{position:absolute;left:50%;top:30%;width:150%;transform:translate(-50%,-50%) rotate(-24deg);padding:.22em 0;background:#cf5a5ac7;color:#fbf4e6;font-size:13cqw;line-height:1.1;font-weight:800;letter-spacing:.06em;text-align:center;text-transform:uppercase;text-shadow:0 1px 3px #5a1010b0;box-shadow:0 2px 8px #0005}
+.rb.d b{font-size:9.5cqw}.rb.l b{top:47%;font-size:8cqw;transform:translate(-50%,-50%) rotate(-9deg)}.cd .rb.l b{top:41%}
+.cd .bl{color:light-dark(#b3242a,#ff8286);font-weight:600}.nk a{color:inherit}
 .none{padding:40px 0;text-align:center;color:var(--soft)}
 
 #side{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column}
@@ -221,7 +225,7 @@ const title = c => c.n + (c.s ? ", " + c.s : "");
 const BAN = {}; for (const [k, duo] of [["std", false], ["duo", true]]) for (const d in BANS[k]) for (const x of BANS[k][d]) BAN[x] = [d, duo];
 for (const c of CARDS) { c.ban = BAN[title(c)]; c.lgl = c.type === "Token" || c.sup === "Token" ? [] : !c.ban ? ["std", "duo"] : c.ban[1] ? ["std", "ban"] : ["ban"]; }
 const lbl = v => ({ Standard: t("p_std"), std: t("l_std"), duo: t("l_duo"), ban: t("l_ban") })[v] || SETS[v] || v;
-const tagBan = c => c.ban ? `<em class="bn">${t(c.ban[1] ? "ban2" : "ban1")}</em>` : "";
+const band = c => c.ban ? `<div class="rb${c.l ? " l" : ""}${c.ban[1] ? " d" : ""}"><b>${t(c.ban[1] ? "ban2" : "ban1")}</b></div>` : "";
 const day = d => new Date(d + "T12:00:00").toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" });
 // Quick-Draw et Ambush donnent Reaction (texte officiel de rappel) : ces cartes répondent aussi au filtre Reaction
 for (const c of CARDS) if (!c.k.includes("Reaction") && c.k.some(k => k === "Quick-Draw" || k === "Ambush")) { c.k.push("Reaction"); c.kc = c.kc.filter(k => k !== "Reaction"); }
@@ -324,7 +328,7 @@ addEventListener("claude:export", e => e.detail.setRows("#list", res.map(c => ({
 
 function more() {
   const part = res.slice(shown, shown + 60);
-  $("list").insertAdjacentHTML("beforeend", part.map((c, i) => `<button data-i="${shown + i}"><div class="im">${img(c, 360)}</div><span>${tagBan(c)}${esc(title(c))}</span></button>`).join(""));
+  $("list").insertAdjacentHTML("beforeend", part.map((c, i) => `<button data-i="${shown + i}"><div class="im">${img(c, 360)}${band(c)}</div><span>${esc(title(c))}</span></button>`).join(""));
   shown += part.length;
   for (const p of $("list").querySelectorAll("[data-p]")) near.observe(p);
 }
@@ -333,9 +337,9 @@ function draw() {
   res = CARDS.filter(c => test(c)).sort(cmp); shown = 0;
   near.disconnect();
   const L = LEG[S.leg], ln = L && esc(L.tag + ", " + S.leg);
-  $("lt").hidden = !L; $("lt").innerHTML = L ? `<div class="im">${img(L.c)}</div>` : ""; if (L) $("lt").setAttribute("aria-label", L.tag + ", " + S.leg);
+  $("lt").hidden = !L; $("lt").innerHTML = L ? `<div class="im">${img(L.c)}${band(L.c)}</div>` : ""; if (L) $("lt").setAttribute("aria-label", L.tag + ", " + S.leg);
   for (const p of $("lt").querySelectorAll("[data-p]")) near.observe(p);
-  $("list").innerHTML = (L ? `<button class="big" data-leg><div class="im">${img(L.c)}</div><span>${tagBan(L.c)}${ln}</span></button>` : "") + (res.length ? "" : `<p class="none" style="grid-column:1/-1">${t("empty")}</p>`); more();
+  $("list").innerHTML = (L ? `<button class="big" data-leg><div class="im">${img(L.c)}${band(L.c)}</div><span>${ln}</span></button>` : "") + (res.length ? "" : `<p class="none" style="grid-column:1/-1">${t("empty")}</p>`); more();
   const n = t("n")(res.length);
   $("cnt").textContent = n; $("ok").textContent = t("see")(n);
   for (const b of $("doms").children) b.setAttribute("aria-pressed", S.dom.includes(b.dataset.d));
@@ -406,7 +410,7 @@ function show(i, solo) {
   const st = [[t("e"), c.e], [t("p"), c.p], [t("m"), c.mb || c.m]].filter(x => x[1] != null).map(x => x[0] + " " + x[1]).join(" · ");
   const txt = plain(c.t).split(/<[^>]+>/).map(s => s.trim()).filter(Boolean).map(s => `<p>${s.replace(/&(?!\w+;|#)/g, "&amp;")}</p>`).join("");
   $("card").innerHTML = `<div class="cd g"><div class="cn"><button data-g="-1" ${i && !solo ? "" : "disabled"}>${t("prev")}</button><button data-g="0">${t("close")}</button><button data-g="1" ${!solo && i < res.length - 1 ? "" : "disabled"}>${t("next")}</button></div>
-  <div class="im ${c.l ? "l" : ""}">${img(c, 744)}</div><h2>${esc(title(c))}</h2>${c.ban ? `<p class="bl">${t(c.ban[1] ? "since2" : "since1")(day(c.ban[0]))}</p>` : ""}
+  <div class="im ${c.l ? "l" : ""}">${img(c, 744)}${band(c)}</div><h2>${esc(title(c))}</h2>${c.ban ? `<p class="bl">${t(c.ban[1] ? "since2" : "since1")(day(c.ban[0]))}</p>` : ""}
   <p>${esc([c.sup, c.type].filter(Boolean).join(" "))} · ${esc(c.d.join(" + ") || t("nodom"))}${st ? " · " + st : ""}</p>
   <p class="m">${esc([c.code, SETS[c.set], c.rar, c.pr].join(" · "))}</p><p class="m">${esc([c.tags.join(", "), t("illus") + c.a].filter(Boolean).join(" · "))}</p>
   ${txt ? `<details><summary>${t("text")}</summary>${txt}</details>` : ""}</div>`;
