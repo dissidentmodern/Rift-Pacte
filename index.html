@@ -151,6 +151,10 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 }
 @media(min-width:1300px){.pin #list{--n:5}}
 @media(min-width:1800px){.pin #list{--n:7}}
+/* Ambiance de la légende choisie : ses deux couleurs sur les bords, neutre au centre */
+.amb{--g1:light-dark(color-mix(in srgb,var(--t1) 17%,#fff),color-mix(in srgb,var(--t1) 34%,#17191d));--g2:light-dark(color-mix(in srgb,var(--t2) 17%,#fff),color-mix(in srgb,var(--t2) 34%,#17191d));--on:linear-gradient(100deg,var(--t1),var(--t2));--onink:#fff;--panel:light-dark(#17191d12,#ffffff14);--line:light-dark(#17191d38,#ffffff30)}
+.amb main{min-height:100vh}.amb main,.amb .bar{background:linear-gradient(90deg,var(--g1),var(--bg) 42% 58%,var(--g2))}
+.amb #side{background:var(--g1)}.amb option{background:var(--bg);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -375,6 +379,8 @@ function draw() {
   $("logo").classList.toggle("on", two);
   if (two) { $("logo").style.setProperty("--a", INK[lc[0]]); $("logo").style.setProperty("--b", INK[lc[lc.length - 1]]); }
   $("logo").querySelectorAll("i").forEach((x, i) => x.classList.toggle("y", two && lc[i ? lc.length - 1 : 0] === "Order"));
+  const amb = LEG[S.leg], de = document.documentElement; de.classList.toggle("amb", !!amb);
+  if (amb) { de.style.setProperty("--t1", DOM[amb.d[0]]); de.style.setProperty("--t2", DOM[amb.d[amb.d.length - 1]]); }
   $("seg").hidden = !S.dom.length || !!S.leg; $("leg").value = S.leg;
   for (const [k, , , get] of GROUPS) {
     const n = {}; for (const c of CARDS) if (test(c, k)) for (const x of get(c)) n[x] = (n[x] || 0) + 1;
