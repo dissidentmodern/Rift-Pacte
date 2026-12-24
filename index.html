@@ -221,7 +221,7 @@ const LANGS = {
 };
 const TX = {
   en: {
-    lang: "Language", dark: "Switch to dark mode", light: "Switch to light mode", soon: "", filters: "Filters", close: "Close", clear: "Clear all", bi1: "+ Dual", bi2: "+ Other dual",
+    lang: "Language", dark: "Switch to dark mode", light: "Switch to light mode", soon: "", filters: "Filters", close: "Close", clear: "Clear all", bi: "+ Dual",
     ph: "Name, text, tag or code", search: "Search for a card", none: "None", less: "Colorless", legend: "Legend", pick: "Or pick a Legend",
     sort: "Sort by", s_e: "Energy, then name", s_n: "Name", s_m: "Might, then name", s_x: "Set and number",
     type: "Type", kw: "Keywords", sup: "Supertype", set: "Set", rar: "Rarity", pr: "Printing", tag: "Tag", art: "Artist", e: "Energy", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
@@ -232,7 +232,7 @@ const TX = {
     f2: "Rift Pacte is a free, unofficial fan-made card library for Riftbound.", legal: "Terms and privacy", href: "legal.html#en",
   },
   fr: {
-    lang: "Langue", dark: "Passer en mode nuit", light: "Passer en mode jour", soon: "cartes en anglais pour l'instant", filters: "Filtres", close: "Fermer", clear: "Tout effacer", bi1: "+ Bicolores", bi2: "+ Autres bicolores",
+    lang: "Langue", dark: "Passer en mode nuit", light: "Passer en mode jour", soon: "cartes en anglais pour l'instant", filters: "Filtres", close: "Fermer", clear: "Tout effacer", bi: "+ Bicolores",
     ph: "Nom, texte, tag ou code", search: "Rechercher une carte", none: "Aucune", less: "Incolore", legend: "Légende", pick: "Ou choisis une légende",
     sort: "Trier par", s_e: "Coût, puis nom", s_n: "Nom", s_m: "Might, puis nom", s_x: "Extension et numéro",
     type: "Type", kw: "Mots-clés", sup: "Supertype", set: "Extension", rar: "Rareté", pr: "Version", tag: "Tag", art: "Artiste", e: "Coût", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
@@ -303,11 +303,13 @@ const blank = pr => ({ leg: "", dom: [], mode: "play", q: "", fav: false, cite: 
 let S = blank(["Standard"]);
 try { const o = JSON.parse(localStorage.getItem("rb-filtres")); if (o) S = { ...S, ...o }; if (!LEG[S.leg]) S.leg = ""; } catch (e) {}
 
+// « + Bicolores » ne sert qu'avec une seule couleur
+const mono = () => !LEG[S.leg] && S.dom.filter(d => d !== "Colorless").length === 1;
 function test(c, skip) {
   if (LEG[S.leg]) { if (!fits(c, LEG[S.leg])) return false; }
   else if (S.dom.length && skip !== "dom") {
     if (!c.d.length) return false;
-    if (S.mode === "play" ? !c.d.every(x => S.dom.includes(x)) : !c.d.some(x => S.dom.includes(x))) return false;
+    if (S.mode === "play" || !mono() ? !c.d.every(x => S.dom.includes(x)) : !c.d.some(x => S.dom.includes(x))) return false;
   }
   if (S.fav && !favs().has(title(c))) return false;
   for (const [k, , , get] of GROUPS) if (k !== skip && S[k].length && !get(c).some(x => S[k].includes(x))) return false;
@@ -401,8 +403,7 @@ function draw() {
   const n = t("n")(res.length);
   $("cnt").textContent = n; $("ok").textContent = t("see")(n);
   for (const b of $("doms").children) b.setAttribute("aria-pressed", S.dom.includes(b.dataset.d));
-  const real = S.dom.filter(d => d !== "Colorless").length;
-  $("seg").setAttribute("aria-pressed", S.mode === "any"); $("seg").textContent = t(real > 1 ? "bi2" : "bi1");
+  $("seg").setAttribute("aria-pressed", S.mode === "any"); $("seg").textContent = t("bi");
   const lc = Object.keys(DOM).filter(d => S.dom.includes(d)), two = lc.length > 0 && lc.length < 3;
   $("logo").classList.toggle("on", two);
   if (two) { $("logo").style.setProperty("--a", INK[lc[0]]); $("logo").style.setProperty("--b", INK[lc[lc.length - 1]]); }
@@ -411,7 +412,7 @@ function draw() {
   const pick = LEG[S.leg] ? LEG[S.leg].d : Object.keys(DOM).filter(d => d !== "Colorless" && S.dom.includes(d));
   const amb = tint && pick.length > 0 && pick.length < 3, de = document.documentElement; de.classList.toggle("amb", amb);
   if (amb) [pick[0], pick[pick.length - 1]].forEach((d, i) => { const [n, j] = DOSE[d] || [34, 17]; de.style.setProperty("--t" + ++i, DOM[d]); de.style.setProperty("--n" + i, n + "%"); de.style.setProperty("--j" + i, j + "%"); });
-  $("seg").hidden = !real || !!S.leg; $("leg").value = S.leg;
+  $("seg").hidden = !mono(); $("leg").value = S.leg;
   for (const [k, , , get] of GROUPS) {
     const n = {}; for (const c of CARDS) if (test(c, k)) for (const x of get(c)) n[x] = (n[x] || 0) + 1;
     for (const b of document.querySelectorAll(`[data-k=${k}]`)) {
@@ -438,7 +439,7 @@ function draw() {
 const go = () => { draw(); const y = document.querySelector(".top").offsetHeight; if (scrollY > y) scrollTo(0, y); };
 const flip = (a, v) => a.includes(v) ? a.filter(x => x !== v) : [...a, v];
 
-$("doms").onclick = e => { const b = e.target.closest("button"); if (b) { S.leg = ""; S.dom = flip(S.dom, b.dataset.d); go(); } };
+$("doms").onclick = e => { const b = e.target.closest("button"); if (b) { S.leg = ""; S.dom = flip(S.dom, b.dataset.d); if (!mono()) S.mode = "play"; go(); } };
 $("leg").onchange = e => { S.leg = e.target.value; S.dom = S.leg ? [...LEG[S.leg].d] : []; S.mode = "play"; go(); };
 $("seg").onclick = () => { S.mode = S.mode === "any" ? "play" : "any"; go(); };
 $("sb").onclick = e => { const b = e.target.closest("[data-k]"); if (b) { S[b.dataset.k] = flip(S[b.dataset.k], b.dataset.v); go(); } };
