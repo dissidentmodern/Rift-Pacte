@@ -23,7 +23,7 @@ h1{font-size:20px;margin:0}
 .g{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 
 .top{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:12px}
-.hd{display:flex;align-items:center;gap:8px}.hd h1{flex:1;font-size:clamp(20px,7.2vw,36px);font-weight:900;line-height:1.1;letter-spacing:.01em;white-space:nowrap}.hd i{font-style:normal}
+.hd{display:flex;align-items:center;gap:8px}.tete{flex:none;width:clamp(36px,11vw,60px);height:auto;aspect-ratio:1;border-radius:50%}.hd h1{flex:1;font-size:clamp(15px,5.1vw,36px);font-weight:900;line-height:1.1;letter-spacing:.01em;white-space:nowrap}.hd i{font-style:normal}
 /* Titre : PACTE doré ; avec une ou deux couleurs choisies, il les prend avec un contour doré */
 #logo i:last-child{background:linear-gradient(180deg,light-dark(#c79a3e,#f3dc9a),light-dark(#a87a1f,#c79a3e) 55%,light-dark(#7d5813,#8f6722));-webkit-background-clip:text;background-clip:text;color:transparent}
 /* Lettres réduites de l'épaisseur du contour, pour que le titre garde la même taille */
@@ -113,7 +113,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 </aside>
 <main>
   <header class="top g">
-    <div class="hd"><h1 id="logo" aria-label="Rift Pacte"><span aria-hidden="true"><i>RIFT</i> <i>PACTE</i></span></h1><button id="th"></button><div class="lg"><button id="lb" aria-expanded="false" aria-controls="lm"></button><div id="lm" hidden></div></div></div>
+    <div class="hd"><img class="tete" src="tete.webp" alt="" width="96" height="96"><h1 id="logo" aria-label="Rift Pacte"><span aria-hidden="true"><i>RIFT</i> <i>PACTE</i></span></h1><button id="th"></button><div class="lg"><button id="lb" aria-expanded="false" aria-controls="lm"></button><div id="lm" hidden></div></div></div>
     <div class="doms" id="doms"></div>
     <select id="leg" aria-label="Legend"></select>
     <div class="seg" id="seg"><button data-m="play" data-t="play">Playable with</button><button data-m="any" data-t="any">Contains at least one</button></div>
