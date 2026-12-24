@@ -23,7 +23,9 @@ h1{font-size:20px;margin:0}
 .g{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 
 .top{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:12px}
-.hd{display:flex;align-items:center;gap:8px}.hd h1{flex:1}
+.hd{display:flex;align-items:center;gap:8px}.hd h1{flex:1;font-size:clamp(20px,7.2vw,36px);font-weight:900;line-height:1.1;letter-spacing:.01em;white-space:nowrap}.hd i{font-style:normal}
+/* Six domaines, six lettres : R + PACTE */
+.c1{color:light-dark(#ca202d,#f0444f)}.c2{color:light-dark(#0f8a5b,#1fc487)}.c3{color:light-dark(#22769a,#45a9d4)}.c4{color:light-dark(#d9640a,#f5872b)}.c5{color:light-dark(#6a4890,#ab86dc)}.c6{color:light-dark(#a88700,#e6c21a)}
 #th{flex:none;width:44px;display:grid;place-items:center;border-radius:10px;background:var(--panel)}#th svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lg{position:relative;flex:none}.lg img{width:30px;height:20px;border-radius:3px;display:block;box-shadow:0 0 0 1px var(--line)}
 #lb,#lm button{display:flex;align-items:center;gap:10px;border-radius:10px;padding:0 12px}#lb{background:var(--panel);font-size:14px;font-weight:600}
@@ -109,7 +111,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 </aside>
 <main>
   <header class="top g">
-    <div class="hd"><h1>Rift Pacte</h1><button id="th"></button><div class="lg"><button id="lb" aria-expanded="false" aria-controls="lm"></button><div id="lm" hidden></div></div></div>
+    <div class="hd"><h1 aria-label="Rift Pacte"><span aria-hidden="true"><i class="c1">R</i>IFT <i class="c2">P</i><i class="c3">A</i><i class="c4">C</i><i class="c5">T</i><i class="c6">E</i></span></h1><button id="th"></button><div class="lg"><button id="lb" aria-expanded="false" aria-controls="lm"></button><div id="lm" hidden></div></div></div>
     <div class="doms" id="doms"></div>
     <select id="leg" aria-label="Legend"></select>
     <div class="seg" id="seg"><button data-m="play" data-t="play">Playable with</button><button data-m="any" data-t="any">Contains at least one</button></div>
