@@ -171,8 +171,8 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 #zi::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:12px;margin-top:14px;border:0;border-radius:6px;background:var(--ink)}
 #zi::-moz-range-thumb{width:22px;height:12px;border:0;border-radius:6px;background:var(--ink)}
 .info .zz{height:38px}.info .zz button,.info .zr{height:36px}.info .zr{width:calc(20px*var(--k,6))}
-/* Légende et Signature en tête, collées en haut pendant le défilement (cartes réduites si elles prennent trop de place) */
-#zone{position:relative}#pins{position:sticky;top:var(--bh,100px);height:0;z-index:4}
+/* Légende et Signature en tête, collées en haut pendant le défilement */
+#zone{position:relative}#pins{position:relative;height:0;z-index:4}#pins.up{position:sticky;top:var(--bh,100px)}
 .pg{display:grid;grid-template-columns:repeat(var(--nz,2),minmax(0,1fr));gap:10px;padding-top:12px;pointer-events:none}.pg>*{pointer-events:auto}
 #pins.up .pg{display:flex;align-items:flex-start;width:max-content;max-width:100%;padding-top:8px;padding-bottom:8px;padding-right:5px;background:var(--bg);border-bottom-right-radius:16px;box-shadow:0 8px 22px #0007;pointer-events:auto}
 .amb #pins.up .pg{background:var(--g1)}#pins.up .ti{width:var(--pw)}#pins.up .ti span,#pins.up .ti .st{display:none}
@@ -180,6 +180,11 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 #pk{position:absolute;right:-3px;bottom:0;width:40px;height:40px;min-height:0;display:grid;place-items:center;padding:0}
 #pk svg{width:21px;height:21px;fill:none;stroke:var(--soft);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}#pk[aria-pressed=true] svg{fill:currentColor;stroke:currentColor}
 #pins.up #pk{right:4px;top:4px;bottom:auto;border-radius:50%;background:var(--bg);box-shadow:0 2px 8px #0008;width:36px;height:36px}
+/* Trop grandes pour l'écran : une ligne avec leurs noms */
+#pins.up.txt .pg{width:100%;border-radius:0;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-right:16px;box-shadow:0 6px 16px #0006}
+#pins.up.txt .ti{display:contents}#pins.up.txt .im{display:none}#pins.up.txt [data-s]{flex:none;width:auto;min-height:42px;padding:0 14px;border-radius:21px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+#pins.up.txt .ti span{display:block;min-height:0;padding:0!important;font-size:15px;font-weight:600;white-space:nowrap}
+#pins.up.txt #pk{order:9;position:sticky;right:0;top:auto;margin-left:auto;flex:none;width:42px;height:42px}
 @media(min-width:960px){.pg{padding-top:18px}}
 .gros #zone .ti span{font-size:17px}
 .gros .cd{max-width:720px;font-size:19px}.gros .cd .im{max-height:none}.gros .cd .m{font-size:17px}.gros .cd h2{font-size:28px}
@@ -402,17 +407,19 @@ addEventListener("claude:export", e => e.detail.setRows("#list", [...tops, ...re
 const stBtn = (c, txt) => { const on = favs().has(title(c)), x = favTx(on ? "unfav" : "fav"); return `<button class="st" data-f="${esc(title(c))}" aria-pressed="${on}" ${txt ? "" : `aria-label="${x} : ${esc(title(c))}" title="${x}"`}>${star}${txt ? x : ""}</button>`; };
 // Légende et Signature : collées en haut ou non, choix mémorisé
 let tops = [], keep = true; try { keep = localStorage.getItem("rp-collees") !== "0"; } catch (e) {}
-const pinBtn = () => `<button id="pk" aria-pressed="${keep}" aria-label="${t(keep ? "unkeep" : "keep")}" title="${t(keep ? "unkeep" : "keep")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg></button>`;
+// Seulement si l'écran est assez grand (PC, grande tablette couchée) ; ailleurs elles défilent avec le reste
+const pc = matchMedia("(min-width:960px) and (min-height:600px)"); pc.addEventListener("change", () => redraw());
+const pinBtn = () => !pc.matches ? "" : `<button id="pk" aria-pressed="${keep}" aria-label="${t(keep ? "unkeep" : "keep")}" title="${t(keep ? "unkeep" : "keep")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg></button>`;
 const setKeep = v => { keep = v; try { localStorage.setItem("rp-collees", v ? "1" : "0"); } catch (e) {} redraw(); $("pk").focus({ preventScroll: true }); };
 function stick() {
-  const bar = document.querySelector(".bar").offsetHeight, up = $("zone").getBoundingClientRect().top < bar - 24, first = $("list").querySelector(".ti");
-  $("zone").style.setProperty("--bh", bar - 1 + "px"); $("pins").classList.toggle("up", up);
-  // Même taille que les autres cartes si possible ; sinon plus petites, mais le cadre s'arrête toujours entre deux colonnes
-  if (!first || !tops.length) return;
-  const m = tops.length, w = first.offsetWidth, cap = Math.min(w, (innerHeight - bar) * (innerWidth < 600 ? .2 : .45) * 744 / 1039), n = cols(zoom);
-  let pw = Math.min(cap, (n * (w + 10) - 10 * m) / m), best = 0;
-  for (let k = 1; k <= Math.min(n, m); k++) { const x = (k * (w + 10) - 10 * m) / m; if (x <= Math.min(w, cap * 1.4) && x > cap * .62) best = x; }
-  $("zone").style.setProperty("--pw", (best || pw) + "px");
+  const zone = $("zone"), bar = document.querySelector(".bar").offsetHeight, first = $("list").querySelector(".ti"), ph = $("list").querySelectorAll(".ph");
+  zone.style.setProperty("--bh", bar - 1 + "px");
+  if (!first || !ph.length) return;
+  // Les épinglées gardent la taille des autres cartes. Si elles prennent trop de place, seuls leurs noms restent en haut (un appui ouvre la carte)
+  const m = tops.length, n = cols(zoom), w = first.offsetWidth, hgt = w * 1039 / 744 + 16, H = document.documentElement.clientHeight - bar;
+  const fits = m <= n && (hgt <= H * .5 || (n > m && hgt <= H * .82)), c = $("pins").classList;
+  zone.style.setProperty("--pw", w + "px"); c.toggle("txt", !fits);
+  c.toggle("up", fits ? zone.getBoundingClientRect().top < bar - 8 : ph[ph.length - 1].getBoundingClientRect().bottom < bar + 58);
 }
 addEventListener("scroll", stick, { passive: true });
 // Redessine en gardant la place dans la page
@@ -439,7 +446,7 @@ function draw() {
   tops = L ? [L.c, ...CARDS.filter(c => c.pr === "Standard" && c.sup === "Signature" && fits(c, L))] : [];
   const total = res.length; res = res.filter(c => !tops.includes(c));
   const tile = (c, i) => `<div class="ti"><button data-s="${esc(c.id)}"><div class="im">${img(c)}${band(c)}</div><span>${i ? esc(title(c)) : ln}</span></button>${i ? stBtn(c) : pinBtn()}</div>`;
-  const on = keep && tops.length > 0; $("pins").hidden = !on; $("pins").innerHTML = on ? `<div class="pg g">${tops.map(tile).join("")}</div>` : "";
+  const on = keep && pc.matches && tops.length > 0; $("pins").hidden = !on; $("pins").innerHTML = on ? `<div class="pg g">${tops.map(tile).join("")}</div>` : "";
   $("list").innerHTML = tops.map((c, i) => on ? `<div class="ti ph" aria-hidden="true"><div class="im"></div><span>${i ? esc(title(c)) : ln}</span></div>` : tile(c, i)).join("") + (total ? "" : `<p class="none" style="grid-column:1/-1">${t(S.fav && !favs().size ? "nofav" : "empty")}</p>`); more();
   for (const p of $("pins").querySelectorAll("[data-p]")) near.observe(p); stick();
   const n = t("n")(total);
