@@ -24,8 +24,9 @@ h1{font-size:20px;margin:0}
 
 .top{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:12px}
 .hd{display:flex;align-items:center;gap:8px}.hd h1{flex:1;font-size:clamp(20px,7.2vw,36px);font-weight:900;line-height:1.1;letter-spacing:.01em;white-space:nowrap}.hd i{font-style:normal}
-/* Six domaines, six lettres : R + PACTE */
-.c1{color:light-dark(#ca202d,#f0444f)}.c2{color:light-dark(#0f8a5b,#1fc487)}.c3{color:light-dark(#22769a,#45a9d4)}.c4{color:light-dark(#d9640a,#f5872b)}.c5{color:light-dark(#6a4890,#ab86dc)}.c6{color:light-dark(#a88700,#e6c21a)}
+/* Titre : PACTE doré ; avec une ou deux couleurs choisies, il les prend avec un contour doré */
+#logo i:last-child{background:linear-gradient(180deg,light-dark(#c79a3e,#f3dc9a),light-dark(#a87a1f,#c79a3e) 55%,light-dark(#7d5813,#8f6722));-webkit-background-clip:text;background-clip:text;color:transparent}
+#logo.on i{background:none;color:var(--a);-webkit-text-stroke:.1em light-dark(#b98a2c,#dcb557);paint-order:stroke fill;letter-spacing:.04em}#logo.on i:last-child{color:var(--b)}
 #th{flex:none;width:44px;display:grid;place-items:center;border-radius:10px;background:var(--panel)}#th svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lg{position:relative;flex:none}.lg img{width:30px;height:20px;border-radius:3px;display:block;box-shadow:0 0 0 1px var(--line)}
 #lb,#lm button{display:flex;align-items:center;gap:10px;border-radius:10px;padding:0 12px}#lb{background:var(--panel);font-size:14px;font-weight:600}
@@ -111,7 +112,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 </aside>
 <main>
   <header class="top g">
-    <div class="hd"><h1 aria-label="Rift Pacte"><span aria-hidden="true"><i class="c1">R</i>IFT <i class="c2">P</i><i class="c3">A</i><i class="c4">C</i><i class="c5">T</i><i class="c6">E</i></span></h1><button id="th"></button><div class="lg"><button id="lb" aria-expanded="false" aria-controls="lm"></button><div id="lm" hidden></div></div></div>
+    <div class="hd"><h1 id="logo" aria-label="Rift Pacte"><span aria-hidden="true"><i>RIFT</i> <i>PACTE</i></span></h1><button id="th"></button><div class="lg"><button id="lb" aria-expanded="false" aria-controls="lm"></button><div id="lm" hidden></div></div></div>
     <div class="doms" id="doms"></div>
     <select id="leg" aria-label="Legend"></select>
     <div class="seg" id="seg"><button data-m="play" data-t="play">Playable with</button><button data-m="any" data-t="any">Contains at least one</button></div>
@@ -173,6 +174,7 @@ try { const l = localStorage.getItem("rp-langue"); if (LANGS[l]) lang = l; } cat
 const t = k => TX[lang][k];
 
 const DOM = { Fury: "#b81c28", Calm: "#0f7d53", Mind: "#1f6b8c", Body: "#b85a06", Chaos: "#6A4890", Order: "#8a6e00", Colorless: "#5a606b" };
+const INK = { Fury: "light-dark(#ca202d,#e02a38)", Calm: "light-dark(#0f8a5b,#12a56b)", Mind: "light-dark(#22769a,#2c8fbb)", Body: "light-dark(#d9640a,#e8720f)", Chaos: "light-dark(#6a4890,#8259b3)", Order: "light-dark(#d8b400,#f0d02a)", Colorless: "light-dark(#6d737e,#8b919c)" };
 const SETS = { RAD: "Radiance", VEN: "Vendetta", UNL: "Unleashed", SFD: "Spiritforged", OGN: "Origins", OGS: "Proving Grounds" };
 const uniq = (f, order) => { const v = [...new Set(CARDS.flatMap(f))].filter(Boolean); return order ? order.filter(x => v.includes(x)) : v.sort((a, b) => a.localeCompare(b)); };
 const title = c => c.n + (c.s ? ", " + c.s : "");
@@ -274,6 +276,9 @@ function draw() {
   $("cnt").textContent = n; $("ok").textContent = t("see")(n);
   for (const b of $("doms").children) b.setAttribute("aria-pressed", S.dom.includes(b.dataset.d));
   for (const b of $("seg").children) b.setAttribute("aria-pressed", S.mode === b.dataset.m);
+  const lc = Object.keys(DOM).filter(d => S.dom.includes(d)), two = lc.length > 0 && lc.length < 3;
+  $("logo").classList.toggle("on", two);
+  if (two) { $("logo").style.setProperty("--a", INK[lc[0]]); $("logo").style.setProperty("--b", INK[lc[lc.length - 1]]); }
   $("seg").hidden = !S.dom.length || !!S.leg; $("leg").value = S.leg;
   for (const [k, , , get] of GROUPS) {
     const n = {}; for (const c of CARDS) if (test(c, k)) for (const x of get(c)) n[x] = (n[x] || 0) + 1;
