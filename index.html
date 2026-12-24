@@ -128,6 +128,16 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 @media(prefers-reduced-motion:reduce){#side.open{animation:none}}
 @media(min-width:1300px){#list{--n:7}}
 @media(min-width:1800px){#list{--n:9}}
+/* Panneau épinglé : il reste à gauche et la page se décale */
+#pn{margin-left:auto;margin-right:12px;padding:0 14px;border-radius:10px;background:var(--panel);font-size:14px;font-weight:600}
+@media(min-width:1200px){
+ .pin .wrap{padding-left:340px}
+ .pin #side{width:340px;box-shadow:none;animation:none}
+ .pin #bd,.pin #fb,.pin #ok{display:none!important}
+ .pin #list{--n:4}
+}
+@media(min-width:1300px){.pin #list{--n:5}}
+@media(min-width:1800px){.pin #list{--n:7}}
 </style>
 </head>
 <body>
@@ -142,7 +152,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
   <div class="bar g">
     <div class="row"><input id="q" type="search" placeholder="Name, text, tag or code" aria-label="Search for a card" autocomplete="off"><button class="solid" id="fb">Filters</button></div>
     <aside id="side" aria-label="Filters">
-      <div class="sh g"><b data-t="filters">Filters</b><button id="sx" data-t="close">Close</button></div>
+      <div class="sh g"><b data-t="filters">Filters</b><button id="pn" hidden></button><button id="sx" data-t="close">Close</button></div>
       <div class="sb g" id="sb"></div>
       <div class="sf g"><button id="clr" data-t="clear">Clear all</button><button class="solid" id="ok"></button></div>
     </aside>
@@ -179,7 +189,7 @@ const TX = {
     ph: "Name, text, tag or code", search: "Search for a card", none: "None", less: "Colorless", legend: "Legend", pick: "Or pick a Legend",
     sort: "Sort by", s_e: "Energy, then name", s_n: "Name", s_m: "Might, then name", s_x: "Set and number",
     type: "Type", kw: "Keywords", sup: "Supertype", set: "Set", rar: "Rarity", pr: "Printing", tag: "Tag", art: "Artist", e: "Energy", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
-    cite: "Include cards that only mention the keyword", all: "All", more: "More", find: "Find a keyword", nokw: "No keyword found.", to: "to", remove: "Remove", empty: "No card matches. Remove a filter above.",
+    cite: "Include cards that only mention the keyword", all: "All", more: "More", pin: "Pin", unpin: "Unpin", find: "Find a keyword", nokw: "No keyword found.", to: "to", remove: "Remove", empty: "No card matches. Remove a filter above.",
     n: n => n + (n === 1 ? " card" : " cards"), see: n => "Show " + n, card: "Card", noimg: "Image unavailable", load: "Loading…", fail: "Image not loaded",
     prev: "Previous", next: "Next", nodom: "No domain", illus: "Illustrated by ", text: "Official text",
     f1: d => `Data: Riot's official card gallery, retrieved ${d}. Images: Piltover Archive. Legality and prices are not included.`,
@@ -190,7 +200,7 @@ const TX = {
     ph: "Nom, texte, tag ou code", search: "Rechercher une carte", none: "Aucune", less: "Incolore", legend: "Légende", pick: "Ou choisis une légende",
     sort: "Trier par", s_e: "Coût, puis nom", s_n: "Nom", s_m: "Might, puis nom", s_x: "Extension et numéro",
     type: "Type", kw: "Mots-clés", sup: "Supertype", set: "Extension", rar: "Rareté", pr: "Version", tag: "Tag", art: "Artiste", e: "Coût", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
-    cite: "Inclure les cartes qui citent seulement le mot-clé", all: "Tous", more: "Plus", find: "Chercher un mot-clé", nokw: "Aucun mot-clé trouvé.", to: "à", remove: "Retirer", empty: "Aucune carte ne correspond. Retire un filtre ci-dessus.",
+    cite: "Inclure les cartes qui citent seulement le mot-clé", all: "Tous", more: "Plus", pin: "Épingler", unpin: "Détacher", find: "Chercher un mot-clé", nokw: "Aucun mot-clé trouvé.", to: "à", remove: "Retirer", empty: "Aucune carte ne correspond. Retire un filtre ci-dessus.",
     n: n => n + (n > 1 ? " cartes" : " carte"), see: n => "Voir " + n, card: "Carte", noimg: "Image indisponible", load: "Chargement…", fail: "Image non chargée",
     prev: "Précédente", next: "Suivante", nodom: "Sans domaine", illus: "Illustration : ", text: "Texte officiel",
     f1: d => `Données : galerie officielle de Riot, relevée le ${d}. Images : Piltover Archive. La légalité et les prix ne sont pas inclus.`,
@@ -260,6 +270,7 @@ function findKw() {
   $("nk").hidden = n > 0;
 }
 function build() {
+drawPin();
 document.documentElement.lang = lang;
 for (const x of document.querySelectorAll("[data-t]")) x.textContent = t(x.dataset.t);
 $("side").setAttribute("aria-label", t("filters")); $("card").setAttribute("aria-label", t("card")); $("leg").setAttribute("aria-label", t("legend"));
@@ -360,11 +371,23 @@ $("clr").onclick = () => { S = blank([]); go(); };
 // Panneau et fiche : le bouton Retour du téléphone les ferme
 let back = false;
 const push = () => { try { history.pushState({ o: 1 }, ""); back = true; } catch (e) { back = false; } };
-const shut = () => { $("side").classList.remove("open"); document.body.style.overflow = ""; if ($("card").open) $("card").close(); };
+// Panneau épinglé (grand écran seulement), mémorisé d'une visite à l'autre
+const dock = matchMedia("(min-width:1200px)");
+let pin = false; try { pin = localStorage.getItem("rp-epingle") === "1"; } catch (e) {}
+const docked = () => pin && dock.matches;
+function drawPin() {
+  document.body.classList.toggle("pin", docked()); if (docked()) $("side").classList.add("open");
+  $("pn").hidden = !dock.matches; $("pn").textContent = t(pin ? "unpin" : "pin");
+}
+const setPin = v => { pin = v; try { localStorage.setItem("rp-epingle", v ? "1" : "0"); } catch (e) {} drawPin(); };
+const shut = () => { $("side").classList.toggle("open", docked()); document.body.style.overflow = ""; if ($("card").open) $("card").close(); };
 const close = () => { if (back) { back = false; history.back(); } shut(); };
 addEventListener("popstate", () => { back = false; shut(); });
 $("fb").onclick = () => { $("side").classList.add("open"); if (!wide.matches) document.body.style.overflow = "hidden"; push(); };
-$("sx").onclick = $("ok").onclick = $("bd").onclick = close;
+$("ok").onclick = $("bd").onclick = close;
+$("sx").onclick = () => { if (docked()) setPin(false); close(); };
+$("pn").onclick = () => { setPin(!pin); if (!pin) push(); else if (back) { back = false; history.back(); } };
+dock.addEventListener("change", () => { drawPin(); if (pin && !dock.matches) shut(); });
 $("card").addEventListener("cancel", e => { e.preventDefault(); close(); });
 
 let cur = 0;
@@ -406,7 +429,7 @@ const wide = matchMedia("(min-width:960px)"), lw = document.querySelector(".lw")
 const place = () => wide.matches ? $("q").before(lw, $("seg")) : $("doms").after(lw, $("seg"));
 wide.addEventListener("change", place); place();
 addEventListener("click", e => { if (!e.target.closest(".lg")) shutLang(); });
-addEventListener("keydown", e => { if (e.key === "Escape") { shutLang(); if ($("side").classList.contains("open") && !$("card").open) close(); } });
+addEventListener("keydown", e => { if (e.key === "Escape") { shutLang(); if ($("side").classList.contains("open") && !docked() && !$("card").open) close(); } });
 build(); theme(); draw();
 if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
