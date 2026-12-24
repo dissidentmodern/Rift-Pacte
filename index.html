@@ -155,10 +155,10 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 @media(min-width:1300px){.pin #list{--n:5}}
 @media(min-width:1800px){.pin #list{--n:7}}
 /* Ambiance de la légende choisie : ses deux couleurs sur les bords, neutre au centre */
-.amb{--c1:42%;--c2:58%;--g1:light-dark(color-mix(in srgb,var(--t1) var(--j1),#fff),color-mix(in srgb,var(--t1) var(--n1),#17191d));--g2:light-dark(color-mix(in srgb,var(--t2) var(--j2),#fff),color-mix(in srgb,var(--t2) var(--n2),#17191d));--on:linear-gradient(100deg,var(--t1),var(--t2));--onink:#fff;--soft:light-dark(#2e333c,#a3a9b4);--panel:light-dark(#ffffffb8,#ffffff14);--line:light-dark(#17191d38,#ffffff30)}
+.amb{--c1:42%;--c2:58%;--g1:light-dark(color-mix(in srgb,var(--t1) var(--j1),#fff),color-mix(in srgb,var(--t1) var(--n1),#17191d));--g2:light-dark(color-mix(in srgb,var(--t2) var(--j2),#fff),color-mix(in srgb,var(--t2) var(--n2),#17191d));--on:linear-gradient(100deg,var(--t1),var(--t2));--onink:#fff;--soft:light-dark(#2e333c,#d3d7de);--panel:light-dark(#ffffffb8,#0e101459);--line:light-dark(#17191d38,#ffffff30)}
 .amb main{min-height:100vh}.amb main,.amb .bar,.amb #side{background:linear-gradient(90deg,var(--g1),light-dark(#fff,#17191d) var(--c1) var(--c2),var(--g2))}
 /* Le dégradé couvre tout l'écran, panneau épinglé compris */
-.amb #side{background-size:100vw 100%}.amb .pin main,.amb .pin .bar{background-size:100vw 100%;background-position:-340px 0}.amb .doms button:not([aria-pressed=true]),.amb .chips button,.amb #th,.amb #tm,.amb .zz,.amb #lb,.amb .opts button{box-shadow:inset 0 0 0 1px light-dark(#17191d26,transparent)}.amb input::placeholder{color:var(--soft);opacity:.85}.amb option{background:var(--bg);color:var(--ink)}
+.amb #side{background-size:100vw 100%}.amb .pin main,.amb .pin .bar{background-size:100vw 100%;background-position:-340px 0}.amb .doms button:not([aria-pressed=true]),.amb .chips button,.amb #th,.amb #tm,.amb .zz,.amb #lb,.amb .opts button{box-shadow:inset 0 0 0 1px light-dark(#17191d26,#ffffff24)}.amb input::placeholder{color:var(--soft);opacity:.85}.amb option{background:var(--bg);color:var(--ink)}
 @media(min-width:1200px) and (max-width:1330px){.pin .doms{gap:4px;padding:0 4px}.pin .doms button{font-size:12px}.pin .hd h1{font-size:22px}.pin .tete{width:50px}}
 @media(max-width:360px){.doms{gap:3px}.doms button{font-size:10.5px}}
 /* Le choix fait avec le bouton passe avant tout réglage extérieur */
@@ -252,7 +252,7 @@ const t = k => TX[lang][k];
 
 const DOM = { Fury: "#b81c28", Calm: "#0f7d53", Mind: "#1f6b8c", Body: "#b85a06", Chaos: "#6A4890", Order: "#8a6e00", Colorless: "#5a606b" };
 // Dosage du thème [nuit, jour] en %, réglé pour que chaque couleur ressorte autant que les autres
-const DOSE = { Fury: [35.9, 48.2], Calm: [36.3, 55.7], Mind: [40.6, 55.1], Body: [30.3, 59.8], Chaos: [42.7, 53.3], Order: [31.8, 59.4] };
+const DOSE = { Fury: [63.6, 48.2], Calm: [66.3, 55.7], Mind: [74.5, 55.1], Body: [55.3, 59.8], Chaos: [78.5, 53.3], Order: [59.6, 59.4] };
 const INK = { Fury: "light-dark(#ca202d,#e02a38)", Calm: "light-dark(#0f8a5b,#12a56b)", Mind: "light-dark(#22769a,#2c8fbb)", Body: "light-dark(#d9640a,#e8720f)", Chaos: "light-dark(#6a4890,#8259b3)", Order: "light-dark(#f0c800,#ffe14a)", Colorless: "light-dark(#6d737e,#8b919c)" };
 const SETS = { RAD: "Radiance", VEN: "Vendetta", UNL: "Unleashed", SFD: "Spiritforged", OGN: "Origins", OGS: "Proving Grounds" };
 const title = c => c.n + (c.s ? ", " + c.s : "");
