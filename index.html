@@ -9,6 +9,7 @@
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17191d">
+<script>try { const m = localStorage.getItem("rp-theme"); if (m) document.documentElement.dataset.theme = m; } catch (e) {}</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17191d);--ink:light-dark(#17191d,#f1f2f4);--soft:light-dark(#5a606b,#a3a9b4);--panel:light-dark(#f0f1f3,#22252b);--line:light-dark(#c9ccd2,#3b3f48);--on:light-dark(#17191d,#f1f2f4);--onink:light-dark(#fff,#17191d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -22,7 +23,8 @@ h1{font-size:20px;margin:0}
 .g{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 
 .top{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:12px}
-.hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hd{display:flex;align-items:center;gap:8px}.hd h1{flex:1}
+#th{flex:none;width:44px;display:grid;place-items:center;border-radius:10px;background:var(--panel)}#th svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lg{position:relative;flex:none}.lg img{width:30px;height:20px;border-radius:3px;display:block;box-shadow:0 0 0 1px var(--line)}
 #lb,#lm button{display:flex;align-items:center;gap:10px;border-radius:10px;padding:0 12px}#lb{background:var(--panel);font-size:14px;font-weight:600}
 #lm{position:absolute;right:0;top:50px;z-index:10;width:max-content;max-width:80vw;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 8px 24px #0005}
@@ -107,7 +109,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 </aside>
 <main>
   <header class="top g">
-    <div class="hd"><h1>Rift Pacte</h1><div class="lg"><button id="lb" aria-expanded="false" aria-controls="lm"></button><div id="lm" hidden></div></div></div>
+    <div class="hd"><h1>Rift Pacte</h1><button id="th"></button><div class="lg"><button id="lb" aria-expanded="false" aria-controls="lm"></button><div id="lm" hidden></div></div></div>
     <div class="doms" id="doms"></div>
     <select id="leg" aria-label="Legend"></select>
     <div class="seg" id="seg"><button data-m="play" data-t="play">Playable with</button><button data-m="any" data-t="any">Contains at least one</button></div>
@@ -142,7 +144,7 @@ const LANGS = {
 };
 const TX = {
   en: {
-    lang: "Language", soon: "", filters: "Filters", close: "Close", clear: "Clear all", play: "Playable with", any: "Contains at least one",
+    lang: "Language", dark: "Switch to dark mode", light: "Switch to light mode", soon: "", filters: "Filters", close: "Close", clear: "Clear all", play: "Playable with", any: "Contains at least one",
     ph: "Name, text, tag or code", search: "Search for a card", none: "None", less: "Colorless", legend: "Legend", pick: "Or pick a Legend",
     sort: "Sort by", s_e: "Energy, then name", s_n: "Name", s_m: "Might, then name", s_x: "Set and number",
     type: "Type", kw: "Keywords", sup: "Supertype", set: "Set", rar: "Rarity", pr: "Printing", tag: "Tag", art: "Artist", e: "Energy", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
@@ -153,7 +155,7 @@ const TX = {
     f2: "Rift Pacte is a free, unofficial fan-made card library for Riftbound.", legal: "Terms and privacy", href: "legal.html#en",
   },
   fr: {
-    lang: "Langue", soon: "cartes en anglais pour l'instant", filters: "Filtres", close: "Fermer", clear: "Tout effacer", play: "Jouables avec", any: "Contient au moins une",
+    lang: "Langue", dark: "Passer en mode nuit", light: "Passer en mode jour", soon: "cartes en anglais pour l'instant", filters: "Filtres", close: "Fermer", clear: "Tout effacer", play: "Jouables avec", any: "Contient au moins une",
     ph: "Nom, texte, tag ou code", search: "Rechercher une carte", none: "Aucune", less: "Incolore", legend: "Légende", pick: "Ou choisis une légende",
     sort: "Trier par", s_e: "Coût, puis nom", s_n: "Nom", s_m: "Might, puis nom", s_x: "Extension et numéro",
     type: "Type", kw: "Mots-clés", sup: "Supertype", set: "Extension", rar: "Rareté", pr: "Version", tag: "Tag", art: "Artiste", e: "Coût", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
@@ -329,12 +331,25 @@ $("card").onclick = e => { const b = e.target.closest("[data-g]"); if (b) +b.dat
 addEventListener("keydown", e => { if (!$("card").open) return; const n = cur + ({ ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0); if (n !== cur && res[n]) show(n); });
 
 new IntersectionObserver(e => { if (e[0].isIntersecting && shown < res.length) more(); }, { rootMargin: "1200px" }).observe($("end"));
+// Jour / nuit : suit l'appareil tant qu'on n'a pas choisi
+const root = document.documentElement, sys = matchMedia("(prefers-color-scheme: dark)");
+const night = () => root.dataset.theme ? root.dataset.theme === "dark" : sys.matches;
+function theme() {
+  const n = night(), x = t(n ? "light" : "dark");
+  $("th").innerHTML = n ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>';
+  $("th").setAttribute("aria-label", x); $("th").title = x;
+  document.querySelector("meta[name=theme-color]").content = n ? "#17191d" : "#ffffff";
+}
+$("th").onclick = () => { root.dataset.theme = night() ? "light" : "dark"; try { localStorage.setItem("rp-theme", root.dataset.theme); } catch (e) {} };
+new MutationObserver(theme).observe(root, { attributes: true, attributeFilter: ["data-theme", "lang"] });
+sys.addEventListener("change", theme);
+
 $("lb").onclick = () => { const o = $("lm").hidden; $("lm").hidden = !o; $("lb").setAttribute("aria-expanded", o); };
 $("lm").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; lang = b.dataset.l; try { localStorage.setItem("rp-langue", lang); } catch (e) {} build(); draw(); shutLang(); $("lb").focus(); };
 const shutLang = () => { $("lm").hidden = true; $("lb").setAttribute("aria-expanded", false); };
 addEventListener("click", e => { if (!e.target.closest(".lg")) shutLang(); });
 addEventListener("keydown", e => { if (e.key === "Escape") shutLang(); });
-build(); draw();
+build(); theme(); draw();
 if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 </script>
