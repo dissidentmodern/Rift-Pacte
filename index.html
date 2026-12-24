@@ -197,7 +197,7 @@ const t = k => TX[lang][k];
 const DOM = { Fury: "#b81c28", Calm: "#0f7d53", Mind: "#1f6b8c", Body: "#b85a06", Chaos: "#6A4890", Order: "#8a6e00", Colorless: "#5a606b" };
 const INK = { Fury: "light-dark(#ca202d,#e02a38)", Calm: "light-dark(#0f8a5b,#12a56b)", Mind: "light-dark(#22769a,#2c8fbb)", Body: "light-dark(#d9640a,#e8720f)", Chaos: "light-dark(#6a4890,#8259b3)", Order: "light-dark(#f0c800,#ffe14a)", Colorless: "light-dark(#6d737e,#8b919c)" };
 const SETS = { RAD: "Radiance", VEN: "Vendetta", UNL: "Unleashed", SFD: "Spiritforged", OGN: "Origins", OGS: "Proving Grounds" };
-const uniq = (f, order) => { const v = [...new Set(CARDS.flatMap(f))].filter(Boolean); return order ? order.filter(x => v.includes(x)) : v.sort((a, b) => a.localeCompare(b)); };
+const uniq = (f, first = []) => { const v = [...new Set(CARDS.flatMap(f))].filter(Boolean).sort((a, b) => a.localeCompare(b)); return [...first.filter(x => v.includes(x)), ...v.filter(x => !first.includes(x))]; };
 const title = c => c.n + (c.s ? ", " + c.s : "");
 const plain = t => t.replace(/:rb_energy_(\d+):/g, "($1)").replace(/:rb_might:/g, "Might").replace(/:rb_exhaust:/g, "(Exhaust)")
   .replace(/:rb_rune_rainbow:/g, "(any rune)").replace(/:rb_rune_(\w)(\w*):/g, (m, a, b) => "(" + a.toUpperCase() + b + " rune)");
@@ -206,7 +206,7 @@ for (const c of CARDS) c.find = flat([title(c), c.n + " " + (c.s || ""), c.code,
 // Groupes à cocher : [clé, titre, valeurs, lecture sur la carte]
 const GROUPS = [
   ["type", "type", uniq(c => c.type, ["Legend", "Unit", "Spell", "Gear", "Battlefield", "Rune", "Token"]), c => [c.type]],
-  ["kw", "kw", uniq(c => [...c.k, ...c.kc]), c => S.cite ? [...c.k, ...c.kc] : c.k],
+  ["kw", "kw", uniq(c => [...c.k, ...c.kc], ["Action", "Reaction", "Hidden"]), c => S.cite ? [...c.k, ...c.kc] : c.k],
   ["sup", "sup", uniq(c => c.sup), c => [c.sup]],
   ["set", "set", Object.keys(SETS), c => [c.set]],
   ["rar", "rar", uniq(c => c.rar, ["Common", "Uncommon", "Rare", "Epic", "Showcase"]), c => [c.rar]],
