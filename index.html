@@ -52,7 +52,10 @@ h1{font-size:20px;margin:0}
 .row input{flex:1;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 14px}
 .solid{background:var(--on);color:var(--onink);border-radius:10px;padding:0 16px;font-weight:600}
 .info{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:14px}
-.info b{white-space:nowrap}
+/* Le nombre de cartes tient dans le champ de recherche ; la ligne du dessous disparaît si elle est vide */
+.sq{position:relative;flex:1;min-width:0;display:flex}.sq input{min-width:0;padding-right:58px!important}#cnt{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:14px;font-weight:700;color:var(--soft);white-space:pre}#cnt i{font-style:normal}
+@media(max-width:599px){#cnt i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}@media(min-width:600px){.sq input{padding-right:112px!important}}
+.info:has(.chips:empty):not(:has(.zz)){display:none}
 .chips{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
 .chips button{flex:none;min-height:36px;background:var(--panel);border-radius:18px;padding:0 12px;font-size:13px}
 .chips button::after{content:" ×"}
@@ -210,14 +213,14 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
     <div class="lw"><button id="leg" aria-haspopup="dialog"></button><button id="seg" hidden></button></div>
   </header>
   <div class="bar g">
-    <div class="row"><input id="q" type="search" placeholder="Name, text, tag or code" aria-label="Search for a card" autocomplete="off"><button class="solid" id="fb">Filters</button></div>
+    <div class="row"><div class="sq"><input id="q" type="search" placeholder="Name, text, tag or code" aria-label="Search for a card" autocomplete="off"><span id="cnt" aria-live="polite"></span></div><button class="solid" id="fb">Filters</button></div>
     <aside id="side" aria-label="Filters">
       <div class="sh g"><b data-t="filters">Filters</b><button id="pn" hidden></button><button id="sx" data-t="close">Close</button></div>
       <div class="sb g" id="sb"></div>
       <div class="sf g"><button id="clr" data-t="clear">Clear all</button><button class="solid" id="ok"></button></div>
     </aside>
     <div id="bd"></div>
-    <div class="info"><b id="cnt" aria-live="polite"></b><div class="chips" id="chips"></div></div>
+    <div class="info"><div class="chips" id="chips"></div></div>
   </div>
   <div id="zone"><div id="pins" hidden></div><div id="list" class="g"></div></div>
   <div id="end"></div>
@@ -466,7 +469,7 @@ function draw() {
   $("list").innerHTML = tops.map((c, i) => on ? `<div class="ti ph" aria-hidden="true"><div class="im"></div><span>${i ? esc(title(c)) : ln}</span></div>` : tile(c, i)).join("") + (total ? "" : `<p class="none" style="grid-column:1/-1">${t(S.fav && !favs().size ? "nofav" : "empty")}</p>`); more();
   for (const p of $("pins").querySelectorAll("[data-p]")) near.observe(p); stick();
   const n = t("n")(total);
-  $("cnt").textContent = n; $("ok").textContent = t("see")(n);
+  $("cnt").innerHTML = total + `<i>${esc(n.slice(String(total).length))}</i>`; $("ok").textContent = t("see")(n);
   for (const b of $("doms").children) b.setAttribute("aria-pressed", S.dom.includes(b.dataset.d));
   $("seg").setAttribute("aria-pressed", S.mode === "any"); $("seg").textContent = t("bi");
   const lc = Object.keys(DOM).filter(d => S.dom.includes(d)), two = lc.length > 0 && lc.length < 3;
@@ -610,7 +613,7 @@ $("lb").onclick = () => { const o = $("lm").hidden; $("lm").hidden = !o; $("lb")
 $("lm").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; lang = b.dataset.l; try { localStorage.setItem("rp-langue", lang); } catch (e) {} build(); draw(); shutLang(); $("lb").focus(); };
 const shutLang = () => { $("lm").hidden = true; $("lb").setAttribute("aria-expanded", false); };
 const wide = matchMedia("(min-width:960px)"), lw = document.querySelector(".lw");
-const place = () => wide.matches ? $("q").before(lw) : $("doms").after(lw);
+const place = () => wide.matches ? $("q").parentElement.before(lw) : $("doms").after(lw);
 wide.addEventListener("change", place); place();
 addEventListener("click", e => { if (!e.target.closest(".lg")) shutLang(); });
 addEventListener("keydown", e => { if (e.key === "Escape") { shutLang(); if ($("side").classList.contains("open") && !docked() && !$("card").open) close(); } });
