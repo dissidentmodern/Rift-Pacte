@@ -155,7 +155,18 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 .amb{--c1:42%;--c2:58%;--g1:light-dark(color-mix(in srgb,var(--t1) var(--j1),#fff),color-mix(in srgb,var(--t1) var(--n1),#17191d));--g2:light-dark(color-mix(in srgb,var(--t2) var(--j2),#fff),color-mix(in srgb,var(--t2) var(--n2),#17191d));--on:linear-gradient(100deg,var(--t1),var(--t2));--onink:#fff;--ink:light-dark(#0e1013,#f1f2f4);--soft:light-dark(#0e1013,#d3d7de);--panel:light-dark(#ffffffd0,#0e101459);--line:light-dark(#17191d38,#ffffff30)}
 .amb main{min-height:100vh}.amb main,.amb .bar,.amb #side{background:linear-gradient(90deg,var(--g1),light-dark(#fff,#17191d) var(--c1) var(--c2),var(--g2))}
 /* Le dégradé couvre tout l'écran, panneau épinglé compris */
-.amb #side{background-size:100vw 100%}.amb .pin main,.amb .pin .bar{background-size:100vw 100%;background-position:-340px 0}.amb .doms button:not([aria-pressed=true]),.amb .chips button,.amb #th,.amb #tm,.amb .zz,.amb #lb,.amb .opts button{box-shadow:inset 0 0 0 1px light-dark(#17191d26,#ffffff24)}.amb #logo span{--h:light-dark(#fff,transparent);filter:drop-shadow(0 0 1px var(--h)) drop-shadow(0 0 1px var(--h)) drop-shadow(0 0 3px var(--h))}.amb input::placeholder{color:var(--soft);opacity:.72}.amb option{background:var(--bg);color:var(--ink)}
+.amb #side{background-size:100vw 100%}.amb .pin main,.amb .pin .bar{background-size:100vw 100%;background-position:-340px 0}.amb .doms button:not([aria-pressed=true]),.amb .chips button,.amb #th,.amb #tm,.amb .zz,.amb #lb,.amb .opts button{box-shadow:inset 0 0 0 1px light-dark(#17191d26,#ffffff24)}.amb #logo span{--h:light-dark(#fff,transparent);filter:drop-shadow(0 0 1px var(--h)) drop-shadow(0 0 1px var(--h)) drop-shadow(0 0 3px var(--h))}.amb input::placeholder{color:var(--soft);opacity:.72}/* Choix de la légende : chaque ligne porte ses deux couleurs */
+#leg{display:flex;align-items:center;gap:8px;text-align:left}#leg span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#leg img{flex:none;width:20px;height:20px}
+#leg::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 2px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#lgd{border:0;padding:0;width:min(1000px,calc(100vw - 24px));max-width:none;height:min(860px,calc(100dvh - 32px));max-height:none;border-radius:18px;background:var(--bg);color:var(--ink);overflow:hidden}
+#lgd[open]{display:flex;flex-direction:column}#lgd::backdrop{background:#000a}
+.lh{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--line)}.lh input{flex:1;min-width:0;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 12px}.lh button{padding:0 12px}
+.ll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;align-content:start}
+.ll button{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 14px;border-radius:12px;text-align:left;color:#fff;background:linear-gradient(100deg,var(--a) 15%,var(--b) 85%);line-height:1.2}
+.ll button span{flex:1;min-width:0}.ll b{display:block;font-size:17px}.ll small{display:block;font-size:14px}
+.ll img{flex:none;width:24px;height:24px;filter:brightness(0) invert(1)}.ll .rien{background:var(--panel);color:var(--ink);grid-column:1/-1;box-shadow:inset 0 0 0 1px var(--line)}
+.ll [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}.ll [hidden]{display:none}
+.amb option{background:var(--bg);color:var(--ink)}
 @media(min-width:1200px) and (max-width:1330px){.pin .doms{gap:4px;padding:0 4px}.pin .doms button{font-size:12px}.pin .hd h1{font-size:22px}.pin .tete{width:50px}}
 @media(max-width:360px){.doms{gap:3px}.doms button{font-size:10.5px}}
 /* Le choix fait avec le bouton passe avant tout réglage extérieur */
@@ -196,7 +207,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
   <header class="top g">
     <div class="hd"><img class="tete" src="tete.webp" alt="" width="96" height="96"><h1 id="logo" aria-label="Rift Pacte"><span aria-hidden="true"><i>RIFT</i> <i>PACTE</i></span></h1><button id="th"></button><button id="tm"></button><div class="zz" id="zz"><button id="zm"><i></i></button><div class="zr"><div id="zd"></div><input type="range" id="zi" min="0" step="1"></div><button id="zp"><i></i></button></div><div class="lg"><button id="lb" aria-expanded="false" aria-controls="lm"></button><div id="lm" hidden></div></div></div>
     <div class="doms" id="doms"></div>
-    <div class="lw"><select id="leg" aria-label="Legend"></select><button id="seg" hidden></button></div>
+    <div class="lw"><button id="leg" aria-haspopup="dialog"></button><button id="seg" hidden></button></div>
   </header>
   <div class="bar g">
     <div class="row"><input id="q" type="search" placeholder="Name, text, tag or code" aria-label="Search for a card" autocomplete="off"><button class="solid" id="fb">Filters</button></div>
@@ -219,6 +230,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 </main>
 </div>
 <dialog id="card" aria-label="Card"></dialog>
+<dialog id="lgd"><div class="lh"><input id="lq" type="search" autocomplete="off"><button id="lx" data-t="close">Close</button></div><div class="ll" id="ll"></div><p class="none" id="ln" hidden></p></dialog>
 <script src="logos.js"></script>
 <script src="cards.js"></script>
 <script src="bans.js"></script>
@@ -239,7 +251,7 @@ const TX = {
     ph: "Name, text, tag or code", search: "Search for a card", none: "None", less: "Colorless", legend: "Legend", pick: "Or pick a Legend",
     sort: "Sort by", s_e: "Energy, then name", s_n: "Name", s_m: "Might, then name", s_x: "Set and number",
     type: "Type", kw: "Keywords", sup: "Supertype", set: "Set", rar: "Rarity", pr: "Printing", tag: "Tag", art: "Artist", e: "Energy", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
-    cite: "Include cards that only mention the keyword", all: "All", more: "More", keep: "Keep the Legend and its Signature in view", unkeep: "Stop keeping them in view", size: "Card size", smaller: "Smaller cards", larger: "Larger cards", perrow: n => `${n} per row`, tint: "Color theme", tinton: "Turn on color theme", tintoff: "Turn off color theme", fav: "Add to favorites", unfav: "Remove from favorites", favs: "Favorites", favonly: "Favorites only", fav_l: x => `Add to ${x} favorites`, unfav_l: x => `Remove from ${x} favorites`, favs_l: x => `${x} favorites`, favonly_l: x => `${x} favorites only`, nofav: "No favorites yet. Tap the star under a card to add it.", lgl: "Legality", p_std: "Regular art", l_std: "Standard legal", l_duo: "2v2 legal", l_ban: "Banned", ban1: "Banned", ban2: "Banned in 2v2", since1: d => `Banned in Standard and 2v2 since ${d}`, since2: d => `Banned in 2v2 only since ${d}`, bnote: d => `Riot's tournament ban list, last changed ${d}. Dates may differ in Korean and Traditional Chinese regions. Before an event, check the`, blink: "official list", pin: "Pin", unpin: "Unpin", find: "Find a keyword", nokw: "No keyword found.", to: "to", remove: "Remove", empty: "No card matches. Remove a filter above.",
+    cite: "Include cards that only mention the keyword", all: "All", more: "More", noleg: "No Legend", findleg: "Find a Legend", noleg2: "No Legend found.", keep: "Keep the Legend and its Signature in view", unkeep: "Stop keeping them in view", size: "Card size", smaller: "Smaller cards", larger: "Larger cards", perrow: n => `${n} per row`, tint: "Color theme", tinton: "Turn on color theme", tintoff: "Turn off color theme", fav: "Add to favorites", unfav: "Remove from favorites", favs: "Favorites", favonly: "Favorites only", fav_l: x => `Add to ${x} favorites`, unfav_l: x => `Remove from ${x} favorites`, favs_l: x => `${x} favorites`, favonly_l: x => `${x} favorites only`, nofav: "No favorites yet. Tap the star under a card to add it.", lgl: "Legality", p_std: "Regular art", l_std: "Standard legal", l_duo: "2v2 legal", l_ban: "Banned", ban1: "Banned", ban2: "Banned in 2v2", since1: d => `Banned in Standard and 2v2 since ${d}`, since2: d => `Banned in 2v2 only since ${d}`, bnote: d => `Riot's tournament ban list, last changed ${d}. Dates may differ in Korean and Traditional Chinese regions. Before an event, check the`, blink: "official list", pin: "Pin", unpin: "Unpin", find: "Find a keyword", nokw: "No keyword found.", to: "to", remove: "Remove", empty: "No card matches. Remove a filter above.",
     n: n => n + (n === 1 ? " card" : " cards"), see: n => "Show " + n, card: "Card", noimg: "Image unavailable", load: "Loading…", fail: "Image not loaded",
     prev: "Previous", next: "Next", nodom: "No domain", illus: "Illustrated by ", text: "Official text",
     f1: d => `Data: Riot's official card gallery, retrieved ${d}. Images: Piltover Archive. Ban list: Riot, ${day(BANS.date)}. Prices are not included.`,
@@ -250,7 +262,7 @@ const TX = {
     ph: "Nom, texte, tag ou code", search: "Rechercher une carte", none: "Aucune", less: "Incolore", legend: "Légende", pick: "Ou choisis une légende",
     sort: "Trier par", s_e: "Coût, puis nom", s_n: "Nom", s_m: "Might, puis nom", s_x: "Extension et numéro",
     type: "Type", kw: "Mots-clés", sup: "Supertype", set: "Extension", rar: "Rareté", pr: "Version", tag: "Tag", art: "Artiste", e: "Coût", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
-    cite: "Inclure les cartes qui citent seulement le mot-clé", all: "Tous", more: "Plus", keep: "Garder la légende et sa Signature en vue", unkeep: "Ne plus les garder en vue", size: "Taille des cartes", smaller: "Cartes plus petites", larger: "Cartes plus grandes", perrow: n => `${n} par ligne`, tint: "Thème de couleurs", tinton: "Activer le thème de couleurs", tintoff: "Désactiver le thème de couleurs", fav: "Ajouter aux favoris", unfav: "Retirer des favoris", favs: "Favoris", favonly: "Favoris seulement", fav_l: x => `Ajouter aux favoris pour ${x}`, unfav_l: x => `Retirer des favoris pour ${x}`, favs_l: x => `Favoris pour ${x}`, favonly_l: x => `Favoris pour ${x} seulement`, nofav: "Aucun favori pour l'instant. Touche l'étoile sous une carte pour l'ajouter.", lgl: "Légalité", p_std: "Version normale", l_std: "Légale en Standard", l_duo: "Légale en 2v2", l_ban: "Bannie", ban1: "Bannie", ban2: "Bannie en 2v2", since1: d => `Bannie en Standard et en 2v2 depuis le ${d}`, since2: d => `Bannie en 2v2 seulement depuis le ${d}`, bnote: d => `Liste des cartes bannies en tournoi par Riot, modifiée le ${d}. Les dates peuvent différer en Corée et dans les régions en chinois traditionnel. Avant un tournoi, vérifie la`, blink: "liste officielle", pin: "Épingler", unpin: "Détacher", find: "Chercher un mot-clé", nokw: "Aucun mot-clé trouvé.", to: "à", remove: "Retirer", empty: "Aucune carte ne correspond. Retire un filtre ci-dessus.",
+    cite: "Inclure les cartes qui citent seulement le mot-clé", all: "Tous", more: "Plus", noleg: "Aucune légende", findleg: "Chercher une légende", noleg2: "Aucune légende trouvée.", keep: "Garder la légende et sa Signature en vue", unkeep: "Ne plus les garder en vue", size: "Taille des cartes", smaller: "Cartes plus petites", larger: "Cartes plus grandes", perrow: n => `${n} par ligne`, tint: "Thème de couleurs", tinton: "Activer le thème de couleurs", tintoff: "Désactiver le thème de couleurs", fav: "Ajouter aux favoris", unfav: "Retirer des favoris", favs: "Favoris", favonly: "Favoris seulement", fav_l: x => `Ajouter aux favoris pour ${x}`, unfav_l: x => `Retirer des favoris pour ${x}`, favs_l: x => `Favoris pour ${x}`, favonly_l: x => `Favoris pour ${x} seulement`, nofav: "Aucun favori pour l'instant. Touche l'étoile sous une carte pour l'ajouter.", lgl: "Légalité", p_std: "Version normale", l_std: "Légale en Standard", l_duo: "Légale en 2v2", l_ban: "Bannie", ban1: "Bannie", ban2: "Bannie en 2v2", since1: d => `Bannie en Standard et en 2v2 depuis le ${d}`, since2: d => `Bannie en 2v2 seulement depuis le ${d}`, bnote: d => `Liste des cartes bannies en tournoi par Riot, modifiée le ${d}. Les dates peuvent différer en Corée et dans les régions en chinois traditionnel. Avant un tournoi, vérifie la`, blink: "liste officielle", pin: "Épingler", unpin: "Détacher", find: "Chercher un mot-clé", nokw: "Aucun mot-clé trouvé.", to: "à", remove: "Retirer", empty: "Aucune carte ne correspond. Retire un filtre ci-dessus.",
     n: n => n + (n > 1 ? " cartes" : " carte"), see: n => "Voir " + n, card: "Carte", noimg: "Image indisponible", load: "Chargement…", fail: "Image non chargée",
     prev: "Précédente", next: "Suivante", nodom: "Sans domaine", illus: "Illustration : ", text: "Texte officiel",
     f1: d => `Données : galerie officielle de Riot, relevée le ${d}. Images : Piltover Archive. Cartes bannies : liste de Riot du ${day(BANS.date)}. Les prix ne sont pas inclus.`,
@@ -361,13 +373,15 @@ function build() {
 drawPin(); drawTint();
 document.documentElement.lang = lang;
 for (const x of document.querySelectorAll("[data-t]")) x.textContent = t(x.dataset.t);
-$("side").setAttribute("aria-label", t("filters")); $("card").setAttribute("aria-label", t("card")); $("leg").setAttribute("aria-label", t("legend"));
+$("side").setAttribute("aria-label", t("filters")); $("card").setAttribute("aria-label", t("card"));
 $("q").placeholder = t("ph"); $("q").setAttribute("aria-label", t("search")); $("fl").href = t("href");
 $("lb").innerHTML = `<img src="${LANGS[lang].flag}" alt="">${lang.toUpperCase()}`; $("lb").setAttribute("aria-label", t("lang") + " : " + LANGS[lang].name);
 $("lm").innerHTML = Object.entries(LANGS).map(([k, l]) => `<button data-l="${k}" lang="${k}" aria-pressed="${k === lang}"><img src="${l.flag}" alt=""><span>${l.name}${l.cards ? "" : `<small>${TX[k].soon}</small>`}</span></button>`).join("");
 $("doms").innerHTML = Object.keys(DOM).map(d => `<button data-d="${d}" style="--c:${DOM[d]}">${LOGOS[d] ? `<img src="${LOGOS[d]}" alt="">` : "<i></i>"}${d === "Colorless" ? t("none") : d}</button>`).join("");
 $("doms").lastChild.setAttribute("aria-label", t("less"));
-$("leg").innerHTML = `<option value="">${t("pick")}</option>` + Object.entries(LEG).map(([n, l]) => [n, l.tag + ", " + n]).sort((a, b) => a[1].localeCompare(b[1])).map(([n, x]) => `<option value="${esc(n)}">${esc(x)}</option>`).join("");
+const row = ([n, l]) => `<button data-n="${esc(n)}" style="--a:${DOM[l.d[0]]};--b:${DOM[l.d[l.d.length - 1]]}"><span><b>${esc(l.tag)}</b><small>${esc(n)}</small></span>${l.d.map(d => `<img src="${LOGOS[d]}" alt="${d}">`).join("")}</button>`;
+$("ll").innerHTML = `<button class="rien" data-n="">${t("noleg")}</button>` + Object.entries(LEG).sort((a, b) => (a[1].tag + ", " + a[0]).localeCompare(b[1].tag + ", " + b[0])).map(row).join("");
+$("lgd").setAttribute("aria-label", t("legend")); $("lq").placeholder = t("findleg"); $("lq").setAttribute("aria-label", t("findleg")); $("ln").textContent = t("noleg2");
 const sec = (id, k, inner) => `<details id="d-${id}" name="f"><summary>${t(k)}<b hidden></b></summary><div class="pop">${inner}</div></details>`;
 const opts = ([k, , v]) => `<div class="opts" id="o-${k}">${v.map(x => `<button data-k="${k}" data-v="${esc(x)}">${esc(lbl(x))}<small></small></button>`).join("")}</div>`;
 // Les supertypes sont sous un filet, à la suite des types
@@ -461,7 +475,7 @@ function draw() {
   const pick = LEG[S.leg] ? LEG[S.leg].d : Object.keys(DOM).filter(d => d !== "Colorless" && S.dom.includes(d));
   const amb = tint && pick.length > 0 && pick.length < 3, de = document.documentElement; de.classList.toggle("amb", amb);
   if (amb) [pick[0], pick[pick.length - 1]].forEach((d, i) => { const [n, j] = DOSE[d] || [34, 17]; de.style.setProperty("--t" + ++i, DOM[d]); de.style.setProperty("--n" + i, n + "%"); de.style.setProperty("--j" + i, j + "%"); });
-  $("seg").hidden = !mono(); $("leg").value = S.leg;
+  $("seg").hidden = !mono(); const lg = LEG[S.leg]; $("leg").innerHTML = `<span>${lg ? esc(lg.tag + ", " + S.leg) : t("pick")}</span>${lg ? lg.d.map(d => `<img src="${LOGOS[d]}" alt="">`).join("") : ""}`;
   for (const [k, , , get] of GROUPS) {
     const n = {}; for (const c of CARDS) if (test(c, k)) for (const x of get(c)) n[x] = (n[x] || 0) + 1;
     for (const b of document.querySelectorAll(`[data-k=${k}]`)) {
@@ -489,7 +503,18 @@ const go = () => { draw(); const y = document.querySelector(".top").offsetHeight
 const flip = (a, v) => a.includes(v) ? a.filter(x => x !== v) : [...a, v];
 
 $("doms").onclick = e => { const b = e.target.closest("button"); if (b) { S.leg = ""; S.dom = flip(S.dom, b.dataset.d); if (!mono()) S.mode = "play"; go(); } };
-$("leg").onchange = e => { S.leg = e.target.value; S.dom = S.leg ? [...LEG[S.leg].d] : []; S.mode = "play"; go(); };
+const setLeg = n => { S.leg = n; S.dom = n ? [...LEG[n].d] : []; S.mode = "play"; go(); };
+const findLeg = () => { const w = flat($("lq").value.trim()); let k = 0; for (const b of $("ll").children) { b.hidden = !!w && (!b.dataset.n || !flat(b.innerText || b.textContent).includes(w)); if (!b.hidden) k++; } $("ln").hidden = k > 0; };
+$("leg").onclick = () => {
+  $("lq").value = ""; findLeg(); for (const b of $("ll").children) b.setAttribute("aria-pressed", b.dataset.n === S.leg);
+  $("lgd").showModal(); push(); const on = $("ll").querySelector("[aria-pressed=true]"); on.scrollIntoView({ block: "center" }); (matchMedia("(pointer:fine)").matches ? $("lq") : on).focus({ preventScroll: true });
+};
+$("lq").oninput = findLeg;
+$("lq").onkeydown = e => { if (e.key === "Enter") { const b = [...$("ll").children].find(x => !x.hidden); if (b && $("lq").value.trim()) b.click(); } };
+$("ll").onclick = e => { const b = e.target.closest("[data-n]"); if (b) { close(); setLeg(b.dataset.n); } };
+$("lx").onclick = () => close();
+$("lgd").onclick = e => { if (e.target === $("lgd")) close(); };
+$("lgd").addEventListener("cancel", e => { e.preventDefault(); close(); });
 $("seg").onclick = () => { S.mode = S.mode === "any" ? "play" : "any"; go(); };
 $("sb").onclick = e => { const b = e.target.closest("[data-k]"); if (b) { S[b.dataset.k] = flip(S[b.dataset.k], b.dataset.v); go(); } };
 $("chips").onclick = e => { const b = e.target.closest("button"); if (!b) return; const { x, v } = b.dataset; if (x === "leg") S.dom = []; S[x] = v ? S[x].filter(y => y !== v) : RANGES.some(r => r[0] === x) ? null : ""; go(); };
@@ -536,7 +561,7 @@ function drawPin() {
   $("pn").hidden = !dock.matches; $("pn").textContent = t(pin ? "unpin" : "pin");
 }
 const setPin = v => { pin = v; try { localStorage.setItem("rp-epingle", v ? "1" : "0"); } catch (e) {} drawPin(); };
-const shut = () => { $("side").classList.toggle("open", docked()); document.body.style.overflow = ""; if ($("card").open) $("card").close(); };
+const shut = () => { $("side").classList.toggle("open", docked()); document.body.style.overflow = ""; if ($("card").open) $("card").close(); if ($("lgd").open) $("lgd").close(); };
 const close = () => { if (back) { back = false; history.back(); } shut(); };
 addEventListener("popstate", () => { back = false; shut(); });
 $("fb").onclick = () => { $("side").classList.add("open"); if (!wide.matches) document.body.style.overflow = "hidden"; push(); };
