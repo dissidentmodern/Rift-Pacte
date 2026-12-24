@@ -10,7 +10,7 @@
 <meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17191d">
-<script>try { const m = localStorage.getItem("rp-theme"); if (m) document.documentElement.dataset.theme = m; } catch (e) {}</script>
+<script>try { const m = localStorage.getItem("rp-theme"); if (m) document.documentElement.dataset.mode = m; } catch (e) {}</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17191d);--ink:light-dark(#17191d,#f1f2f4);--soft:light-dark(#5a606b,#a3a9b4);--panel:light-dark(#f0f1f3,#22252b);--line:light-dark(#c9ccd2,#3b3f48);--on:light-dark(#17191d,#f1f2f4);--onink:light-dark(#fff,#17191d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -161,6 +161,8 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 .amb #side{background-size:100vw 100%}.amb .pin main,.amb .pin .bar{background-size:100vw 100%;background-position:-340px 0}.amb option{background:var(--bg);color:var(--ink)}
 @media(min-width:1200px) and (max-width:1330px){.pin .doms{gap:4px;padding:0 4px}.pin .doms button{font-size:12px}}
 @media(max-width:360px){.doms{gap:3px}.doms button{font-size:10.5px}}
+/* Le choix fait avec le bouton passe avant tout réglage extérieur */
+:root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}
 </style>
 </head>
 <body>
@@ -475,7 +477,7 @@ addEventListener("keydown", e => { if (!$("card").open || cur === null) return; 
 new IntersectionObserver(e => { if (e[0].isIntersecting && shown < res.length) more(); }, { rootMargin: "1200px" }).observe($("end"));
 // Jour / nuit : suit l'appareil tant qu'on n'a pas choisi
 const root = document.documentElement, sys = matchMedia("(prefers-color-scheme: dark)");
-const night = () => root.dataset.theme ? root.dataset.theme === "dark" : sys.matches;
+const night = () => { const m = root.dataset.mode || root.dataset.theme; return m ? m === "dark" : sys.matches; };
 function theme() {
   const n = night(), x = t(n ? "light" : "dark");
   $("th").innerHTML = n ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>';
@@ -483,8 +485,8 @@ function theme() {
   document.querySelector("meta[name=theme-color]").content = n ? "#17191d" : "#ffffff";
 }
 $("tm").onclick = () => { tint = !tint; try { localStorage.setItem("rp-ambiance", tint ? "1" : "0"); } catch (e) {} drawTint(); redraw(); };
-$("th").onclick = () => { root.dataset.theme = night() ? "light" : "dark"; try { localStorage.setItem("rp-theme", root.dataset.theme); } catch (e) {} };
-new MutationObserver(theme).observe(root, { attributes: true, attributeFilter: ["data-theme", "lang"] });
+$("th").onclick = () => { root.dataset.mode = night() ? "light" : "dark"; try { localStorage.setItem("rp-theme", root.dataset.mode); } catch (e) {} };
+new MutationObserver(theme).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-mode", "lang"] });
 sys.addEventListener("change", theme);
 
 $("lb").onclick = () => { const o = $("lm").hidden; $("lm").hidden = !o; $("lb").setAttribute("aria-expanded", o); };
