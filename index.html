@@ -95,22 +95,42 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 
 @media(max-width:420px){.doms{gap:4px}.doms button{font-size:12px}}
 @media(min-width:600px){#list{--n:4}}
+/* Sections de filtres : accordéon sur téléphone, menus déroulants sur PC */
+#sb details{border-bottom:1px solid var(--line)}
+#sb summary{min-height:54px;gap:8px;list-style:none;font-size:16px}#sb summary::-webkit-details-marker{display:none}
+#sb summary::before{content:none}#sb summary::after{content:"";width:8px;height:8px;margin:-4px 4px 0 auto;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);flex:none}
+#sb details[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+#sb summary b{min-width:22px;padding:0 6px;border-radius:11px;background:var(--on);color:var(--onink);font-size:13px;line-height:22px;text-align:center}
+.pop{padding:2px 0 16px}.pop h2:first-child{margin-top:4px}
+#kq{width:100%;height:44px;margin-bottom:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 12px}
+#o-kw .z,#o-kw .no{display:none}.nk{margin:4px 0;color:var(--soft);font-size:14px}
+.so{padding:14px 0}.so h2{margin-top:0}
+
 @media(min-width:960px){
- .doms{max-width:760px}.seg,#leg{max-width:420px}
- .wrap{display:grid;grid-template-columns:340px minmax(0,1fr)}
- #side{position:sticky;top:0;height:100vh;display:flex;border-right:1px solid var(--line);z-index:1}
- #fb,#sx,#ok{display:none}
+ .top{display:grid;grid-template-columns:minmax(0,760px) minmax(240px,1fr);column-gap:16px;align-items:start}
+ .hd{grid-column:1/-1}.doms{grid-row:2/4}#leg{margin-top:10px;max-width:380px}.seg{max-width:380px}.seg{margin-top:6px}.seg button{min-height:34px}
+ .top:has(.seg[hidden]) #leg{height:68px}
+ #fb,.sh,#ok{display:none}
+ .bar{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:10px 14px;align-items:center;padding-top:12px;padding-bottom:12px}
+ .info{grid-column:1/-1;margin:0}
+ #side,#side.open{position:static;display:flex;flex-direction:row;align-items:center;background:none}
+ .sb{display:flex;align-items:center;gap:8px;overflow:visible;padding:0}
+ .sf{border:0;padding:0}.sf button{background:none;color:var(--soft);padding:0 6px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+ #sb details{position:relative;border:0}
+ #sb summary{min-height:46px;padding:0 14px;border-radius:10px;background:var(--panel);font-size:15px;white-space:nowrap}
+ #sb details[open]>summary{background:var(--on);color:var(--onink)}#sb details[open]>summary b{background:var(--onink);color:var(--on)}
+ .pop{position:absolute;top:54px;left:0;width:340px;max-height:min(62vh,540px);overflow-y:auto;padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line);box-shadow:0 14px 40px #0007}
+ #d-kw .pop{width:460px}#d-more .pop{left:auto;right:0}
+ .so{padding:0;order:9}.so h2{display:none}.so select{width:auto;height:46px}
+ #list{--n:5;padding-top:18px}
 }
-@media(min-width:1300px){#list{--n:6}}
+@media(min-width:960px) and (max-width:1239px){.bar{grid-template-columns:1fr}}
+@media(min-width:1300px){#list{--n:7}}
+@media(min-width:1800px){#list{--n:9}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<aside id="side" aria-label="Filters">
-  <div class="sh g"><b data-t="filters">Filters</b><button id="sx" data-t="close">Close</button></div>
-  <div class="sb g" id="sb"></div>
-  <div class="sf g"><button id="clr" data-t="clear">Clear all</button><button class="solid" id="ok"></button></div>
-</aside>
 <main>
   <header class="top g">
     <div class="hd"><img class="tete" src="tete.webp" alt="" width="96" height="96"><h1 id="logo" aria-label="Rift Pacte"><span aria-hidden="true"><i>RIFT</i> <i>PACTE</i></span></h1><button id="th"></button><div class="lg"><button id="lb" aria-expanded="false" aria-controls="lm"></button><div id="lm" hidden></div></div></div>
@@ -120,6 +140,11 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
   </header>
   <div class="bar g">
     <div class="row"><input id="q" type="search" placeholder="Name, text, tag or code" aria-label="Search for a card" autocomplete="off"><button class="solid" id="fb">Filters</button></div>
+    <aside id="side" aria-label="Filters">
+      <div class="sh g"><b data-t="filters">Filters</b><button id="sx" data-t="close">Close</button></div>
+      <div class="sb g" id="sb"></div>
+      <div class="sf g"><button id="clr" data-t="clear">Clear all</button><button class="solid" id="ok"></button></div>
+    </aside>
     <div class="info"><b id="cnt" aria-live="polite"></b><div class="chips" id="chips"></div></div>
   </div>
   <div id="list" class="g"></div>
@@ -152,7 +177,7 @@ const TX = {
     ph: "Name, text, tag or code", search: "Search for a card", none: "None", less: "Colorless", legend: "Legend", pick: "Or pick a Legend",
     sort: "Sort by", s_e: "Energy, then name", s_n: "Name", s_m: "Might, then name", s_x: "Set and number",
     type: "Type", kw: "Keywords", sup: "Supertype", set: "Set", rar: "Rarity", pr: "Printing", tag: "Tag", art: "Artist", e: "Energy", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
-    cite: "Include cards that only mention the keyword", all: "All", to: "to", remove: "Remove", empty: "No card matches. Remove a filter above.",
+    cite: "Include cards that only mention the keyword", all: "All", more: "More", find: "Find a keyword", nokw: "No keyword found.", to: "to", remove: "Remove", empty: "No card matches. Remove a filter above.",
     n: n => n + (n === 1 ? " card" : " cards"), see: n => "Show " + n, card: "Card", noimg: "Image unavailable", load: "Loading…", fail: "Image not loaded",
     prev: "Previous", next: "Next", nodom: "No domain", illus: "Illustrated by ", text: "Official text",
     f1: d => `Data: Riot's official card gallery, retrieved ${d}. Images: Piltover Archive. Legality and prices are not included.`,
@@ -163,7 +188,7 @@ const TX = {
     ph: "Nom, texte, tag ou code", search: "Rechercher une carte", none: "Aucune", less: "Incolore", legend: "Légende", pick: "Ou choisis une légende",
     sort: "Trier par", s_e: "Coût, puis nom", s_n: "Nom", s_m: "Might, puis nom", s_x: "Extension et numéro",
     type: "Type", kw: "Mots-clés", sup: "Supertype", set: "Extension", rar: "Rareté", pr: "Version", tag: "Tag", art: "Artiste", e: "Coût", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
-    cite: "Inclure les cartes qui citent seulement le mot-clé", all: "Tous", to: "à", remove: "Retirer", empty: "Aucune carte ne correspond. Retire un filtre ci-dessus.",
+    cite: "Inclure les cartes qui citent seulement le mot-clé", all: "Tous", more: "Plus", find: "Chercher un mot-clé", nokw: "Aucun mot-clé trouvé.", to: "à", remove: "Retirer", empty: "Aucune carte ne correspond. Retire un filtre ci-dessus.",
     n: n => n + (n > 1 ? " cartes" : " carte"), see: n => "Voir " + n, card: "Carte", noimg: "Image indisponible", load: "Chargement…", fail: "Image non chargée",
     prev: "Précédente", next: "Suivante", nodom: "Sans domaine", illus: "Illustration : ", text: "Texte officiel",
     f1: d => `Données : galerie officielle de Riot, relevée le ${d}. Images : Piltover Archive. La légalité et les prix ne sont pas inclus.`,
@@ -224,6 +249,12 @@ const cmp = (a, b) => S.sort === "x" ? so.indexOf(a.set) - so.indexOf(b.set) || 
   : SORTS[S.sort][1](a) - SORTS[S.sort][1](b) || title(a).localeCompare(title(b)) || a.code.localeCompare(b.code);
 
 // Éléments fixes, redessinés à chaque changement de langue
+// La recherche masque les mots-clés qui ne correspondent pas ; ceux sans carte sont déjà masqués
+function findKw() {
+  const w = flat($("kq").value.trim()); let n = 0;
+  for (const b of $("o-kw").children) { const no = !flat(b.dataset.v).includes(w); b.classList.toggle("no", no); if (!no && !b.classList.contains("z")) n++; }
+  $("nk").hidden = n > 0;
+}
 function build() {
 document.documentElement.lang = lang;
 for (const x of document.querySelectorAll("[data-t]")) x.textContent = t(x.dataset.t);
@@ -234,13 +265,16 @@ $("lm").innerHTML = Object.entries(LANGS).map(([k, l]) => `<button data-l="${k}"
 $("doms").innerHTML = Object.keys(DOM).map(d => `<button data-d="${d}" style="--c:${DOM[d]}">${LOGOS[d] ? `<img src="${LOGOS[d]}" alt="">` : "<i></i>"}${d === "Colorless" ? t("none") : d}</button>`).join("");
 $("doms").lastChild.setAttribute("aria-label", t("less"));
 $("leg").innerHTML = `<option value="">${t("pick")}</option>` + Object.entries(LEG).map(([n, l]) => [n, l.tag + ", " + n]).sort((a, b) => a[1].localeCompare(b[1])).map(([n, x]) => `<option value="${esc(n)}">${esc(x)}</option>`).join("");
-$("sb").innerHTML = `<h2>${t("sort")}</h2><select id="sort" aria-label="${t("sort")}">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${t(v[0])}</option>`).join("")}</select>`
-  + GROUPS.slice(0, 1).map(grp).join("")
-  + `<h2>${t("stats")}</h2>` + RANGES.map(([k, , max]) => `<div class="rg"><div><span>${t(k)}</span><span id="v-${k}"></span></div><div class="tr"><input type="range" id="lo-${k}" min="0" max="${max}" aria-label="${t(k)} ${t("min")}"><input type="range" id="hi-${k}" min="0" max="${max}" aria-label="${t(k)} ${t("max")}"></div></div>`).join("")
-  + grp(GROUPS[1]) + `<label class="ck"><input type="checkbox" id="cite">${t("cite")}</label>`
-  + GROUPS.slice(2).map(grp).join("")
-  + SELS.map(([k, , v]) => `<h2>${t(k)}</h2><select id="s-${k}" aria-label="${t(k)}"><option value="">${t("all")}</option>${v.map(x => `<option>${esc(x)}</option>`).join("")}</select>`).join("");
-function grp([k, , v]) { return `<h2>${t(k)}</h2><div class="opts">${v.map(x => `<button data-k="${k}" data-v="${esc(x)}">${esc(SETS[x] || x)}<small></small></button>`).join("")}</div>`; }
+const sec = (id, k, inner) => `<details id="d-${id}" name="f"><summary>${t(k)}<b hidden></b></summary><div class="pop">${inner}</div></details>`;
+const opts = ([k, , v]) => `<div class="opts" id="o-${k}">${v.map(x => `<button data-k="${k}" data-v="${esc(x)}">${esc(SETS[x] || x)}<small></small></button>`).join("")}</div>`;
+const G = Object.fromEntries(GROUPS.map(g => [g[0], g])), sub = k => `<h2>${t(k)}</h2>`;
+$("sb").innerHTML = `<div class="so"><h2>${t("sort")}</h2><select id="sort" aria-label="${t("sort")}">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${t(v[0])}</option>`).join("")}</select></div>`
+  + sec("type", "type", opts(G.type))
+  + sec("kw", "kw", `<input id="kq" type="search" placeholder="${t("find")}" aria-label="${t("find")}" autocomplete="off">` + opts(G.kw) + `<p class="nk" id="nk" hidden>${t("nokw")}</p><label class="ck"><input type="checkbox" id="cite">${t("cite")}</label>`)
+  + sec("stats", "stats", RANGES.map(([k, , max]) => `<div class="rg"><div><span>${t(k)}</span><span id="v-${k}"></span></div><div class="tr"><input type="range" id="lo-${k}" min="0" max="${max}" aria-label="${t(k)} ${t("min")}"><input type="range" id="hi-${k}" min="0" max="${max}" aria-label="${t(k)} ${t("max")}"></div></div>`).join(""))
+  + sec("set", "set", opts(G.set)) + sec("rar", "rar", opts(G.rar))
+  + sec("more", "more", sub("pr") + opts(G.pr) + sub("sup") + opts(G.sup) + SELS.map(([k, , v]) => sub(k) + `<select id="s-${k}" aria-label="${t(k)}"><option value="">${t("all")}</option>${v.map(x => `<option>${esc(x)}</option>`).join("")}</select>`).join(""));
+$("kq").oninput = findKw;
 $("f1").textContent = t("f1")(new Date(CARDS_DATE + "T12:00").toLocaleDateString(lang === "en" ? "en-GB" : lang, { day: "numeric", month: "long", year: "numeric" }));
 $("cite").onchange = e => { S.cite = e.target.checked; go(); };
 $("sort").onchange = e => { S.sort = e.target.value; go(); };
@@ -291,6 +325,9 @@ function draw() {
   }
   for (const [k, , max] of RANGES) { const [a, b] = S[k] || [0, max]; $("lo-" + k).value = a; $("hi-" + k).value = b; $("v-" + k).textContent = S[k] ? (a === b ? a : a + " " + t("to") + " " + b) : t("all"); }
   for (const [k] of SELS) $("s-" + k).value = S[k];
+  const nb = { type: S.type.length, kw: S.kw.length, stats: RANGES.filter(r => S[r[0]]).length, set: S.set.length, rar: S.rar.length, more: S.pr.length + S.sup.length + !!S.tag + !!S.art };
+  for (const k in nb) { const b = $("d-" + k).querySelector("summary b"); b.textContent = nb[k]; b.hidden = !nb[k]; }
+  findKw();
   $("sort").value = S.sort; $("cite").checked = S.cite; if ($("q").value !== S.q) $("q").value = S.q;
   const ch = [];
   if (S.leg) ch.push(["leg", "", LEG[S.leg].tag]);
@@ -356,8 +393,10 @@ sys.addEventListener("change", theme);
 $("lb").onclick = () => { const o = $("lm").hidden; $("lm").hidden = !o; $("lb").setAttribute("aria-expanded", o); };
 $("lm").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; lang = b.dataset.l; try { localStorage.setItem("rp-langue", lang); } catch (e) {} build(); draw(); shutLang(); $("lb").focus(); };
 const shutLang = () => { $("lm").hidden = true; $("lb").setAttribute("aria-expanded", false); };
-addEventListener("click", e => { if (!e.target.closest(".lg")) shutLang(); });
-addEventListener("keydown", e => { if (e.key === "Escape") shutLang(); });
+const wide = matchMedia("(min-width:960px)");
+const shutPop = keep => { for (const d of $("sb").querySelectorAll("details[open]")) if (d !== keep) d.open = false; };
+addEventListener("click", e => { if (!e.target.closest(".lg")) shutLang(); if (wide.matches && e.target.isConnected) shutPop(e.target.closest("#sb details")); });
+addEventListener("keydown", e => { if (e.key === "Escape") { shutLang(); if (wide.matches) shutPop(); } });
 build(); theme(); draw();
 if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
