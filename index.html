@@ -28,7 +28,9 @@ h1{font-size:20px;margin:0}
 #logo i:last-child{background:linear-gradient(180deg,light-dark(#c79a3e,#f3dc9a),light-dark(#a87a1f,#c79a3e) 55%,light-dark(#7d5813,#8f6722));-webkit-background-clip:text;background-clip:text;color:transparent}
 /* Lettres réduites de l'épaisseur du contour, pour que le titre garde la même taille */
 #logo.on i{--o:light-dark(#b98a2c,#dcb557);background:none;color:var(--a);-webkit-text-stroke:.09em var(--o);paint-order:stroke fill;font-size:.9em;letter-spacing:.085em;position:relative;top:-.045em;left:.04em}#logo.on i:last-child{color:var(--b)}#logo i.y{--o:light-dark(#7d5813,#94600f)!important}
-#th{flex:none;width:44px;display:grid;place-items:center;border-radius:10px;background:var(--panel)}#th svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#th,#tm{flex:none;width:44px;display:grid;place-items:center;border-radius:10px;background:var(--panel)}#th svg,#tm svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tm .d{fill:currentColor;stroke:none}#tm[aria-pressed=false]{color:var(--soft)}#tm .o{display:none}#tm[aria-pressed=false] .o{display:block}
+@media(max-width:480px){.hd{gap:6px}.hd #lb{font-size:0;gap:0;padding:0 10px}}@media(max-width:360px){#th,#tm{width:38px}.hd #lb{padding:0 6px}.hd h1{font-size:14px}}
 .lg{position:relative;flex:none}.lg img{width:30px;height:20px;border-radius:3px;display:block;box-shadow:0 0 0 1px var(--line)}
 #lb,#lm button{display:flex;align-items:center;gap:10px;border-radius:10px;padding:0 12px}#lb{background:var(--panel);font-size:14px;font-weight:600}
 #lm{position:absolute;right:0;top:50px;z-index:10;width:max-content;max-width:80vw;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 8px 24px #0005}
@@ -127,7 +129,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
  /* Ligne 1 : titre, domaines, réglages. Ligne 2 : légende, recherche, filtres */
  .top{display:flex;align-items:center;gap:8px;padding-bottom:4px}
  .hd{display:contents}.hd h1{flex:none;font-size:clamp(26px,2.6vw,36px)}
- .doms{flex:1;max-width:760px;margin:0 auto;padding:0 12px}#th,.lg{order:2}
+ .doms{flex:1;max-width:760px;margin:0 auto;padding:0 12px}#th,#tm,.lg{order:2}
  .doms button{min-height:62px;padding:5px 0}.doms img{width:28px;height:28px}.doms i{width:20px;height:20px}
  .lw{flex:none;width:clamp(210px,20vw,340px);margin:0}
  .seg{flex:none;width:320px;margin:0}.seg button{min-height:40px;padding:0 6px;line-height:1.1}
@@ -155,13 +157,15 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 .amb{--g1:light-dark(color-mix(in srgb,var(--t1) 17%,#fff),color-mix(in srgb,var(--t1) 34%,#17191d));--g2:light-dark(color-mix(in srgb,var(--t2) 17%,#fff),color-mix(in srgb,var(--t2) 34%,#17191d));--on:linear-gradient(100deg,var(--t1),var(--t2));--onink:#fff;--panel:light-dark(#17191d12,#ffffff14);--line:light-dark(#17191d38,#ffffff30)}
 .amb main{min-height:100vh}.amb main,.amb .bar{background:linear-gradient(90deg,var(--g1),var(--bg) 42% 58%,var(--g2))}
 .amb #side{background:var(--g1)}.amb option{background:var(--bg);color:var(--ink)}
+@media(min-width:1200px) and (max-width:1330px){.pin .doms{gap:4px;padding:0 4px}.pin .doms button{font-size:12px}}
+@media(max-width:360px){.doms{gap:3px}.doms button{font-size:10.5px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <main>
   <header class="top g">
-    <div class="hd"><img class="tete" src="tete.webp" alt="" width="96" height="96"><h1 id="logo" aria-label="Rift Pacte"><span aria-hidden="true"><i>RIFT</i> <i>PACTE</i></span></h1><button id="th"></button><div class="lg"><button id="lb" aria-expanded="false" aria-controls="lm"></button><div id="lm" hidden></div></div></div>
+    <div class="hd"><img class="tete" src="tete.webp" alt="" width="96" height="96"><h1 id="logo" aria-label="Rift Pacte"><span aria-hidden="true"><i>RIFT</i> <i>PACTE</i></span></h1><button id="th"></button><button id="tm"></button><div class="lg"><button id="lb" aria-expanded="false" aria-controls="lm"></button><div id="lm" hidden></div></div></div>
     <div class="doms" id="doms"></div>
     <div class="lw"><select id="leg" aria-label="Legend"></select><button id="lt" hidden></button></div>
     <div class="seg" id="seg"><button data-m="play" data-t="play">Playable with</button><button data-m="any" data-t="any">Contains at least one</button></div>
@@ -207,7 +211,7 @@ const TX = {
     ph: "Name, text, tag or code", search: "Search for a card", none: "None", less: "Colorless", legend: "Legend", pick: "Or pick a Legend",
     sort: "Sort by", s_e: "Energy, then name", s_n: "Name", s_m: "Might, then name", s_x: "Set and number",
     type: "Type", kw: "Keywords", sup: "Supertype", set: "Set", rar: "Rarity", pr: "Printing", tag: "Tag", art: "Artist", e: "Energy", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
-    cite: "Include cards that only mention the keyword", all: "All", more: "More", fav: "Add to favorites", unfav: "Remove from favorites", favs: "Favorites", favonly: "Favorites only", fav_l: x => `Add to ${x} favorites`, unfav_l: x => `Remove from ${x} favorites`, favs_l: x => `${x} favorites`, favonly_l: x => `${x} favorites only`, nofav: "No favorites yet. Tap the star under a card to add it.", lgl: "Legality", p_std: "Regular art", l_std: "Standard legal", l_duo: "2v2 legal", l_ban: "Banned", ban1: "Banned", ban2: "Banned in 2v2", since1: d => `Banned in Standard and 2v2 since ${d}`, since2: d => `Banned in 2v2 only since ${d}`, bnote: d => `Riot's tournament ban list, last changed ${d}. Dates may differ in Korean and Traditional Chinese regions. Before an event, check the`, blink: "official list", pin: "Pin", unpin: "Unpin", find: "Find a keyword", nokw: "No keyword found.", to: "to", remove: "Remove", empty: "No card matches. Remove a filter above.",
+    cite: "Include cards that only mention the keyword", all: "All", more: "More", tint: "Legend color theme", tinton: "Turn on Legend color theme", tintoff: "Turn off Legend color theme", fav: "Add to favorites", unfav: "Remove from favorites", favs: "Favorites", favonly: "Favorites only", fav_l: x => `Add to ${x} favorites`, unfav_l: x => `Remove from ${x} favorites`, favs_l: x => `${x} favorites`, favonly_l: x => `${x} favorites only`, nofav: "No favorites yet. Tap the star under a card to add it.", lgl: "Legality", p_std: "Regular art", l_std: "Standard legal", l_duo: "2v2 legal", l_ban: "Banned", ban1: "Banned", ban2: "Banned in 2v2", since1: d => `Banned in Standard and 2v2 since ${d}`, since2: d => `Banned in 2v2 only since ${d}`, bnote: d => `Riot's tournament ban list, last changed ${d}. Dates may differ in Korean and Traditional Chinese regions. Before an event, check the`, blink: "official list", pin: "Pin", unpin: "Unpin", find: "Find a keyword", nokw: "No keyword found.", to: "to", remove: "Remove", empty: "No card matches. Remove a filter above.",
     n: n => n + (n === 1 ? " card" : " cards"), see: n => "Show " + n, card: "Card", noimg: "Image unavailable", load: "Loading…", fail: "Image not loaded",
     prev: "Previous", next: "Next", nodom: "No domain", illus: "Illustrated by ", text: "Official text",
     f1: d => `Data: Riot's official card gallery, retrieved ${d}. Images: Piltover Archive. Ban list: Riot, ${day(BANS.date)}. Prices are not included.`,
@@ -218,7 +222,7 @@ const TX = {
     ph: "Nom, texte, tag ou code", search: "Rechercher une carte", none: "Aucune", less: "Incolore", legend: "Légende", pick: "Ou choisis une légende",
     sort: "Trier par", s_e: "Coût, puis nom", s_n: "Nom", s_m: "Might, puis nom", s_x: "Extension et numéro",
     type: "Type", kw: "Mots-clés", sup: "Supertype", set: "Extension", rar: "Rareté", pr: "Version", tag: "Tag", art: "Artiste", e: "Coût", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
-    cite: "Inclure les cartes qui citent seulement le mot-clé", all: "Tous", more: "Plus", fav: "Ajouter aux favoris", unfav: "Retirer des favoris", favs: "Favoris", favonly: "Favoris seulement", fav_l: x => `Ajouter aux favoris pour ${x}`, unfav_l: x => `Retirer des favoris pour ${x}`, favs_l: x => `Favoris pour ${x}`, favonly_l: x => `Favoris pour ${x} seulement`, nofav: "Aucun favori pour l'instant. Touche l'étoile sous une carte pour l'ajouter.", lgl: "Légalité", p_std: "Version normale", l_std: "Légale en Standard", l_duo: "Légale en 2v2", l_ban: "Bannie", ban1: "Bannie", ban2: "Bannie en 2v2", since1: d => `Bannie en Standard et en 2v2 depuis le ${d}`, since2: d => `Bannie en 2v2 seulement depuis le ${d}`, bnote: d => `Liste des cartes bannies en tournoi par Riot, modifiée le ${d}. Les dates peuvent différer en Corée et dans les régions en chinois traditionnel. Avant un tournoi, vérifie la`, blink: "liste officielle", pin: "Épingler", unpin: "Détacher", find: "Chercher un mot-clé", nokw: "Aucun mot-clé trouvé.", to: "à", remove: "Retirer", empty: "Aucune carte ne correspond. Retire un filtre ci-dessus.",
+    cite: "Inclure les cartes qui citent seulement le mot-clé", all: "Tous", more: "Plus", tint: "Thème aux couleurs de la légende", tinton: "Activer le thème aux couleurs de la légende", tintoff: "Désactiver le thème aux couleurs de la légende", fav: "Ajouter aux favoris", unfav: "Retirer des favoris", favs: "Favoris", favonly: "Favoris seulement", fav_l: x => `Ajouter aux favoris pour ${x}`, unfav_l: x => `Retirer des favoris pour ${x}`, favs_l: x => `Favoris pour ${x}`, favonly_l: x => `Favoris pour ${x} seulement`, nofav: "Aucun favori pour l'instant. Touche l'étoile sous une carte pour l'ajouter.", lgl: "Légalité", p_std: "Version normale", l_std: "Légale en Standard", l_duo: "Légale en 2v2", l_ban: "Bannie", ban1: "Bannie", ban2: "Bannie en 2v2", since1: d => `Bannie en Standard et en 2v2 depuis le ${d}`, since2: d => `Bannie en 2v2 seulement depuis le ${d}`, bnote: d => `Liste des cartes bannies en tournoi par Riot, modifiée le ${d}. Les dates peuvent différer en Corée et dans les régions en chinois traditionnel. Avant un tournoi, vérifie la`, blink: "liste officielle", pin: "Épingler", unpin: "Détacher", find: "Chercher un mot-clé", nokw: "Aucun mot-clé trouvé.", to: "à", remove: "Retirer", empty: "Aucune carte ne correspond. Retire un filtre ci-dessus.",
     n: n => n + (n > 1 ? " cartes" : " carte"), see: n => "Voir " + n, card: "Carte", noimg: "Image indisponible", load: "Chargement…", fail: "Image non chargée",
     prev: "Précédente", next: "Suivante", nodom: "Sans domaine", illus: "Illustration : ", text: "Texte officiel",
     f1: d => `Données : galerie officielle de Riot, relevée le ${d}. Images : Piltover Archive. Cartes bannies : liste de Riot du ${day(BANS.date)}. Les prix ne sont pas inclus.`,
@@ -236,6 +240,13 @@ const title = c => c.n + (c.s ? ", " + c.s : "");
 // Légalité : c.ban = [date, vrai si 2v2 seulement] ; les jetons ne font pas partie d'un deck
 const BAN = {}; for (const [k, duo] of [["std", false], ["duo", true]]) for (const d in BANS[k]) for (const x of BANS[k][d]) BAN[x] = [d, duo];
 for (const c of CARDS) { c.ban = BAN[title(c)]; c.lgl = c.type === "Token" || c.sup === "Token" ? [] : !c.ban ? ["std", "duo"] : c.ban[1] ? ["std", "ban"] : ["ban"]; }
+// Couleurs de la légende : activées par défaut, choix mémorisé
+let tint = true; try { tint = localStorage.getItem("rp-ambiance") !== "0"; } catch (e) {}
+function drawTint() {
+  const x = t(tint ? "tintoff" : "tinton");
+  $("tm").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2.1-1 1.7-2.1-.6-1.5.3-2.9 2-2.9H18a3 3 0 0 0 3-3c0-5.600-4-10-9-10z"/><circle class="d" cx="7.600" cy="11.500" r="1.300"/><circle class="d" cx="10.500" cy="7.500" r="1.300"/><circle class="d" cx="15.300" cy="8" r="1.300"/><path class="o" d="M3 3l18 18"/></svg>';
+  $("tm").setAttribute("aria-pressed", tint); $("tm").setAttribute("aria-label", t("tint")); $("tm").title = x;
+}
 // Favoris : gardés sur l'appareil, par nom de carte (toutes ses versions). Une liste générale, et une par légende
 let FAV = new Set(); try { FAV = new Set(JSON.parse(localStorage.getItem("rp-favoris")) || []); } catch (e) {}
 const FLEG = {}; try { const o = JSON.parse(localStorage.getItem("rp-favoris-legendes")) || {}; for (const k in o) FLEG[k] = new Set(o[k]); } catch (e) {}
@@ -303,7 +314,7 @@ function findKw() {
   $("nk").hidden = n > 0;
 }
 function build() {
-drawPin();
+drawPin(); drawTint();
 document.documentElement.lang = lang;
 for (const x of document.querySelectorAll("[data-t]")) x.textContent = t(x.dataset.t);
 $("side").setAttribute("aria-label", t("filters")); $("card").setAttribute("aria-label", t("card")); $("leg").setAttribute("aria-label", t("legend"));
@@ -379,7 +390,7 @@ function draw() {
   $("logo").classList.toggle("on", two);
   if (two) { $("logo").style.setProperty("--a", INK[lc[0]]); $("logo").style.setProperty("--b", INK[lc[lc.length - 1]]); }
   $("logo").querySelectorAll("i").forEach((x, i) => x.classList.toggle("y", two && lc[i ? lc.length - 1 : 0] === "Order"));
-  const amb = LEG[S.leg], de = document.documentElement; de.classList.toggle("amb", !!amb);
+  const amb = tint && LEG[S.leg], de = document.documentElement; de.classList.toggle("amb", !!amb);
   if (amb) { de.style.setProperty("--t1", DOM[amb.d[0]]); de.style.setProperty("--t2", DOM[amb.d[amb.d.length - 1]]); }
   $("seg").hidden = !S.dom.length || !!S.leg; $("leg").value = S.leg;
   for (const [k, , , get] of GROUPS) {
@@ -467,6 +478,7 @@ function theme() {
   $("th").setAttribute("aria-label", x); $("th").title = x;
   document.querySelector("meta[name=theme-color]").content = n ? "#17191d" : "#ffffff";
 }
+$("tm").onclick = () => { tint = !tint; try { localStorage.setItem("rp-ambiance", tint ? "1" : "0"); } catch (e) {} drawTint(); redraw(); };
 $("th").onclick = () => { root.dataset.theme = night() ? "light" : "dark"; try { localStorage.setItem("rp-theme", root.dataset.theme); } catch (e) {} };
 new MutationObserver(theme).observe(root, { attributes: true, attributeFilter: ["data-theme", "lang"] });
 sys.addEventListener("change", theme);
