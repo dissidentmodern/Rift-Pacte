@@ -110,7 +110,12 @@ h1{font-size:20px;margin:0}
 
 #card{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink)}
 .cd{max-width:520px;margin:auto;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom))}
-.cn{display:flex;gap:8px;margin-bottom:10px}.cn button{flex:1;background:var(--panel);border-radius:10px}
+.cn{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin-bottom:12px}
+.cn button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 10px;border-radius:12px;font-weight:600;background:var(--nv,var(--on));color:var(--ni,var(--onink));box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -3px 0 #00000033,0 2px 6px #00000040;transition:transform .08s,filter .15s}
+.cn svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cn [data-g="0"]{min-width:48px;padding:0 14px;background:light-dark(#fff,#2d313a);color:light-dark(#17191d,#f1f2f4);box-shadow:inset 0 0 0 1px light-dark(#17191d30,#ffffff30),inset 0 -3px 0 #0000001f,0 2px 6px #00000033}
+.cn button:disabled{opacity:.32;box-shadow:none;cursor:default}.cn button:active:not(:disabled){transform:translateY(2px);filter:brightness(.92)}
+@media(hover:hover){.cn button:hover:not(:disabled){filter:brightness(1.1)}}@media(max-width:480px){.cn [data-g="0"] i{display:none}}.cn i{font-style:normal}@media(max-width:360px){.cn{gap:7px}.cn button{padding:0 4px;gap:2px;font-size:14.5px}.cn svg{width:18px;height:18px}.cn [data-g="0"]{min-width:44px;padding:0}}
 .cd .im{background:none;border-radius:16px;max-height:74vh;margin:auto}.cd .im.l{aspect-ratio:1039/744}
 .cd h2{margin:14px 0 2px;font-size:22px;line-height:1.15}.cd p{margin:4px 0}.cd .m{color:var(--soft);font-size:14px}
 summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
@@ -636,11 +641,14 @@ $("card").addEventListener("cancel", e => { e.preventDefault(); close(); });
 // Fiches : la légende et ses Signatures d'abord, puis la liste, dans le même ordre qu'à l'écran
 let cur = 0;
 const seq = () => [...tops, ...res];
+const ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 function show(i) {
   const all = seq(), c = all[i]; cur = i;
+  // Boutons aux couleurs de la carte ouverte, sauf si le thème de couleurs est coupé
+  const ds = c.d.filter(d => DOM[d]), nav = tint ? ` style="--nv:linear-gradient(100deg,${DOM[ds[0] || "Colorless"]},${DOM[ds[ds.length - 1] || "Colorless"]});--ni:#fff"` : "";
   const st = [[t("e"), c.e], [t("p"), c.p], [t("m"), c.mb || c.m]].filter(x => x[1] != null).map(x => x[0] + " " + x[1]).join(" · ");
   const txt = plain(c.t).split(/<[^>]+>/).map(s => s.trim()).filter(Boolean).map(s => `<p>${s.replace(/&(?!\w+;|#)/g, "&amp;")}</p>`).join("");
-  $("card").innerHTML = `<div class="cd g"><div class="cn"><button data-g="-1" ${i ? "" : "disabled"}>${t("prev")}</button><button data-g="0">${t("close")}</button><button data-g="1" ${i < all.length - 1 ? "" : "disabled"}>${t("next")}</button></div>
+  $("card").innerHTML = `<div class="cd g"><div class="cn"${nav}><button data-g="-1" ${i ? "" : "disabled"}>${ico("M15 5l-7 7 7 7")}${t("prev")}</button><button data-g="0" aria-label="${t("close")}" title="${t("close")}">${ico("M6 6l12 12M18 6L6 18")}<i>${t("close")}</i></button><button data-g="1" ${i < all.length - 1 ? "" : "disabled"}>${t("next")}${ico("M9 5l7 7-7 7")}</button></div>
   <div class="im ${c.l ? "l" : ""}">${img(c, 744)}${band(c)}</div><h2>${esc(title(c))}</h2>${stBtn(c, true)}${c.ban ? `<p class="bl">${t(c.ban[1] ? "since2" : "since1")(day(c.ban[0]))}</p>` : ""}
   <p>${esc([c.sup, c.type].filter(Boolean).join(" "))} · ${esc(c.d.join(" + ") || t("nodom"))}${st ? " · " + st : ""}</p>
   <p class="m">${esc([c.code, SETS[c.set], c.rar, c.pr].join(" · "))}</p><p class="m">${esc([c.tags.join(", "), t("illus") + c.a].filter(Boolean).join(" · "))}</p>
