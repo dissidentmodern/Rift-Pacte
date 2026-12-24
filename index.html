@@ -81,6 +81,10 @@ h1{font-size:20px;margin:0}
 .sv dt,.nf dt{color:light-dark(#565a62,#a3a9b4);font-size:13.5px}.sv dd{margin:1px 0 0;font-size:25px;font-weight:800;line-height:1.15}
 .nf{margin:12px 0 0;padding:2px 14px;border-radius:12px;background:light-dark(#f8f6f1,#22252b)}.nf div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid light-dark(#17191d1c,#ffffff1c)}.nf div:last-child{border:0}.nf dt{flex:none;line-height:1.5}.nf dd{margin:0;min-width:0;text-align:right;font-size:15px;font-weight:500;overflow-wrap:anywhere}
 .cd details{margin-top:12px;padding:2px 14px;border-radius:12px;background:light-dark(#f8f6f1,#22252b)}.cd details[open]{padding-bottom:10px}.cd details p{line-height:1.5}
+/* Mots-clés du texte officiel : couleurs et formes relevées sur les cartes */
+.kw{display:inline-block;padding:1px 11px 1px 10px;margin:1px 1px;font-size:.84em;font-weight:800;font-style:italic;line-height:1.45;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;color:#fff;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.kw.f{padding-right:15px;clip-path:polygon(6px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%)}
+.kw.v{background:#1c7560}.kw.j{background:#9fb13c;color:#17191d}.kw.r{background:#b93a6a}.kw.n{background:#6f6f6f}
 .gros .pl span,.gros .nf dd{font-size:18px}.gros .sv dt,.gros .nf dt{font-size:16.5px}.gros .sv dd{font-size:31px}
 .ck[data-off]{opacity:.55}
 .im{display:grid;place-items:center;aspect-ratio:744/1039;border-radius:5% / 3.6%;background:var(--panel);overflow:hidden}
@@ -650,13 +654,22 @@ $("card").addEventListener("cancel", e => { e.preventDefault(); close(); });
 let cur = 0;
 const seq = () => [...tops, ...res];
 const ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+// Couleur de chaque mot-clé, relevée sur les cartes elles-mêmes ; un mot-clé absent d'ici reste entre crochets
+const KWC = {};
+for (const [k, l] of Object.entries({
+  v: "Reaction,Action,Hidden,Accelerate,Deploy,Ambush,Repeat,Flow,Legion,Quick-Draw,Show Off",
+  j: "Deflect,Ganking,Empowered,Deathknell,Temporary,Level,Hunt",
+  r: "Assault,Shield,Tank,Disarm,Backline",
+  n: "Add,Equip,Empower,Stun,Weaponmaster,Buff,Predict,Vision,Mighty,Burn,Unique",
+})) for (const w of l.split(",")) KWC[w.toLowerCase()] = k;
+const chips = s => s.replace(/(?:\[&gt;&gt;\])?\[([A-Za-z][A-Za-z -]*?)( \d+)?\](\[&gt;\])?/g, (m, w, n, f) => KWC[w.toLowerCase()] ? `<span class="kw ${KWC[w.toLowerCase()]}${f ? " f" : ""}">${w}${n || ""}</span>` : m);
 function show(i) {
   const all = seq(), c = all[i]; cur = i;
   // Boutons aux couleurs de la légende choisie, sinon de la carte ouverte, sauf si le thème de couleurs est coupé
   const ds = c.d.filter(d => DOM[d]), nd = LEG[S.leg] ? LEG[S.leg].d : ds, nav = tint ? ` style="--nv:linear-gradient(100deg,${DOM[nd[0] || "Colorless"]},${DOM[nd[nd.length - 1] || "Colorless"]});--ni:#fff"` : "";
   const pair = r => r.filter(x => x[1] != null && x[1] !== "").map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(String(x[1]))}</dd></div>`).join("");
   const st = pair([[t("e"), c.e], [t("p"), c.p], [t("m"), c.mb || c.m]]);
-  const txt = plain(c.t).split(/<[^>]+>/).map(s => s.trim()).filter(Boolean).map(s => `<p>${s.replace(/&(?!\w+;|#)/g, "&amp;")}</p>`).join("");
+  const txt = plain(c.t).split(/<[^>]+>/).map(s => s.trim()).filter(Boolean).map(s => `<p>${chips(s.replace(/&(?!\w+;|#)/g, "&amp;"))}</p>`).join("");
   $("card").innerHTML = `<div class="cd g"><div class="cn"${nav}><button data-g="-1" ${i ? "" : "disabled"}>${ico("M15 5l-7 7 7 7")}${t("prev")}</button><button data-g="0" aria-label="${t("close")}" title="${t("close")}">${ico("M6 6l12 12M18 6L6 18")}<i>${t("close")}</i></button><button data-g="1" ${i < all.length - 1 ? "" : "disabled"}>${t("next")}${ico("M9 5l7 7-7 7")}</button></div>
   <div class="im ${c.l ? "l" : ""}">${img(c, 744)}${band(c)}</div><div class="ht"><h2>${esc(title(c))}</h2>${stBtn(c)}</div>${c.ban ? `<p class="bl">${t(c.ban[1] ? "since2" : "since1")(day(c.ban[0]))}</p>` : ""}
   <div class="pl"><span>${esc([c.sup, c.type].filter(Boolean).join(" "))}</span>${(ds.length ? ds : ["Colorless"]).map(d => `<span style="--c:${DOM[d]}">${LOGOS[d] ? `<img src="${LOGOS[d]}" alt="">` : ""}${d === "Colorless" ? t("nodom") : d}</span>`).join("")}</div>
