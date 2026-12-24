@@ -33,7 +33,7 @@ h1{font-size:20px;margin:0}
 .lg{position:relative;flex:none}#sb1{flex:none}#gb,#sb1{width:44px;display:grid;place-items:center;border-radius:10px;background:var(--panel)}#gb[aria-expanded=true]{background:var(--on);color:var(--onink)}
 .lg svg,#sb1 svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#tm .d{fill:currentColor;stroke:none}
 .lg img{flex:none;width:30px;height:20px;border-radius:3px;display:block;box-shadow:0 0 0 1px var(--line)}
-#gm{position:absolute;right:0;top:52px;z-index:10;width:min(300px,calc(100vw - 32px));padding:8px;border-radius:14px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 34px #0007}
+#gm{max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;position:absolute;right:0;top:52px;z-index:10;width:min(300px,calc(100vw - 32px));padding:8px;border-radius:14px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 34px #0007}
 #gm h2{margin:8px 12px 4px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 #gm button{width:100%;display:flex;align-items:center;gap:12px;min-height:50px;padding:0 12px;border-radius:10px;text-align:left}#gm button span{flex:1;min-width:0}
 #gm .zz{background:none;height:50px;padding:0}#gm .zz button{width:44px;min-height:44px;flex:none;display:grid;place-items:center;padding:0}#gm .zr{flex:1;width:auto}
@@ -268,6 +268,9 @@ const svg = s => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://
 const LANGS = {
   en: { name: "English", cards: true, flag: svg('<clipPath id="a"><path d="M30 20h30v20zv20H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40m0-40L0 40"/><path stroke="#c8102e" stroke-width="5" clip-path="url(#a)" d="m0 0 60 40m0-40L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/>') },
   fr: { name: "Français", cards: false, flag: svg('<path fill="#fff" d="M0 0h60v40H0z"/><path fill="#000091" d="M0 0h20v40H0z"/><path fill="#e1000f" d="M40 0h20v40H40z"/>') },
+  "zh-Hans": { name: "简体中文", cards: false, flag: svg('<path fill="#39404c" d="M0 0h60v40H0z"/><text x="30" y="29.500" font-size="27" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">简</text>') },
+  "zh-Hant": { name: "繁體中文", cards: false, flag: svg('<path fill="#39404c" d="M0 0h60v40H0z"/><text x="30" y="29.500" font-size="27" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">繁</text>') },
+  ko: { name: "한국어", cards: false, flag: svg('<path fill="#39404c" d="M0 0h60v40H0z"/><text x="30" y="29.500" font-size="27" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">한</text>') },
 };
 const TX = {
   en: {
@@ -292,7 +295,43 @@ const TX = {
     f1: d => `Données : galerie officielle de Riot, relevée le ${d}. Images : Piltover Archive. Cartes bannies : liste de Riot du ${day(BANS.date)}. Les prix ne sont pas inclus.`,
     f2: "Rift Pacte est une bibliothèque de cartes pour Riftbound, gratuite et non officielle, faite par un fan.", legal: "Conditions d'utilisation et confidentialité", href: "legal.html",
   },
+  // Termes du jeu repris des pages officielles de Riot (playriftbound.com zh-cn, zh-tw, ko-kr) ; le reste est traduit pour le site
+  "zh-Hans": {
+    lang: "语言", dark: "切换到夜间模式", light: "切换到日间模式", soon: "卡牌暂为英文", filters: "筛选", close: "关闭", clear: "全部清除", bi: "+ 双色",
+    ph: "名称、文本、标签或编号", search: "搜索卡牌", none: "无色", less: "无色", legend: "传奇", pick: "或选择一张传奇",
+    sort: "排序方式", s_e: "费用，然后名称", s_n: "名称", s_m: "战力，然后名称", s_x: "系列与编号",
+    type: "类型", kw: "关键词", sup: "超类型", set: "系列", rar: "稀有度", pr: "版本", tag: "标签", art: "画师", e: "费用", p: "Power", m: "战力", stats: "数值", min: "最小值", max: "最大值",
+    cite: "包括仅提及该关键词的卡牌", all: "全部", more: "更多", score: "计分器", sP: (i, n) => i ? (n === 2 ? "对手" : "玩家 " + (i + 1)) : "你", sT: i => i ? "对方队伍" : "你的队伍", sWin: "已达到获胜分数", sM: { duo: "1v1", tri: "3人自由混战", qua: "4人自由混战", team: "2v2" }, sBut: "目标", sTurn: "面对面", sNew: "新对局", sSure: "重置分数？", sNote: "适用于休闲对局。在 Competitive 和 Professional 级别的赛事中，分数须以书面记录。", prefs: "设置", night: "夜间模式", noleg: "不选传奇", findleg: "搜索传奇", noleg2: "未找到传奇。", keep: "固定显示传奇及其 Signature 卡牌", unkeep: "取消固定", size: "卡牌大小", smaller: "缩小卡牌", larger: "放大卡牌", perrow: n => `每行 ${n} 张`, tint: "彩色主题", fav: "加入收藏", unfav: "取消收藏", favs: "收藏", favonly: "仅显示收藏", fav_l: x => `加入 ${x} 的收藏`, unfav_l: x => `从 ${x} 的收藏中移除`, favs_l: x => `${x} 的收藏`, favonly_l: x => `仅显示 ${x} 的收藏`, nofav: "还没有收藏。点击卡牌下方的星标即可添加。", lgl: "合法性", p_std: "普通版", l_std: "标准构筑可用", l_duo: "2v2 构筑可用", l_ban: "禁用", ban1: "禁用", ban2: "2v2 禁用", since1: d => `自 ${d} 起在标准构筑和 2v2 构筑中禁用`, since2: d => `自 ${d} 起仅在 2v2 构筑中禁用`, bnote: d => `Riot 赛事禁卡表，最近更新于 ${d}。韩国及繁体中文地区的生效日期可能不同。参赛前请查看`, blink: "官方列表", pin: "固定", unpin: "取消固定", find: "搜索关键词", nokw: "未找到关键词。", to: "至", remove: "移除", empty: "没有符合条件的卡牌。请移除部分筛选条件。",
+    n: n => n + " 张卡牌", see: n => "查看 " + n, card: "卡牌", noimg: "图片不可用", load: "加载中…", fail: "图片未加载",
+    prev: "上一张", next: "下一张", nodom: "无色", illus: "画师：", text: "官方文本",
+    f1: d => `数据：Riot 官方卡牌图鉴，获取于 ${d}。图片：Piltover Archive。禁卡表：Riot，${day(BANS.date)}。不含价格。`,
+    f2: "Rift Pacte 是由粉丝制作的免费、非官方 Riftbound 卡牌库。", legal: "使用条款与隐私（英文）", href: "legal.html#en",
+  },
+  "zh-Hant": {
+    lang: "語言", dark: "切換至夜間模式", light: "切換至日間模式", soon: "卡牌暫為英文", filters: "篩選", close: "關閉", clear: "全部清除", bi: "+ 雙色",
+    ph: "名稱、文字、標籤或編號", search: "搜尋卡牌", none: "無色", less: "無色", legend: "傳奇", pick: "或選擇一張傳奇",
+    sort: "排序方式", s_e: "費用，然後名稱", s_n: "名稱", s_m: "Might，然後名稱", s_x: "套組與編號",
+    type: "類型", kw: "關鍵字", sup: "超類型", set: "套組", rar: "稀有度", pr: "版本", tag: "標籤", art: "繪師", e: "費用", p: "Power", m: "Might", stats: "數值", min: "最小值", max: "最大值",
+    cite: "包含僅提及該關鍵字的卡牌", all: "全部", more: "更多", score: "計分器", sP: (i, n) => i ? (n === 2 ? "對手" : "玩家 " + (i + 1)) : "你", sT: i => i ? "對方隊伍" : "你的隊伍", sWin: "已達到獲勝分數", sM: { duo: "1v1", tri: "3人自由混戰", qua: "4人自由混戰", team: "2v2" }, sBut: "目標", sTurn: "面對面", sNew: "新對戰", sSure: "重設分數？", sNote: "適用於休閒對戰。在 Competitive 與 Professional 級別的賽事中，分數須以書面記錄。", prefs: "設定", night: "夜間模式", noleg: "不選傳奇", findleg: "搜尋傳奇", noleg2: "找不到傳奇。", keep: "固定顯示傳奇及其 Signature 卡牌", unkeep: "取消固定", size: "卡牌大小", smaller: "縮小卡牌", larger: "放大卡牌", perrow: n => `每列 ${n} 張`, tint: "彩色主題", fav: "加入收藏", unfav: "取消收藏", favs: "收藏", favonly: "僅顯示收藏", fav_l: x => `加入 ${x} 的收藏`, unfav_l: x => `從 ${x} 的收藏中移除`, favs_l: x => `${x} 的收藏`, favonly_l: x => `僅顯示 ${x} 的收藏`, nofav: "尚無收藏。點選卡牌下方的星號即可加入。", lgl: "合規性", p_std: "一般版本", l_std: "標準預組賽可用", l_duo: "2v2 預組賽可用", l_ban: "禁用", ban1: "禁用", ban2: "2v2 禁用", since1: d => `自 ${d}起在標準預組賽與 2v2 預組賽中禁用`, since2: d => `自 ${d}起僅在 2v2 預組賽中禁用`, bnote: d => `Riot 賽事禁牌清單，最近更新於 ${d}。韓國及繁體中文地區的生效日期可能不同。參賽前請查看`, blink: "官方清單", pin: "固定", unpin: "取消固定", find: "搜尋關鍵字", nokw: "找不到關鍵字。", to: "至", remove: "移除", empty: "沒有符合條件的卡牌。請移除部分篩選條件。",
+    n: n => n + " 張卡牌", see: n => "查看 " + n, card: "卡牌", noimg: "圖片無法使用", load: "載入中…", fail: "圖片未載入",
+    prev: "上一張", next: "下一張", nodom: "無色", illus: "繪師：", text: "官方文字",
+    f1: d => `資料：Riot 官方卡牌圖鑑，擷取於 ${d}。圖片：Piltover Archive。禁牌清單：Riot，${day(BANS.date)}。不含價格。`,
+    f2: "Rift Pacte 是由粉絲製作的免費、非官方 Riftbound 卡牌資料庫。", legal: "使用條款與隱私（英文）", href: "legal.html#en",
+  },
+  ko: {
+    lang: "언어", dark: "야간 모드로 전환", light: "주간 모드로 전환", soon: "카드는 현재 영어로 제공", filters: "필터", close: "닫기", clear: "모두 지우기", bi: "+ 이중 영역",
+    ph: "이름, 텍스트, 태그 또는 번호", search: "카드 검색", none: "무색", less: "무색", legend: "전설", pick: "또는 전설 선택",
+    sort: "정렬", s_e: "에너지, 이름순", s_n: "이름순", s_m: "Might, 이름순", s_x: "세트 및 번호순",
+    type: "유형", kw: "키워드", sup: "상위 유형", set: "세트", rar: "희귀도", pr: "버전", tag: "태그", art: "아티스트", e: "에너지", p: "힘", m: "Might", stats: "능력치", min: "최솟값", max: "최댓값",
+    cite: "키워드를 언급만 하는 카드 포함", all: "전체", more: "더 보기", score: "점수 기록", sP: (i, n) => i ? (n === 2 ? "상대" : "플레이어 " + (i + 1)) : "나", sT: i => i ? "상대 팀" : "우리 팀", sWin: "승리 점수 도달", sM: { duo: "1대1", tri: "3인 개인전", qua: "4인 개인전", team: "2대2" }, sBut: "목표", sTurn: "마주 보기", sNew: "새 게임", sSure: "점수를 초기화할까요?", sNote: "친선 게임용입니다. Competitive 및 Professional 대회에서는 점수를 서면으로 기록해야 합니다.", prefs: "설정", night: "야간 모드", noleg: "전설 선택 안 함", findleg: "전설 검색", noleg2: "전설을 찾을 수 없습니다.", keep: "전설과 Signature 카드 고정", unkeep: "고정 해제", size: "카드 크기", smaller: "카드 작게", larger: "카드 크게", perrow: n => `한 줄에 ${n}장`, tint: "색상 테마", fav: "즐겨찾기에 추가", unfav: "즐겨찾기에서 삭제", favs: "즐겨찾기", favonly: "즐겨찾기만 보기", fav_l: x => `${x} 즐겨찾기에 추가`, unfav_l: x => `${x} 즐겨찾기에서 삭제`, favs_l: x => `${x} 즐겨찾기`, favonly_l: x => `${x} 즐겨찾기만 보기`, nofav: "아직 즐겨찾기가 없습니다. 카드 아래의 별을 눌러 추가하세요.", lgl: "사용 가능 여부", p_std: "일반 버전", l_std: "정규 사용 가능", l_duo: "2대2 사용 가능", l_ban: "금지", ban1: "금지", ban2: "2대2 금지", since1: d => `${d}부터 정규 및 2대2에서 금지`, since2: d => `${d}부터 2대2에서만 금지`, bnote: d => `Riot 대회 금지 목록, 최종 변경 ${d}. 대한민국 및 중국어 번체 지역은 적용일이 다를 수 있습니다. 대회 전에 확인하세요:`, blink: "공식 목록", pin: "고정", unpin: "고정 해제", find: "키워드 검색", nokw: "키워드를 찾을 수 없습니다.", to: "~", remove: "삭제", empty: "일치하는 카드가 없습니다. 필터를 일부 해제하세요.",
+    n: n => n + "장", see: n => n + " 보기", card: "카드", noimg: "이미지를 사용할 수 없음", load: "불러오는 중…", fail: "이미지를 불러오지 못함",
+    prev: "이전", next: "다음", nodom: "무색", illus: "일러스트: ", text: "공식 텍스트",
+    f1: d => `데이터: Riot 공식 카드 갤러리, ${d} 수집. 이미지: Piltover Archive. 금지 목록: Riot, ${day(BANS.date)}. 가격 정보는 포함되지 않습니다.`,
+    f2: "Rift Pacte는 팬이 만든 무료 비공식 Riftbound 카드 라이브러리입니다.", legal: "이용 약관 및 개인정보(영어)", href: "legal.html#en",
+  },
 };
+// Page des règles de Riot dans chaque langue
+const LOC = { en: "en-us", fr: "fr-fr", "zh-Hans": "zh-cn", "zh-Hant": "zh-tw", ko: "ko-kr" };
 let lang = "en";
 try { const l = localStorage.getItem("rp-langue"); if (LANGS[l]) lang = l; } catch (e) {}
 const t = k => TX[lang][k];
@@ -422,7 +461,7 @@ $("sb").innerHTML = `<div class="so"><h2>${t("sort")}</h2><select id="sort" aria
   + sec("kw", "kw", `<input id="kq" type="search" placeholder="${t("find")}" aria-label="${t("find")}" autocomplete="off">` + opts(G.kw) + `<p class="nk" id="nk" hidden>${t("nokw")}</p><label class="ck"><input type="checkbox" id="cite">${t("cite")}</label>`)
   + sec("stats", "stats", RANGES.map(([k, , max]) => `<div class="rg"><div><span>${t(k)}</span><span id="v-${k}"></span></div><div class="tr"><input type="range" id="lo-${k}" min="0" max="${max}" aria-label="${t(k)} ${t("min")}"><input type="range" id="hi-${k}" min="0" max="${max}" aria-label="${t(k)} ${t("max")}"></div></div>`).join(""))
   + sec("set", "set", opts(G.set)) + sec("rar", "rar", opts(G.rar))
-  + sec("lgl", "lgl", opts(G.lgl) + `<p class="nk">${t("bnote")(day(BANS.date))} <a href="${BANS.url}" target="_blank" rel="noopener">${t("blink")}</a></p>`)
+  + sec("lgl", "lgl", opts(G.lgl) + `<p class="nk">${t("bnote")(day(BANS.date))} <a href="${BANS.url.replace("en-us", LOC[lang])}" target="_blank" rel="noopener">${t("blink")}</a></p>`)
   + sec("more", "more", sub("pr") + opts(G.pr) + SELS.map(([k, , v]) => sub(k) + `<select id="s-${k}" aria-label="${t(k)}"><option value="">${t("all")}</option>${v.map(x => `<option>${esc(x)}</option>`).join("")}</select>`).join(""));
 $("kq").oninput = findKw;
 $("f1").textContent = t("f1")(new Date(CARDS_DATE + "T12:00").toLocaleDateString(lang === "en" ? "en-GB" : lang, { day: "numeric", month: "long", year: "numeric" }));
