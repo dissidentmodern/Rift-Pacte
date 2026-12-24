@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Rift Pacte</title>
@@ -22,6 +22,11 @@ h1{font-size:20px;margin:0}
 .g{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 
 .top{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:12px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lg{position:relative;flex:none}.lg img{width:30px;height:20px;border-radius:3px;display:block;box-shadow:0 0 0 1px var(--line)}
+#lb,#lm button{display:flex;align-items:center;gap:10px;border-radius:10px;padding:0 12px}#lb{background:var(--panel);font-size:14px;font-weight:600}
+#lm{position:absolute;right:0;top:50px;z-index:10;width:max-content;max-width:80vw;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 8px 24px #0005}
+#lm button{width:100%;text-align:left;min-height:52px}#lm [aria-pressed=true]{background:var(--panel);font-weight:600}#lm small{display:block;color:var(--soft);font-size:13px;font-weight:400}
 .doms{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
 .doms button{border-radius:10px;background:var(--panel);display:grid;justify-items:center;align-content:center;gap:2px;padding:8px 0;font-size:13px;min-height:68px;border:2px solid transparent}
 .doms img,.doms i{width:32px;height:32px}
@@ -95,33 +100,33 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 </head>
 <body>
 <div class="wrap">
-<aside id="side" aria-label="Filtres">
-  <div class="sh g"><b>Filtres</b><button id="sx">Fermer</button></div>
+<aside id="side" aria-label="Filters">
+  <div class="sh g"><b data-t="filters">Filters</b><button id="sx" data-t="close">Close</button></div>
   <div class="sb g" id="sb"></div>
-  <div class="sf g"><button id="clr">Tout effacer</button><button class="solid" id="ok"></button></div>
+  <div class="sf g"><button id="clr" data-t="clear">Clear all</button><button class="solid" id="ok"></button></div>
 </aside>
 <main>
   <header class="top g">
-    <h1>Rift Pacte</h1>
+    <div class="hd"><h1>Rift Pacte</h1><div class="lg"><button id="lb" aria-expanded="false" aria-controls="lm"></button><div id="lm" hidden></div></div></div>
     <div class="doms" id="doms"></div>
-    <select id="leg" aria-label="Légende"></select>
-    <div class="seg" id="seg"><button data-m="play">Jouables avec</button><button data-m="any">Contient au moins une</button></div>
+    <select id="leg" aria-label="Legend"></select>
+    <div class="seg" id="seg"><button data-m="play" data-t="play">Playable with</button><button data-m="any" data-t="any">Contains at least one</button></div>
   </header>
   <div class="bar g">
-    <div class="row"><input id="q" type="search" placeholder="Nom, texte, tag ou code" aria-label="Rechercher une carte" autocomplete="off"><button class="solid" id="fb">Filtres</button></div>
+    <div class="row"><input id="q" type="search" placeholder="Name, text, tag or code" aria-label="Search for a card" autocomplete="off"><button class="solid" id="fb">Filters</button></div>
     <div class="info"><b id="cnt" aria-live="polite"></b><div class="chips" id="chips"></div></div>
   </div>
   <div id="list" class="g"></div>
   <div id="end"></div>
   <footer class="g">
-    <p>Données : galerie officielle de Riot, relevée le <span id="date"></span>. Images : Piltover Archive. La légalité et les prix ne sont pas inclus.</p>
-    <p>Rift Pacte est une bibliothèque de cartes pour Riftbound. Projet de fan non officiel, gratuit, ni approuvé ni sponsorisé par Riot Games.</p>
+    <p id="f1"></p>
+    <p data-t="f2"></p>
     <p lang="en">Rift Pacte was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
-    <p><a href="legal.html">Conditions d'utilisation et confidentialité</a> · <a href="legal.html#en" lang="en">Terms and privacy</a></p>
+    <p><a id="fl" href="legal.html#en" data-t="legal">Terms and privacy</a></p>
   </footer>
 </main>
 </div>
-<dialog id="card" aria-label="Carte"></dialog>
+<dialog id="card" aria-label="Card"></dialog>
 <script src="logos.js"></script>
 <script src="cards.js"></script>
 <script>
@@ -129,6 +134,40 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 const $ = i => document.getElementById(i);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const flat = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’]/g, "'");
+// Langues. Pour en ajouter une : une entrée ici, ses textes dans TX. « cards » : cartes disponibles dans cette langue.
+const svg = s => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40">${s}</svg>`);
+const LANGS = {
+  en: { name: "English", cards: true, flag: svg('<clipPath id="a"><path d="M30 20h30v20zv20H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40m0-40L0 40"/><path stroke="#c8102e" stroke-width="5" clip-path="url(#a)" d="m0 0 60 40m0-40L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/>') },
+  fr: { name: "Français", cards: false, flag: svg('<path fill="#fff" d="M0 0h60v40H0z"/><path fill="#000091" d="M0 0h20v40H0z"/><path fill="#e1000f" d="M40 0h20v40H40z"/>') },
+};
+const TX = {
+  en: {
+    lang: "Language", soon: "", filters: "Filters", close: "Close", clear: "Clear all", play: "Playable with", any: "Contains at least one",
+    ph: "Name, text, tag or code", search: "Search for a card", none: "None", less: "Colorless", legend: "Legend", pick: "Or pick a Legend",
+    sort: "Sort by", s_e: "Energy, then name", s_n: "Name", s_m: "Might, then name", s_x: "Set and number",
+    type: "Type", kw: "Keywords", sup: "Supertype", set: "Set", rar: "Rarity", pr: "Printing", tag: "Tag", art: "Artist", e: "Energy", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
+    cite: "Include cards that only mention the keyword", all: "All", to: "to", remove: "Remove", empty: "No card matches. Remove a filter above.",
+    n: n => n + (n === 1 ? " card" : " cards"), see: n => "Show " + n, card: "Card", noimg: "Image unavailable", load: "Loading…", fail: "Image not loaded",
+    prev: "Previous", next: "Next", nodom: "No domain", illus: "Illustrated by ", text: "Official text",
+    f1: d => `Data: Riot's official card gallery, retrieved ${d}. Images: Piltover Archive. Legality and prices are not included.`,
+    f2: "Rift Pacte is a free, unofficial fan-made card library for Riftbound.", legal: "Terms and privacy", href: "legal.html#en",
+  },
+  fr: {
+    lang: "Langue", soon: "cartes en anglais pour l'instant", filters: "Filtres", close: "Fermer", clear: "Tout effacer", play: "Jouables avec", any: "Contient au moins une",
+    ph: "Nom, texte, tag ou code", search: "Rechercher une carte", none: "Aucune", less: "Incolore", legend: "Légende", pick: "Ou choisis une légende",
+    sort: "Trier par", s_e: "Coût, puis nom", s_n: "Nom", s_m: "Might, puis nom", s_x: "Extension et numéro",
+    type: "Type", kw: "Mots-clés", sup: "Supertype", set: "Extension", rar: "Rareté", pr: "Version", tag: "Tag", art: "Artiste", e: "Coût", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
+    cite: "Inclure les cartes qui citent seulement le mot-clé", all: "Tous", to: "à", remove: "Retirer", empty: "Aucune carte ne correspond. Retire un filtre ci-dessus.",
+    n: n => n + (n > 1 ? " cartes" : " carte"), see: n => "Voir " + n, card: "Carte", noimg: "Image indisponible", load: "Chargement…", fail: "Image non chargée",
+    prev: "Précédente", next: "Suivante", nodom: "Sans domaine", illus: "Illustration : ", text: "Texte officiel",
+    f1: d => `Données : galerie officielle de Riot, relevée le ${d}. Images : Piltover Archive. La légalité et les prix ne sont pas inclus.`,
+    f2: "Rift Pacte est une bibliothèque de cartes pour Riftbound, gratuite et non officielle, faite par un fan.", legal: "Conditions d'utilisation et confidentialité", href: "legal.html",
+  },
+};
+let lang = "en";
+try { const l = localStorage.getItem("rp-langue"); if (LANGS[l]) lang = l; } catch (e) {}
+const t = k => TX[lang][k];
+
 const DOM = { Fury: "#b81c28", Calm: "#0f7d53", Mind: "#1f6b8c", Body: "#b85a06", Chaos: "#6A4890", Order: "#8a6e00", Colorless: "#5a606b" };
 const SETS = { RAD: "Radiance", VEN: "Vendetta", UNL: "Unleashed", SFD: "Spiritforged", OGN: "Origins", OGS: "Proving Grounds" };
 const uniq = (f, order) => { const v = [...new Set(CARDS.flatMap(f))].filter(Boolean); return order ? order.filter(x => v.includes(x)) : v.sort((a, b) => a.localeCompare(b)); };
@@ -139,15 +178,15 @@ for (const c of CARDS) c.find = flat([title(c), c.n + " " + (c.s || ""), c.code,
 
 // Groupes à cocher : [clé, titre, valeurs, lecture sur la carte]
 const GROUPS = [
-  ["type", "Type", uniq(c => c.type, ["Legend", "Unit", "Spell", "Gear", "Battlefield", "Rune", "Token"]), c => [c.type]],
-  ["kw", "Mots-clés", uniq(c => [...c.k, ...c.kc]), c => S.cite ? [...c.k, ...c.kc] : c.k],
-  ["sup", "Supertype", uniq(c => c.sup), c => [c.sup]],
-  ["set", "Extension", Object.keys(SETS), c => [c.set]],
-  ["rar", "Rareté", uniq(c => c.rar, ["Common", "Uncommon", "Rare", "Epic", "Showcase"]), c => [c.rar]],
-  ["pr", "Version", uniq(c => c.pr, ["Standard", "Alternate Art", "Overnumbered", "Signed", "Special"]), c => [c.pr]],
+  ["type", "type", uniq(c => c.type, ["Legend", "Unit", "Spell", "Gear", "Battlefield", "Rune", "Token"]), c => [c.type]],
+  ["kw", "kw", uniq(c => [...c.k, ...c.kc]), c => S.cite ? [...c.k, ...c.kc] : c.k],
+  ["sup", "sup", uniq(c => c.sup), c => [c.sup]],
+  ["set", "set", Object.keys(SETS), c => [c.set]],
+  ["rar", "rar", uniq(c => c.rar, ["Common", "Uncommon", "Rare", "Epic", "Showcase"]), c => [c.rar]],
+  ["pr", "pr", uniq(c => c.pr, ["Standard", "Alternate Art", "Overnumbered", "Signed", "Special"]), c => [c.pr]],
 ];
-const RANGES = [["e", "Coût (Energy)"], ["p", "Power"], ["m", "Might"]].map(([k, t]) => [k, t, Math.max(...CARDS.map(c => c[k] ?? 0))]);
-const SELS = [["tag", "Tag", uniq(c => c.tags), c => c.tags], ["art", "Artiste", uniq(c => c.a), c => [c.a]]];
+const RANGES = [["e", "e"], ["p", "p"], ["m", "m"]].map(([k, n]) => [k, n, Math.max(...CARDS.map(c => c[k] ?? 0))]);
+const SELS = [["tag", "tag", uniq(c => c.tags), c => c.tags], ["art", "art", uniq(c => c.a), c => [c.a]]];
 
 // Légendes : une entrée par titre, rangée au nom du champion
 const champs = new Set(CARDS.filter(c => c.sup === "Champion").map(c => c.n));
@@ -172,31 +211,48 @@ function test(c, skip) {
   return !words.length || words.every(w => c.find.includes(w));
 }
 let words = [], res = [], shown = 0;
-const SORTS = { e: ["Coût, puis nom", c => c.e ?? 99], n: ["Nom", () => 0], m: ["Might, puis nom", c => c.m ?? 99], x: ["Extension et numéro", null] };
+const SORTS = { e: ["s_e", c => c.e ?? 99], n: ["s_n", () => 0], m: ["s_m", c => c.m ?? 99], x: ["s_x", null] };
 const so = Object.keys(SETS);
 const cmp = (a, b) => S.sort === "x" ? so.indexOf(a.set) - so.indexOf(b.set) || a.num - b.num || a.code.localeCompare(b.code)
   : SORTS[S.sort][1](a) - SORTS[S.sort][1](b) || title(a).localeCompare(title(b)) || a.code.localeCompare(b.code);
 
-// Éléments fixes
-$("doms").innerHTML = Object.keys(DOM).map(d => `<button data-d="${d}" style="--c:${DOM[d]}">${LOGOS[d] ? `<img src="${LOGOS[d]}" alt="">` : "<i></i>"}${d === "Colorless" ? "Aucune" : d}</button>`).join("");
-$("doms").lastChild.setAttribute("aria-label", "Incolore");
-$("leg").innerHTML = `<option value="">Ou choisis une légende</option>` + Object.entries(LEG).map(([n, l]) => [n, l.tag + ", " + n]).sort((a, b) => a[1].localeCompare(b[1])).map(([n, t]) => `<option value="${esc(n)}">${esc(t)}</option>`).join("");
-$("sb").innerHTML = `<h2>Trier par</h2><select id="sort">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join("")}</select>`
+// Éléments fixes, redessinés à chaque changement de langue
+function build() {
+document.documentElement.lang = lang;
+for (const x of document.querySelectorAll("[data-t]")) x.textContent = t(x.dataset.t);
+$("side").setAttribute("aria-label", t("filters")); $("card").setAttribute("aria-label", t("card")); $("leg").setAttribute("aria-label", t("legend"));
+$("q").placeholder = t("ph"); $("q").setAttribute("aria-label", t("search")); $("fl").href = t("href");
+$("lb").innerHTML = `<img src="${LANGS[lang].flag}" alt="">${lang.toUpperCase()}`; $("lb").setAttribute("aria-label", t("lang") + " : " + LANGS[lang].name);
+$("lm").innerHTML = Object.entries(LANGS).map(([k, l]) => `<button data-l="${k}" lang="${k}" aria-pressed="${k === lang}"><img src="${l.flag}" alt=""><span>${l.name}${l.cards ? "" : `<small>${TX[k].soon}</small>`}</span></button>`).join("");
+$("doms").innerHTML = Object.keys(DOM).map(d => `<button data-d="${d}" style="--c:${DOM[d]}">${LOGOS[d] ? `<img src="${LOGOS[d]}" alt="">` : "<i></i>"}${d === "Colorless" ? t("none") : d}</button>`).join("");
+$("doms").lastChild.setAttribute("aria-label", t("less"));
+$("leg").innerHTML = `<option value="">${t("pick")}</option>` + Object.entries(LEG).map(([n, l]) => [n, l.tag + ", " + n]).sort((a, b) => a[1].localeCompare(b[1])).map(([n, x]) => `<option value="${esc(n)}">${esc(x)}</option>`).join("");
+$("sb").innerHTML = `<h2>${t("sort")}</h2><select id="sort" aria-label="${t("sort")}">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${t(v[0])}</option>`).join("")}</select>`
   + GROUPS.slice(0, 1).map(grp).join("")
-  + `<h2>Stats</h2>` + RANGES.map(([k, t, max]) => `<div class="rg"><div><span>${t}</span><span id="v-${k}"></span></div><div class="tr"><input type="range" id="lo-${k}" min="0" max="${max}" aria-label="${t} minimum"><input type="range" id="hi-${k}" min="0" max="${max}" aria-label="${t} maximum"></div></div>`).join("")
-  + grp(GROUPS[1]) + `<label class="ck"><input type="checkbox" id="cite">Inclure les cartes qui citent seulement le mot-clé</label>`
+  + `<h2>${t("stats")}</h2>` + RANGES.map(([k, , max]) => `<div class="rg"><div><span>${t(k)}</span><span id="v-${k}"></span></div><div class="tr"><input type="range" id="lo-${k}" min="0" max="${max}" aria-label="${t(k)} ${t("min")}"><input type="range" id="hi-${k}" min="0" max="${max}" aria-label="${t(k)} ${t("max")}"></div></div>`).join("")
+  + grp(GROUPS[1]) + `<label class="ck"><input type="checkbox" id="cite">${t("cite")}</label>`
   + GROUPS.slice(2).map(grp).join("")
-  + SELS.map(([k, t, v]) => `<h2>${t}</h2><select id="s-${k}" aria-label="${t}"><option value="">Tous</option>${v.map(x => `<option>${esc(x)}</option>`).join("")}</select>`).join("");
-function grp([k, t, v]) { return `<h2>${t}</h2><div class="opts">${v.map(x => `<button data-k="${k}" data-v="${esc(x)}">${esc(SETS[x] || x)}<small></small></button>`).join("")}</div>`; }
-$("date").textContent = CARDS_DATE.split("-").reverse().join("/");
+  + SELS.map(([k, , v]) => `<h2>${t(k)}</h2><select id="s-${k}" aria-label="${t(k)}"><option value="">${t("all")}</option>${v.map(x => `<option>${esc(x)}</option>`).join("")}</select>`).join("");
+function grp([k, , v]) { return `<h2>${t(k)}</h2><div class="opts">${v.map(x => `<button data-k="${k}" data-v="${esc(x)}">${esc(SETS[x] || x)}<small></small></button>`).join("")}</div>`; }
+$("f1").textContent = t("f1")(new Date(CARDS_DATE + "T12:00").toLocaleDateString(lang === "en" ? "en-GB" : lang, { day: "numeric", month: "long", year: "numeric" }));
+$("cite").onchange = e => { S.cite = e.target.checked; go(); };
+$("sort").onchange = e => { S.sort = e.target.value; go(); };
+for (const [k] of SELS) $("s-" + k).onchange = e => { S[k] = e.target.value; go(); };
+for (const [k, , max] of RANGES) for (const s of ["lo", "hi"]) $(s + "-" + k).oninput = () => {
+  let a = +$("lo-" + k).value, b = +$("hi-" + k).value;
+  if (a > b) s === "lo" ? b = a : a = b;
+  $("lo-" + k).style.zIndex = a > max / 2 ? 2 : 0;
+  S[k] = a === 0 && b === max ? null : [a, b]; go();
+};
+}
 
 // Les images sont rangées par paquets de 18 (i/00.json…) : on charge un paquet quand une de ses cartes approche de l'écran
 const byId = Object.fromEntries(CARDS.map(c => [c.id, c])), packs = {}, urls = {};
 const pack = z => packs[z] ||= fetch(`i/${String(z).padStart(2, "0")}.json`).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(o => {
   for (const k in o) urls[k] = URL.createObjectURL(new Blob([Uint8Array.from(atob(o[k]), x => x.charCodeAt(0))], { type: "image/webp" }));
 }).catch(e => { delete packs[z]; throw e; });
-const img = c => c.z == null ? "<p>Image indisponible</p>" : urls[c.id] ? `<img src="${urls[c.id]}" alt="${esc(title(c))}">` : `<p data-p="${esc(c.id)}">Chargement…</p>`;
-const fill = p => { const c = byId[p.dataset.p]; pack(c.z).then(() => { if (p.isConnected) p.outerHTML = img(c); }, () => { p.textContent = "Image non chargée"; }); };
+const img = c => c.z == null ? `<p>${t("noimg")}</p>` : urls[c.id] ? `<img src="${urls[c.id]}" alt="${esc(title(c))}">` : `<p data-p="${esc(c.id)}">${t("load")}</p>`;
+const fill = p => { const c = byId[p.dataset.p]; pack(c.z).then(() => { if (p.isConnected) p.outerHTML = img(c); }, () => { p.textContent = t("fail"); }); };
 const near = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { near.unobserve(e.target); fill(e.target); } }, { rootMargin: "500px" });
 addEventListener("claude:export", e => e.detail.setRows("#list", res.map(c => ({ Carte: title(c), Code: c.code, Type: c.type, Domaines: c.d.join(" + "), Coût: c.e ?? "" }))));
 
@@ -209,9 +265,9 @@ function more() {
 function draw() {
   words = flat(S.q).split(/\s+/).filter(Boolean);
   res = CARDS.filter(c => test(c)).sort(cmp); shown = 0;
-  near.disconnect(); $("list").innerHTML = res.length ? "" : `<p class="none" style="grid-column:1/-1">Aucune carte ne correspond. Retire un filtre ci-dessus.</p>`; more();
-  const n = res.length + (res.length > 1 ? " cartes" : " carte");
-  $("cnt").textContent = n; $("ok").textContent = "Voir " + n;
+  near.disconnect(); $("list").innerHTML = res.length ? "" : `<p class="none" style="grid-column:1/-1">${t("empty")}</p>`; more();
+  const n = t("n")(res.length);
+  $("cnt").textContent = n; $("ok").textContent = t("see")(n);
   for (const b of $("doms").children) b.setAttribute("aria-pressed", S.dom.includes(b.dataset.d));
   for (const b of $("seg").children) b.setAttribute("aria-pressed", S.mode === b.dataset.m);
   $("seg").hidden = !S.dom.length || !!S.leg; $("leg").value = S.leg;
@@ -222,16 +278,16 @@ function draw() {
       b.lastChild.textContent = " " + (n[v] || 0); b.classList.toggle("z", !n[v] && !on);
     }
   }
-  for (const [k, , max] of RANGES) { const [a, b] = S[k] || [0, max]; $("lo-" + k).value = a; $("hi-" + k).value = b; $("v-" + k).textContent = S[k] ? (a === b ? a : a + " à " + b) : "Tous"; }
+  for (const [k, , max] of RANGES) { const [a, b] = S[k] || [0, max]; $("lo-" + k).value = a; $("hi-" + k).value = b; $("v-" + k).textContent = S[k] ? (a === b ? a : a + " " + t("to") + " " + b) : t("all"); }
   for (const [k] of SELS) $("s-" + k).value = S[k];
   $("sort").value = S.sort; $("cite").checked = S.cite; if ($("q").value !== S.q) $("q").value = S.q;
   const ch = [];
   if (S.leg) ch.push(["leg", "", LEG[S.leg].tag]);
   for (const [k] of GROUPS) for (const v of S[k]) ch.push([k, v, SETS[v] || v]);
-  for (const [k, t] of RANGES) if (S[k]) ch.push([k, "", t.split(" ")[0] + " " + $("v-" + k).textContent]);
+  for (const [k] of RANGES) if (S[k]) ch.push([k, "", t(k) + " " + $("v-" + k).textContent]);
   for (const [k] of SELS) if (S[k]) ch.push([k, "", S[k]]);
-  $("chips").innerHTML = ch.map(([k, v, t]) => `<button data-x="${k}" data-v="${esc(v)}" aria-label="Retirer ${esc(t)}">${esc(t)}</button>`).join("");
-  $("fb").textContent = ch.length ? `Filtres (${ch.length})` : "Filtres";
+  $("chips").innerHTML = ch.map(([k, v, x]) => `<button data-x="${k}" data-v="${esc(v)}" aria-label="${t("remove")} ${esc(x)}">${esc(x)}</button>`).join("");
+  $("fb").textContent = t("filters") + (ch.length ? ` (${ch.length})` : "");
   try { localStorage.setItem("rb-filtres", JSON.stringify(S)); } catch (e) {}
 }
 const go = () => { draw(); const y = document.querySelector(".top").offsetHeight; if (scrollY > y) scrollTo(0, y); };
@@ -243,15 +299,6 @@ $("seg").onclick = e => { const b = e.target.closest("button"); if (b) { S.mode 
 $("sb").onclick = e => { const b = e.target.closest("[data-k]"); if (b) { S[b.dataset.k] = flip(S[b.dataset.k], b.dataset.v); go(); } };
 $("chips").onclick = e => { const b = e.target.closest("button"); if (!b) return; const { x, v } = b.dataset; if (x === "leg") S.dom = []; S[x] = v ? S[x].filter(y => y !== v) : RANGES.some(r => r[0] === x) ? null : ""; go(); };
 let tm; $("q").oninput = e => { S.q = e.target.value; clearTimeout(tm); tm = setTimeout(go, 150); };
-$("cite").onchange = e => { S.cite = e.target.checked; go(); };
-$("sort").onchange = e => { S.sort = e.target.value; go(); };
-for (const [k] of SELS) $("s-" + k).onchange = e => { S[k] = e.target.value; go(); };
-for (const [k, , max] of RANGES) for (const s of ["lo", "hi"]) $(s + "-" + k).oninput = () => {
-  let a = +$("lo-" + k).value, b = +$("hi-" + k).value;
-  if (a > b) s === "lo" ? b = a : a = b;
-  $("lo-" + k).style.zIndex = a > max / 2 ? 2 : 0;
-  S[k] = a === 0 && b === max ? null : [a, b]; go();
-};
 $("clr").onclick = () => { S = blank([]); go(); };
 
 // Panneau et fiche : le bouton Retour du téléphone les ferme
@@ -267,13 +314,13 @@ $("card").addEventListener("cancel", e => { e.preventDefault(); close(); });
 let cur = 0;
 function show(i) {
   cur = i; const c = res[i];
-  const st = [["Coût", c.e], ["Power", c.p], ["Might", c.mb || c.m]].filter(x => x[1] != null).map(x => x[0] + " " + x[1]).join(" · ");
+  const st = [[t("e"), c.e], [t("p"), c.p], [t("m"), c.mb || c.m]].filter(x => x[1] != null).map(x => x[0] + " " + x[1]).join(" · ");
   const txt = plain(c.t).split(/<[^>]+>/).map(s => s.trim()).filter(Boolean).map(s => `<p>${s.replace(/&(?!\w+;|#)/g, "&amp;")}</p>`).join("");
-  $("card").innerHTML = `<div class="cd g"><div class="cn"><button data-g="-1" ${i ? "" : "disabled"}>Précédente</button><button data-g="0">Fermer</button><button data-g="1" ${i < res.length - 1 ? "" : "disabled"}>Suivante</button></div>
+  $("card").innerHTML = `<div class="cd g"><div class="cn"><button data-g="-1" ${i ? "" : "disabled"}>${t("prev")}</button><button data-g="0">${t("close")}</button><button data-g="1" ${i < res.length - 1 ? "" : "disabled"}>${t("next")}</button></div>
   <div class="im ${c.l ? "l" : ""}">${img(c, 744)}</div><h2>${esc(title(c))}</h2>
-  <p>${esc([c.sup, c.type].filter(Boolean).join(" "))} · ${esc(c.d.join(" + ") || "Sans domaine")}${st ? " · " + st : ""}</p>
-  <p class="m">${esc([c.code, SETS[c.set], c.rar, c.pr].join(" · "))}</p><p class="m">${esc([c.tags.join(", "), "Illustration : " + c.a].filter(Boolean).join(" · "))}</p>
-  ${txt ? `<details><summary>Texte officiel</summary>${txt}</details>` : ""}</div>`;
+  <p>${esc([c.sup, c.type].filter(Boolean).join(" "))} · ${esc(c.d.join(" + ") || t("nodom"))}${st ? " · " + st : ""}</p>
+  <p class="m">${esc([c.code, SETS[c.set], c.rar, c.pr].join(" · "))}</p><p class="m">${esc([c.tags.join(", "), t("illus") + c.a].filter(Boolean).join(" · "))}</p>
+  ${txt ? `<details><summary>${t("text")}</summary>${txt}</details>` : ""}</div>`;
   const w = $("card").querySelector("[data-p]"); if (w) fill(w);
   if (!$("card").open) { $("card").showModal(); push(); } $("card").scrollTop = 0;
 }
@@ -282,7 +329,12 @@ $("card").onclick = e => { const b = e.target.closest("[data-g]"); if (b) +b.dat
 addEventListener("keydown", e => { if (!$("card").open) return; const n = cur + ({ ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0); if (n !== cur && res[n]) show(n); });
 
 new IntersectionObserver(e => { if (e[0].isIntersecting && shown < res.length) more(); }, { rootMargin: "1200px" }).observe($("end"));
-draw();
+$("lb").onclick = () => { const o = $("lm").hidden; $("lm").hidden = !o; $("lb").setAttribute("aria-expanded", o); };
+$("lm").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; lang = b.dataset.l; try { localStorage.setItem("rp-langue", lang); } catch (e) {} build(); draw(); shutLang(); $("lb").focus(); };
+const shutLang = () => { $("lm").hidden = true; $("lb").setAttribute("aria-expanded", false); };
+addEventListener("click", e => { if (!e.target.closest(".lg")) shutLang(); });
+addEventListener("keydown", e => { if (e.key === "Escape") shutLang(); });
+build(); draw();
 if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 </script>
