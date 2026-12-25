@@ -708,8 +708,8 @@ let tm; $("q").oninput = e => { S.q = e.target.value; clearTimeout(tm); tm = set
 const setDef = o => { DEF = o; try { if (o) localStorage.setItem("rp-filtres-defaut", JSON.stringify(o)); else localStorage.removeItem("rp-filtres-defaut"); } catch (e) {} drawDef(); };
 $("df1").onclick = () => { setDef(JSON.parse(JSON.stringify({ ...S, q: "" }))); toast(t("dfs")[4]); $("ok").focus({ preventScroll: true }); };
 $("df2").onclick = () => { setDef(null); $("df1").focus({ preventScroll: true }); };
-// Le logo ramène en haut de la page avec les filtres par défaut, ou sans aucun filtre si rien n'est réglé
-$("hm").onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (DEF) load(DEF); else S = blank([]); go(); scrollTo(0, 0); };
+// Le logo ramène en haut de la page avec les filtres par défaut, ou ceux de départ (version normale) si rien n'est réglé
+$("hm").onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (DEF) load(DEF); else S = blank(["Standard"]); go(); scrollTo(0, 0); };
 $("clr").onclick = () => { S = blank([]); go(); };
 
 // Taille des cartes : des crans autour de la taille normale (cran 2) ; choix mémorisé
