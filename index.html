@@ -77,7 +77,7 @@ h1{font-size:20px;margin:0}
 .st[data-r="1"] svg,.st[data-r="1"]:hover svg{fill:#5ea2ef;stroke:light-dark(#1f5fa8,#5ea2ef)}.st[data-r="1"] text{fill:#06152b}
 #ts{position:fixed;z-index:50;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100vw - 32px);padding:11px 18px;border-radius:24px;background:#16181df2;color:#fff;font-weight:600;text-align:center;box-shadow:0 0 0 1px #ffffff33,0 8px 28px #0009;pointer-events:none;opacity:0;transition:opacity .15s}#ts.vu{opacity:1}
 /* Étoile et punaise posées sur la carte, en bas à droite ; la zone à toucher dépasse un peu du rond */
-.ti .st,#pk,.cc{position:absolute;right:4px;bottom:4px;width:clamp(28px,20%,48px);height:auto;aspect-ratio:1;min-height:0;display:grid;place-items:center;padding:0;border-radius:50%;background:#101216e0;box-shadow:0 0 0 1px #ffffff40,0 2px 8px #0009}.ti .st::after,#pk::after,.cc::after{content:"";position:absolute;inset:-6px}
+.ti .st,#pk,.cc,.ti .vb{position:absolute;right:4px;bottom:4px;width:clamp(28px,20%,48px);height:auto;aspect-ratio:1;min-height:0;display:grid;place-items:center;padding:0;border-radius:50%;background:#101216e0;box-shadow:0 0 0 1px #ffffff40,0 2px 8px #0009}.ti .st::after,#pk::after,.cc::after{content:"";position:absolute;inset:-6px}
 .ti .st:not([aria-pressed=true]) svg{stroke:#fff}.ti .st svg,#pk svg,.cc svg{width:60%;height:60%}.ti .st[data-r] svg{width:80%;height:80%}
 .st:hover svg{stroke:light-dark(#a87a1f,#e2b33c)}
 .cd .ht{display:flex;align-items:center;gap:12px;margin:16px 0 12px}.cd .ht h2{flex:1;min-width:0;margin:0;overflow-wrap:break-word}
@@ -97,6 +97,13 @@ h1{font-size:20px;margin:0}
 .im{display:grid;place-items:center;aspect-ratio:744/1039;border-radius:5% / 3.6%;background:var(--panel);overflow:hidden}
 .im img{width:100%;height:100%;object-fit:contain;display:block}
 .im p{margin:0;padding:8px;font-size:13px;text-align:center;color:var(--soft)}
+/* Autres versions de la carte : à gauche de l'étoile, et fenêtre de choix */
+.ti .vb{right:calc(9px + clamp(28px,20%,48px));color:#fff}.ti [data-s]+.vb{right:4px}.vb svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}.vb[data-on]{color:#f3dc9a}
+.cd .vb{flex:none;width:48px;height:48px;display:grid;place-items:center;padding:0;border-radius:12px;background:light-dark(#fff,#2d313a);box-shadow:inset 0 0 0 1px light-dark(#17191d30,#ffffff30),inset 0 -3px 0 #0000001f,0 2px 6px #00000033}.cd .vb svg{width:26px;height:26px}.cd .vb[data-on]{color:light-dark(#8a6a1c,#f3dc9a)}
+#vd{border:0;padding:0;width:min(760px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 20px 70px #000}#vd::backdrop{background:#000b}
+.vh1{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}.vh1 h2{flex:1;margin:0;font:800 19px/1.2 "RP Nom",sans-serif}.vh1 button{padding:0 12px;border-radius:10px;background:var(--panel)}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,42%),1fr));gap:14px;padding:16px}.vg.l{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}.vg button{display:grid;gap:6px;align-content:start;padding:6px;border-radius:14px;text-align:center;font-size:14px;line-height:1.25;border:2px solid #0000}.vg small{display:block;color:var(--soft);font-size:12.500px}.vg .im.l{aspect-ratio:1039/744}
+.vg [aria-pressed=true]{border-color:light-dark(#a87a1f,#f3dc9a);background:light-dark(#f3dc9a4d,#f3dc9a1f)}
 /* Champion choisi : épingle en bas à gauche */
 .cc{right:auto;left:4px;color:#fff}.cc svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}.cc[aria-pressed=true]{background:#f3dc9a;color:#17191d}.cc[aria-pressed=true] svg{fill:currentColor}
 /* Le nom se lit sur la carte : il reste seulement pour les lecteurs d'écran */
@@ -221,7 +228,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 #zone{position:relative}#pins{position:relative;height:0;z-index:4}#pins.up{position:sticky;top:var(--bh,100px)}
 .pg{display:grid;grid-template-columns:repeat(var(--nz,2),minmax(0,1fr));gap:10px;padding-top:12px;pointer-events:none}.pg>*{pointer-events:auto}
 #pins.up .pg{display:flex;align-items:flex-start;width:max-content;max-width:100%;padding-top:8px;padding-bottom:8px;padding-right:5px;background:var(--bg);border-bottom-right-radius:16px;box-shadow:0 8px 22px #0007;pointer-events:auto}
-.amb #pins.up .pg{background:var(--g1)}#pins.up .ti{width:var(--pw)}#pins.up .ti span,#pins.up .ti .st,#pins.up .cc{display:none}
+.amb #pins.up .pg{background:var(--g1)}#pins.up .ti{width:var(--pw)}#pins.up .ti span,#pins.up .ti .st,#pins.up .vb,#pins.up.txt .cc{display:none}
 .ph{visibility:hidden}
 #pk svg{fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}#pk[aria-pressed=true] svg{fill:#fff}
 #pins.up #pk{right:4px;top:4px;bottom:auto}
@@ -374,6 +381,7 @@ position:relative;isolation:isolate;background:linear-gradient(170deg,#ffd9bd,#f
 </div>
 <dialog id="card" aria-label="Card"></dialog>
 <dialog id="sc"><div class="sg" id="st"></div><div class="sm" id="sm"></div><div class="sg" id="sf"></div></dialog>
+<dialog id="vd" aria-labelledby="vt"><div class="vh1"><h2 id="vt"></h2><button id="vx" data-t="close">Close</button></div><div class="vg" id="vg"></div></dialog>
 <div id="ts" role="status"></div>
 <dialog id="de" aria-labelledby="dh"><h2 id="dh"></h2><div id="dt" aria-live="polite"></div><button id="dk">OK</button></dialog>
 <dialog id="lgd"><div class="lp" id="lp" hidden><label><span id="lpt"></span><input id="lpn" maxlength="18" autocomplete="off" enterkeyhint="done"></label><p id="lpf"></p></div><div class="lh"><input id="lq" type="search" autocomplete="off"><button id="lx" data-t="close">Close</button></div><div class="ll" id="ll"></div><p class="none" id="ln" hidden></p></dialog>
@@ -393,7 +401,7 @@ const LANGS = {
 };
 const TX = {
   en: {
-    lang: "Language", dark: "Switch to dark mode", light: "Switch to light mode", soon: "", filters: "Filters", close: "Close", clear: "Clear all", chOn: x => `Pick ${x} as your Champion`, chOff: x => `Unpin ${x} and show every Champion`, chSet: x => `Your Champion: ${x}`, chAll: "Every Champion shown", dfs: ["Save as my default filters", "Replace my default filters", "✓ These are your default filters", "Delete", "Default filters saved"], bi: "+ Dual",
+    lang: "Language", dark: "Switch to dark mode", light: "Switch to light mode", soon: "", filters: "Filters", close: "Close", clear: "Clear all", vOpen: x => `${x}: pick your favorite version`, vSet: x => `Favorite version: ${x}`, vShow: "Show my favorite versions", chOn: x => `Pick ${x} as your Champion`, chOff: x => `Unpin ${x} and show every Champion`, chSet: x => `Your Champion: ${x}`, chAll: "Every Champion shown", dfs: ["Save as my default filters", "Replace my default filters", "✓ These are your default filters", "Delete", "Default filters saved"], bi: "+ Dual",
     ph: "Name, text, tag or code", search: "Search for a card", none: "None", less: "Colorless", legend: "Legend", pick: "Or pick a Legend",
     sort: "Sort by", s_e: "Energy, then name", s_n: "Name", s_m: "Might, then name", s_x: "Set and number",
     type: "Type", kw: "Keywords", sup: "Supertype", set: "Set", rar: "Rarity", pr: "Printing", tag: "Tag", art: "Artist", e: "Energy", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
@@ -404,7 +412,7 @@ const TX = {
     f2: "Rift Pacte is a free, unofficial fan-made card library for Riftbound.", legal: "Terms and privacy", href: "legal.html#en",
   },
   fr: {
-    lang: "Langue", dark: "Passer en mode nuit", light: "Passer en mode jour", soon: "cartes en anglais pour l'instant", filters: "Filtres", close: "Fermer", clear: "Tout effacer", chOn: x => `Choisir ${x} comme champion`, chOff: x => `Désépingler ${x} et remettre tous les champions`, chSet: x => `Ton champion : ${x}`, chAll: "Tous les champions affichés", dfs: ["Enregistrer comme filtres par défaut", "Remplacer mes filtres par défaut", "✓ Ce sont tes filtres par défaut", "Supprimer", "Filtres par défaut enregistrés"], bi: "+ Bicolores",
+    lang: "Langue", dark: "Passer en mode nuit", light: "Passer en mode jour", soon: "cartes en anglais pour l'instant", filters: "Filtres", close: "Fermer", clear: "Tout effacer", vOpen: x => `${x} : choisir ta version préférée`, vSet: x => `Version préférée : ${x}`, vShow: "Afficher mes versions préférées", chOn: x => `Choisir ${x} comme champion`, chOff: x => `Désépingler ${x} et remettre tous les champions`, chSet: x => `Ton champion : ${x}`, chAll: "Tous les champions affichés", dfs: ["Enregistrer comme filtres par défaut", "Remplacer mes filtres par défaut", "✓ Ce sont tes filtres par défaut", "Supprimer", "Filtres par défaut enregistrés"], bi: "+ Bicolores",
     ph: "Nom, texte, tag ou code", search: "Rechercher une carte", none: "Aucune", less: "Incolore", legend: "Légende", pick: "Ou choisis une légende",
     sort: "Trier par", s_e: "Coût, puis nom", s_n: "Nom", s_m: "Might, puis nom", s_x: "Extension et numéro",
     type: "Type", kw: "Mots-clés", sup: "Supertype", set: "Extension", rar: "Rareté", pr: "Version", tag: "Tag", art: "Artiste", e: "Coût", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
@@ -551,7 +559,7 @@ const opts = ([k, , v]) => `<div class="opts" id="o-${k}">${v.map(x => `<button 
 // Les supertypes sont sous un filet, à la suite des types
 const kindOpts = () => opts(G.type) + opts(G.sup).replace('class="opts"', 'class="opts fil"');
 const G = Object.fromEntries(GROUPS.map(g => [g[0], g])), sub = k => `<h2>${t(k)}</h2>`;
-$("sb").innerHTML = `<div class="so"><h2>${t("sort")}</h2><select id="sort" aria-label="${t("sort")}">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${t(v[0])}</option>`).join("")}</select><label class="ck" id="fl0"><input type="checkbox" id="fav"><span id="fvt"></span></label><div class="opts" id="fms"><button data-fm="main"></button><button data-fm="side"></button></div></div>`
+$("sb").innerHTML = `<div class="so"><h2>${t("sort")}</h2><select id="sort" aria-label="${t("sort")}">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${t(v[0])}</option>`).join("")}</select><label class="ck" id="fl0"><input type="checkbox" id="fav"><span id="fvt"></span></label><div class="opts" id="fms"><button data-fm="main"></button><button data-fm="side"></button></div><label class="ck"><input type="checkbox" id="vo"><span id="vot"></span></label></div>`
   + sec("type", "type", kindOpts())
   + sec("kw", "kw", `<input id="kq" type="search" placeholder="${t("find")}" aria-label="${t("find")}" autocomplete="off">` + opts(G.kw) + `<p class="nk" id="nk" hidden>${t("nokw")}</p><label class="ck"><input type="checkbox" id="cite">${t("cite")}</label>`)
   + sec("stats", "stats", RANGES.map(([k, , max]) => `<div class="rg"><div><span>${t(k)}</span><span id="v-${k}"></span></div><div class="tr"><input type="range" id="lo-${k}" min="0" max="${max}" aria-label="${t(k)} ${t("min")}"><input type="range" id="hi-${k}" min="0" max="${max}" aria-label="${t(k)} ${t("max")}"></div></div>`).join(""))
@@ -560,6 +568,7 @@ $("sb").innerHTML = `<div class="so"><h2>${t("sort")}</h2><select id="sort" aria
   + sec("more", "more", sub("pr") + opts(G.pr) + SELS.map(([k, , v]) => sub(k) + `<select id="s-${k}" aria-label="${t(k)}"><option value="">${t("all")}</option>${v.map(x => `<option>${esc(x)}</option>`).join("")}</select>`).join(""));
 $("kq").oninput = findKw;
 $("f1").textContent = t("f1")(new Date(CARDS_DATE + "T12:00").toLocaleDateString(lang === "en" ? "en-GB" : lang, { day: "numeric", month: "long", year: "numeric" }));
+$("vo").onchange = e => { prefOn = e.target.checked; if (prefOn) S.pr = ["Standard"]; savePref(); go(); };
 $("fms").onclick = e => { const b = e.target.closest("button"); if (b) { S.fav = S.fav === b.dataset.fm ? false : b.dataset.fm; go(); } };
 $("fav").onchange = e => { S.fav = e.target.checked; go(); };
 $("cite").onchange = e => { S.cite = e.target.checked; go(); };
@@ -594,6 +603,29 @@ const pc = matchMedia("(min-width:960px) and (min-height:600px)"); pc.addEventLi
 const pinBtn = () => !pc.matches ? "" : `<button id="pk" aria-pressed="${keep}" aria-label="${t(keep ? "unkeep" : "keep")}" title="${t(keep ? "unkeep" : "keep")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg></button>`;
 // Champion choisi pour chaque légende : lui seul reste en haut, les autres champions rejoignent la liste. Aucun choisi : tous en haut
 let CHO = {}; try { CHO = JSON.parse(localStorage.getItem("rp-champions")) || {}; } catch (e) {}
+// Version préférée de chaque carte : son illustration remplace la version normale partout dans la liste. Le logo et « Tout effacer » n'y touchent pas
+const VER = {}; for (const c of CARDS) if (c.z != null) (VER[title(c)] ||= []).push(c);
+let PREF = {}, prefOn = true; try { PREF = JSON.parse(localStorage.getItem("rp-versions")) || {}; prefOn = localStorage.getItem("rp-versions-off") !== "1"; } catch (e) {}
+for (const n in PREF) if (!(VER[n] || []).some(c => c.id === PREF[n])) delete PREF[n];
+const best = c => prefOn && c.pr === "Standard" && byId[PREF[title(c)]] || c;
+const verBtn = c => (VER[title(c)] || []).length < 2 ? "" : `<button class="vb" data-ver="${esc(title(c))}"${PREF[title(c)] ? " data-on" : ""} aria-label="${esc(t("vOpen")(title(c)))}" title="${esc(t("vOpen")(title(c)))}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6.500" width="11" height="14.500" rx="2"/><path d="M8 3h9.500a2 2 0 0 1 2 2v12.500"/></svg></button>`;
+let vn = null;
+function openVer(n) {
+  vn = n; const v = VER[n], norm1 = v.find(c => c.pr === "Standard"), now = PREF[n] || (norm1 || v[0]).id;
+  $("vt").textContent = n; $("vg").classList.toggle("l", !!v[0].l);
+  $("vg").innerHTML = [...v].sort((a, b) => (b.pr === "Standard") - (a.pr === "Standard")).map(c => `<button data-id="${esc(c.id)}" aria-pressed="${c.id === now}"><div class="im ${c.l ? "l" : ""}">${img(c, 360)}</div><span>${esc(lbl(c.pr))}<small>${esc(SETS[c.set] + " · " + c.code)}</small></span></button>`).join("");
+  for (const x of $("vg").querySelectorAll("[data-p]")) fill(x);
+  $("vd").showModal(); if (!$("card").open) push(); $("vd").scrollTop = 0; $("vg").querySelector("[aria-pressed=true]").focus({ preventScroll: true });
+}
+const savePref = () => { try { localStorage.setItem("rp-versions", JSON.stringify(PREF)); localStorage.setItem("rp-versions-off", prefOn ? "0" : "1"); } catch (e) {} };
+function setVer(id) {
+  const c = byId[id], n = vn, norm1 = VER[n].find(x => x.pr === "Standard"); if (norm1 && id === norm1.id) delete PREF[n]; else { PREF[n] = id; prefOn = true; }
+  savePref(); const sheet = $("card").open; close(); redraw();
+  if (sheet) { const all = seq(); let i = all.findIndex(x => x.id === id); if (i < 0) i = all.findIndex(x => title(x) === n); if (i >= 0) show(i); }
+  toast(t("vSet")(lbl(c.pr))); const b = [...$(sheet ? "card" : "zone").querySelectorAll(".vb")].find(x => x.dataset.ver === n && x.offsetWidth); if (b) b.focus({ preventScroll: true });
+}
+$("vg").onclick = e => { const b = e.target.closest("[data-id]"); if (b) setVer(b.dataset.id); };
+$("vx").onclick = () => close(); $("vd").onclick = e => { if (e.target === $("vd")) close(); }; $("vd").addEventListener("cancel", e => { e.preventDefault(); close(); });
 const choBtn = c => { const on = CHO[S.leg] === title(c), x = esc(t(on ? "chOff" : "chOn")(title(c))); return `<button class="cc" data-cc="${esc(title(c))}" aria-pressed="${on}" aria-label="${x}" title="${x}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg></button>`; };
 function choose(n) {
   if (CHO[S.leg] === n) delete CHO[S.leg]; else CHO[S.leg] = n;
@@ -616,7 +648,7 @@ addEventListener("scroll", stick, { passive: true });
 function redraw() { const n = shown, y = scrollY; draw(); while (shown < n && shown < res.length) more(); scrollTo(0, y); }
 let late = false, resort = false, away = false, tst = 0, rst = 0;
 const toast = x => { const e = $("ts"); ($("card").open ? $("card") : document.body).append(e); e.textContent = x; e.classList.add("vu"); clearTimeout(tst); tst = setTimeout(() => e.classList.remove("vu"), 1400); };
-const favTxt = () => { const n = favs().size, s = [...favs()].filter(x => rank(x) === 1).length; $("fvt").textContent = favTx("favonly") + " (" + n + ")"; $("fms").hidden = !LEG[S.leg]; [...$("fms").children].forEach((b, i) => { b.setAttribute("aria-pressed", S.fav === b.dataset.fm); b.innerHTML = t("fvIn")[i] + ` <small>${i ? s : n - s}</small>`; }); };
+const favTxt = () => { $("vo").checked = prefOn && S.pr.length === 1 && S.pr[0] === "Standard"; $("vot").textContent = t("vShow") + " (" + Object.keys(PREF).length + ")"; const n = favs().size, s = [...favs()].filter(x => rank(x) === 1).length; $("fvt").textContent = favTx("favonly") + " (" + n + ")"; $("fms").hidden = !LEG[S.leg]; [...$("fms").children].forEach((b, i) => { b.setAttribute("aria-pressed", S.fav === b.dataset.fm); b.innerHTML = t("fvIn")[i] + ` <small>${i ? s : n - s}</small>`; }); };
 addEventListener("scroll", () => { if (scrollY > 300) away = true; else if (away && scrollY < 60) { away = false; if (resort) redraw(); } }, { passive: true });
 function toggleFav(b) {
   const n = b.dataset.f, F = favs(), L = LEG[S.leg], r = rank(n);
@@ -635,7 +667,7 @@ function toggleFav(b) {
 }
 function more() {
   const part = res.slice(shown, shown + 60);
-  $("list").insertAdjacentHTML("beforeend", part.map((c, i) => `<div class="ti"><button data-i="${shown + i}"><div class="im">${img(c, 360)}${band(c)}</div><span>${esc(title(c))}</span></button>${stBtn(c)}</div>`).join(""));
+  $("list").insertAdjacentHTML("beforeend", part.map((c, i) => `<div class="ti"><button data-i="${shown + i}"><div class="im">${img(c, 360)}${band(c)}</div><span>${esc(title(c))}</span></button>${stBtn(c)}${verBtn(c)}</div>`).join(""));
   shown += part.length;
   for (const p of $("list").querySelectorAll("[data-p]")) near.observe(p);
 }
@@ -648,8 +680,9 @@ function draw() {
   const std = L ? CARDS.filter(c => c.pr === "Standard" && fits(c, L) && c.tags.includes(L.tag)) : [];
   const cha = std.filter(c => c.type === "Unit" && c.sup === "Champion").sort(byS), one = L && cha.find(c => title(c) === CHO[S.leg]);
   tops = L ? [L.c, ...cha.filter(c => !one || c === one), ...std.filter(c => c.sup === "Signature")] : [];
+  tops = tops.map(best); if (S.pr.length === 1 && S.pr[0] === "Standard") res = [...new Set(res.map(best))];
   const total = res.length; res = res.filter(c => !tops.includes(c));
-  const tile = (c, i) => `<div class="ti"><button data-s="${esc(c.id)}"><div class="im">${img(c)}${band(c)}</div><span>${i ? esc(title(c)) : ln}</span></button>${i ? stBtn(c) + (c.sup === "Champion" ? choBtn(c) : "") : pinBtn()}</div>`;
+  const tile = (c, i) => `<div class="ti"><button data-s="${esc(c.id)}"><div class="im">${img(c)}${band(c)}</div><span>${i ? esc(title(c)) : ln}</span></button>${i ? stBtn(c) + (c.sup === "Champion" ? choBtn(c) : "") : pinBtn()}${verBtn(c)}</div>`;
   const on = keep && pc.matches && tops.length > 0; $("pins").hidden = !on; $("pins").innerHTML = on ? `<div class="pg g">${tops.map(tile).join("")}</div>` : "";
   $("list").innerHTML = tops.map((c, i) => on ? `<div class="ti ph" aria-hidden="true"><div class="im"></div><span>${i ? esc(title(c)) : ln}</span></div>` : tile(c, i)).join("") + (total ? "" : `<p class="none" style="grid-column:1/-1">${t(S.fav && ![...favs()].some(inFav) ? (L ? "nofav_l" : "nofav") : "empty")}</p>`); more();
   for (const p of $("pins").querySelectorAll("[data-p]")) near.observe(p); stick();
@@ -939,9 +972,9 @@ function drawPin() {
   $("pn").hidden = !dock.matches; $("pn").textContent = t(pin ? "unpin" : "pin");
 }
 const setPin = v => { pin = v; try { localStorage.setItem("rp-epingle", v ? "1" : "0"); } catch (e) {} drawPin(); };
-const shut = () => { $("side").classList.toggle("open", docked()); document.body.style.overflow = ""; if ($("card").open) $("card").close(); if ($("lgd").open) $("lgd").close(); if ($("sc").open) $("sc").close(); };
+const shut = () => { $("side").classList.toggle("open", docked()); document.body.style.overflow = ""; if ($("card").open) $("card").close(); if ($("lgd").open) $("lgd").close(); if ($("vd").open) $("vd").close(); if ($("sc").open) $("sc").close(); };
 // Choix d'un joueur ouvert par-dessus le compteur : on ne ferme que lui
-const inner = () => { if ($("de").open) { $("de").close(); return true; } if (!$("sc").open) return false; if (!$("lgd").open) { if (!opt) return false; opt = sure = false; drawScore(); $("sc").querySelector(".rnd").focus({ preventScroll: true }); return true; } const i = who; $("lgd").close(); who = null; drawScore(); $("sc").querySelector(`[data-w="${i}"]`).focus({ preventScroll: true }); return true; };
+const inner = () => { if ($("vd").open && $("card").open) { $("vd").close(); return true; } if ($("de").open) { $("de").close(); return true; } if (!$("sc").open) return false; if (!$("lgd").open) { if (!opt) return false; opt = sure = false; drawScore(); $("sc").querySelector(".rnd").focus({ preventScroll: true }); return true; } const i = who; $("lgd").close(); who = null; drawScore(); $("sc").querySelector(`[data-w="${i}"]`).focus({ preventScroll: true }); return true; };
 const close = () => { if (inner()) return; if (back) { back = false; history.back(); } shut(); };
 addEventListener("popstate", () => { if (inner()) return push(); back = false; shut(); });
 $("fb").onclick = () => { $("side").classList.add("open"); if (!wide.matches) document.body.style.overflow = "hidden"; push(); };
@@ -972,17 +1005,17 @@ function show(i) {
   const st = pair([[t("e"), c.e], [t("p"), c.p], [t("m"), c.mb || c.m]]);
   const txt = plain(c.t).split(/<[^>]+>/).map(s => s.trim()).filter(Boolean).map(s => `<p>${chips(s.replace(/&(?!\w+;|#)/g, "&amp;"))}</p>`).join("");
   $("card").innerHTML = `<div class="cd g"><div class="cn"${nav}><button data-g="-1" ${i ? "" : "disabled"}>${ico("M15 5l-7 7 7 7")}${t("prev")}</button><button data-g="0" aria-label="${t("close")}" title="${t("close")}">${ico("M6 6l12 12M18 6L6 18")}<i>${t("close")}</i></button><button data-g="1" ${i < all.length - 1 ? "" : "disabled"}>${t("next")}${ico("M9 5l7 7-7 7")}</button></div>
-  <div class="im ${c.l ? "l" : ""}">${img(c, 744)}${band(c)}</div><div class="ht"><h2>${esc(title(c))}</h2>${stBtn(c)}</div>${c.ban ? `<p class="bl">${t(c.ban[1] ? "since2" : "since1")(day(c.ban[0]))}</p>` : ""}
+  <div class="im ${c.l ? "l" : ""}">${img(c, 744)}${band(c)}</div><div class="ht"><h2>${esc(title(c))}</h2>${verBtn(c)}${stBtn(c)}</div>${c.ban ? `<p class="bl">${t(c.ban[1] ? "since2" : "since1")(day(c.ban[0]))}</p>` : ""}
   <div class="pl"><span>${esc([c.sup, c.type].filter(Boolean).join(" "))}</span>${(ds.length ? ds : ["Colorless"]).map(d => `<span style="--c:${DOM[d]}">${LOGOS[d] ? `<img src="${LOGOS[d]}" alt="">` : ""}${d === "Colorless" ? t("nodom") : d}</span>`).join("")}</div>
   ${st ? `<dl class="sv">${st}</dl>` : ""}<dl class="nf">${pair([[t("set"), SETS[c.set] + " · " + c.code], [t("rar"), c.rar], [t("pr"), c.pr === "Standard" ? "" : c.pr], [t("tag"), c.tags.join(", ")], [t("art"), c.a]])}</dl>
   ${txt ? `<details${document.documentElement.classList.contains("gros") ? " open" : ""}><summary>${t("text")}</summary>${txt}</details>` : ""}</div>`;
   const w = $("card").querySelector("[data-p]"); if (w) fill(w);
   if (!$("card").open) { $("card").showModal(); push(); } $("card").scrollTop = 0;
 }
-$("zone").onclick = e => { if (e.target.closest("#pk")) return setKeep(!keep); const h = e.target.closest(".cc"); if (h) return choose(h.dataset.cc); const f = e.target.closest(".st"); if (f) return toggleFav(f); const s = e.target.closest("[data-s]"); if (s) return show(tops.indexOf(byId[s.dataset.s])); const b = e.target.closest("[data-i]"); if (b) show(tops.length + +b.dataset.i); };
+$("zone").onclick = e => { if (e.target.closest("#pk")) return setKeep(!keep); const v = e.target.closest(".vb"); if (v) return openVer(v.dataset.ver); const h = e.target.closest(".cc"); if (h) return choose(h.dataset.cc); const f = e.target.closest(".st"); if (f) return toggleFav(f); const s = e.target.closest("[data-s]"); if (s) return show(tops.indexOf(byId[s.dataset.s])); const b = e.target.closest("[data-i]"); if (b) show(tops.length + +b.dataset.i); };
 $("card").addEventListener("close", () => { if (late) { late = false; redraw(); } });
-$("card").onclick = e => { const f = e.target.closest(".st"); if (f) return toggleFav(f); const b = e.target.closest("[data-g]"); if (b) +b.dataset.g ? show(cur + +b.dataset.g) : close(); };
-addEventListener("keydown", e => { if (!$("card").open) return; const n = cur + ({ ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0); if (n !== cur && seq()[n]) show(n); });
+$("card").onclick = e => { const v = e.target.closest(".vb"); if (v) return openVer(v.dataset.ver); const f = e.target.closest(".st"); if (f) return toggleFav(f); const b = e.target.closest("[data-g]"); if (b) +b.dataset.g ? show(cur + +b.dataset.g) : close(); };
+addEventListener("keydown", e => { if (!$("card").open || $("vd").open) return; const n = cur + ({ ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0); if (n !== cur && seq()[n]) show(n); });
 
 new IntersectionObserver(e => { if (e[0].isIntersecting && shown < res.length) more(); }, { rootMargin: "1200px" }).observe($("end"));
 // Jour / nuit : suit l'appareil tant qu'on n'a pas choisi
