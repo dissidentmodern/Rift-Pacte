@@ -67,7 +67,7 @@ h1{font-size:20px;margin:0}
 .wrap{display:block}
 #list{display:grid;grid-template-columns:repeat(var(--nz,var(--n,2)),minmax(0,1fr));gap:10px;padding-top:12px;padding-bottom:24px}
 #list [data-i],[data-s]{padding:0;text-align:left;display:block;width:100%;align-self:start}
-.ti{position:relative;align-self:start}.ti span{min-height:38px;padding-right:38px!important}
+.ti{position:relative;align-self:start}
 /* Étoile des favoris */
 .st svg{width:22px;height:22px;fill:none;stroke:var(--soft);stroke-width:1.8;stroke-linejoin:round;display:block}
 .st[aria-pressed=true] svg{fill:#e2b33c;stroke:light-dark(#a87a1f,#e2b33c)}
@@ -75,7 +75,9 @@ h1{font-size:20px;margin:0}
 .st text{font:900 9.5px/1 system-ui,sans-serif;text-anchor:middle;fill:#1b1404;stroke:none}.st[data-r] svg{width:27px;height:27px}
 .st[data-r="1"] svg,.st[data-r="1"]:hover svg{fill:#5ea2ef;stroke:light-dark(#1f5fa8,#5ea2ef)}.st[data-r="1"] text{fill:#06152b}
 #ts{position:fixed;z-index:50;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100vw - 32px);padding:11px 18px;border-radius:24px;background:#16181df2;color:#fff;font-weight:600;text-align:center;box-shadow:0 0 0 1px #ffffff33,0 8px 28px #0009;pointer-events:none;opacity:0;transition:opacity .15s}#ts.vu{opacity:1}
-.ti .st{position:absolute;right:-3px;bottom:0;width:40px;height:40px;min-height:0;display:grid;place-items:center;padding:0}
+/* Étoile et punaise posées sur la carte, en bas à droite ; la zone à toucher dépasse un peu du rond */
+.ti .st,#pk{position:absolute;right:4px;bottom:4px;width:clamp(28px,20%,48px);height:auto;aspect-ratio:1;min-height:0;display:grid;place-items:center;padding:0;border-radius:50%;background:#101216e0;box-shadow:0 0 0 1px #ffffff40,0 2px 8px #0009}.ti .st::after,#pk::after{content:"";position:absolute;inset:-6px}
+.ti .st:not([aria-pressed=true]) svg{stroke:#fff}.ti .st svg,#pk svg{width:60%;height:60%}.ti .st[data-r] svg{width:80%;height:80%}
 .st:hover svg{stroke:light-dark(#a87a1f,#e2b33c)}
 .cd .ht{display:flex;align-items:center;gap:12px;margin:16px 0 12px}.cd .ht h2{flex:1;min-width:0;margin:0;overflow-wrap:break-word}
 .cd .st{flex:none;width:48px;height:48px;display:grid;place-items:center;padding:0;border-radius:12px;background:light-dark(#fff,#2d313a);box-shadow:inset 0 0 0 1px light-dark(#17191d30,#ffffff30),inset 0 -3px 0 #0000001f,0 2px 6px #00000033}.cd .st:active{transform:translateY(2px)}
@@ -94,7 +96,8 @@ h1{font-size:20px;margin:0}
 .im{display:grid;place-items:center;aspect-ratio:744/1039;border-radius:5% / 3.6%;background:var(--panel);overflow:hidden}
 .im img{width:100%;height:100%;object-fit:contain;display:block}
 .im p{margin:0;padding:8px;font-size:13px;text-align:center;color:var(--soft)}
-#zone .ti span{display:block;font-size:13px;line-height:1.25;padding:5px 2px 0}
+/* Le nom se lit sur la carte : il reste seulement pour les lecteurs d'écran */
+#zone .ti span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .fil{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 /* Bandoulière des cartes bannies, en travers de l'illustration */
 .im{position:relative}.rb{position:absolute;inset:0;overflow:hidden;container-type:size;pointer-events:none}
@@ -216,16 +219,14 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 #pins.up .pg{display:flex;align-items:flex-start;width:max-content;max-width:100%;padding-top:8px;padding-bottom:8px;padding-right:5px;background:var(--bg);border-bottom-right-radius:16px;box-shadow:0 8px 22px #0007;pointer-events:auto}
 .amb #pins.up .pg{background:var(--g1)}#pins.up .ti{width:var(--pw)}#pins.up .ti span,#pins.up .ti .st{display:none}
 .ph{visibility:hidden}
-#pk{position:absolute;right:-3px;bottom:0;width:40px;height:40px;min-height:0;display:grid;place-items:center;padding:0}
-#pk svg{width:21px;height:21px;fill:none;stroke:var(--soft);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}#pk[aria-pressed=true] svg{fill:currentColor;stroke:currentColor}
-#pins.up #pk{right:4px;top:4px;bottom:auto;border-radius:50%;background:var(--bg);box-shadow:0 2px 8px #0008;width:36px;height:36px}
+#pk svg{fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}#pk[aria-pressed=true] svg{fill:#fff}
+#pins.up #pk{right:4px;top:4px;bottom:auto}
 /* Trop grandes pour l'écran : une ligne avec leurs noms */
 #pins.up.txt .pg{width:100%;border-radius:0;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-right:16px;box-shadow:0 6px 16px #0006}
 #pins.up.txt .ti{display:contents}#pins.up.txt .im{display:none}#pins.up.txt [data-s]{flex:none;width:auto;min-height:42px;padding:0 14px;border-radius:21px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
-#pins.up.txt .ti span{display:block;min-height:0;padding:0!important;font-size:15px;font-weight:600;white-space:nowrap}
+#pins.up.txt .ti span{display:block;position:static;width:auto;height:auto;overflow:visible;clip-path:none;min-height:0;padding:0!important;font-size:15px;font-weight:600;white-space:nowrap}
 #pins.up.txt #pk{order:9;position:sticky;right:0;top:auto;margin-left:auto;flex:none;width:42px;height:42px}
 @media(min-width:960px){.pg{padding-top:18px}}
-.gros #zone .ti span{font-size:17px}
 .gros .cd{max-width:720px;font-size:19px}.gros .cd .im{max-height:none}.gros .cd h2{font-size:28px}
 /* Téléphone et tablette : même espace de 10 px entre toutes les rangées et tous les menus */
 @media(max-width:959px){.top{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:0}.doms,.lw{margin-top:10px}.bar{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px}#list{padding-top:10px}.row,.lw{gap:10px}}
@@ -530,8 +531,8 @@ const byId = Object.fromEntries(CARDS.map(c => [c.id, c])), packs = {}, urls = {
 const pack = z => packs[z] ||= fetch(`i/${String(z).padStart(2, "0")}.json`).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(o => {
   for (const k in o) urls[k] = URL.createObjectURL(new Blob([Uint8Array.from(atob(o[k]), x => x.charCodeAt(0))], { type: "image/webp" }));
 }).catch(e => { delete packs[z]; throw e; });
-const img = c => c.z == null ? `<p>${t("noimg")}</p>` : urls[c.id] ? `<img src="${urls[c.id]}" alt="${esc(title(c))}">` : `<p data-p="${esc(c.id)}">${t("load")}</p>`;
-const fill = p => { const c = byId[p.dataset.p]; pack(c.z).then(() => { if (p.isConnected) p.outerHTML = img(c); }, () => { p.textContent = t("fail"); }); };
+const img = c => c.z == null ? `<p><b>${esc(title(c))}</b><br>${t("noimg")}</p>` : urls[c.id] ? `<img src="${urls[c.id]}" alt="${esc(title(c))}">` : `<p data-p="${esc(c.id)}"><b>${esc(title(c))}</b><br>${t("load")}</p>`;
+const fill = p => { const c = byId[p.dataset.p]; pack(c.z).then(() => { if (p.isConnected) p.outerHTML = img(c); }, () => { p.innerHTML = `<b>${esc(title(c))}</b><br>${t("fail")}`; }); };
 const near = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { near.unobserve(e.target); fill(e.target); } }, { rootMargin: "500px" });
 addEventListener("claude:export", e => e.detail.setRows("#list", [...tops, ...res].map(c => ({ Carte: title(c), Code: c.code, Type: c.type, Domaines: c.d.join(" + "), Coût: c.e ?? "" }))));
 
