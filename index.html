@@ -232,9 +232,13 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 @media(max-width:959px){.top{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:0}.doms,.lw{margin-top:10px}.bar{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px}#list{padding-top:10px}.row,.lw{gap:10px}}
 /* Compteur de points */
 #sc{border:0;padding:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;background:#0c0d10;color:#fff}
-#sc[open]{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
-/* Les tuiles se touchent : seuls les coins extérieurs sont arrondis, un filet clair les sépare */
-.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:hidden;border-radius:18px 18px 0 0}#sf{border-radius:0 0 18px 18px;border-top:1px solid #ffffff40}.sg .jo,.sg .hf{border-radius:0}.sg .jo+.jo{border-left:1px solid #ffffff40}#st.tour .jo+.jo{border-left:0;border-right:1px solid #ffffff40}.sg .hf{width:50%}.sg .hf+.hf{left:50%;border-left:1px solid #ffffff40}
+#sc[open]{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:2px;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
+/* Tuiles jointes : coins extérieurs arrondis, fin séparateur bronze, encoche autour des deux boutons pour qu'aucune image ne passe dessous */
+#sc{--br:#8f6130,#d9a765 50%,#8f6130}
+.sg{--e:#0000 26.500px,#000 27px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:hidden;border-radius:18px 18px 0 0;-webkit-mask:radial-gradient(circle at 18px var(--ey),var(--e)),radial-gradient(circle at calc(100% - 18px) var(--ey),var(--e));-webkit-mask-composite:source-in;mask:radial-gradient(circle at 18px var(--ey),var(--e)),radial-gradient(circle at calc(100% - 18px) var(--ey),var(--e));mask-composite:intersect}
+#st{--ey:calc(100% + 1px)}#sf{--ey:-1px;border-radius:0 0 18px 18px}.sg .jo,.sg .hf{border-radius:0}
+.sg .jo+.jo,.sg .hf+.hf{border:solid #0000;border-width:0 0 0 2px;border-image:linear-gradient(var(--br)) 1}#st.tour .jo+.jo{border-width:0 2px 0 0}.sg .hf{width:50%}.sg .hf+.hf{left:50%}
+.sm::before{content:"";position:absolute;left:48px;right:48px;top:calc(var(--mil) - 1px);height:2px;background:linear-gradient(90deg,var(--br))}
 #st.tour .jo{transform:rotate(180deg)}
 .jo{position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%,color-mix(in srgb,var(--a) 42%,#1a1d24),#1a1d24 75%);display:grid;grid-template-columns:1fr 1fr;container-type:size;user-select:none;-webkit-user-select:none}
 .jo.leg{background:linear-gradient(100deg,color-mix(in srgb,var(--a) 60%,#0c0d10),color-mix(in srgb,var(--b) 60%,#0c0d10))}
@@ -296,7 +300,7 @@ position:relative;isolation:isolate;background:linear-gradient(170deg,#ffd9bd,#f
 /* Deux boutons ronds aux bords, entre les tuiles : réglages à gauche, information à droite */
 .sm{position:absolute;inset:0;z-index:3;pointer-events:none;--mil:calc(50% + (max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom))) / 2)}.sm button,.pan{pointer-events:auto}
 .sm button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;padding:0 12px;border-radius:10px;background:#24272e;font-size:15px;font-weight:600}.sm svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.sm .rnd{position:absolute;left:4px;top:var(--mil);transform:translateY(-50%);width:44px;height:44px;padding:0;border-radius:50%;background:#0c0d10e0;color:#e6e8ec;box-shadow:0 0 0 1px #ffffff40,0 2px 10px #0008}.sm .rnd+.rnd{left:auto;right:4px}.rnd svg{width:22px;height:22px;stroke-width:2}.sm .rnd[aria-expanded=true]{background:#f1f2f4;color:#17191d}
+.sm .rnd{position:absolute;left:4px;top:var(--mil);transform:translateY(-50%);width:44px;height:44px;padding:0;border-radius:50%;background:#16181d;color:#f3dc9a;box-shadow:0 0 0 1.500px #b57d3f}.sm .rnd+.rnd{left:auto;right:4px}.rnd svg{width:22px;height:22px;stroke-width:2}.sm .rnd[aria-expanded=true]{background:#f1f2f4;color:#17191d}
 /* Les fenêtres se déroulent depuis leur bouton vers le milieu, à cheval sur la ligne entre les tuiles */
 .pan{position:absolute;left:54px;top:var(--mil);transform:translateY(-50%);width:min(300px,calc(100% - 62px));max-height:calc(100% - 16px);overflow:auto;display:grid;gap:6px;padding:10px;border-radius:18px;background:#16181df5;box-shadow:0 0 0 1px #ffffff2e,0 10px 40px #000c}.pan button{white-space:nowrap}
 .pan.der{animation:der .28s ease-out}@keyframes der{from{clip-path:inset(0 100% 0 0 round 18px)}to{clip-path:inset(0 round 18px)}}.pan.inf.der{animation-name:deri}@keyframes deri{from{clip-path:inset(0 0 0 100% round 18px)}to{clip-path:inset(0 round 18px)}}@media(prefers-reduced-motion:reduce){.pan.der{animation:none}}
