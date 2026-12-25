@@ -324,7 +324,7 @@ position:relative;isolation:isolate;background:linear-gradient(170deg,#ffd9bd,#f
 @media(min-width:1240px){.pan:not(.inf){width:max-content;grid-template-columns:none;grid-auto-flow:column}.pan button{min-width:78px}.pan .ob{grid-column:auto;grid-template-columns:52px 76px 52px}.pan .ob button{min-width:0}.pan>[data-m],.pan .ac,.pan .ac:last-child{grid-column:auto}.pan .ac{min-width:112px}.pan.inf{width:auto}}
 [data-f=pile] .ch,[data-f=mini] .ch{top:28px}.eqp[data-f=plat] .nm{left:46px}.eqp[data-f=plat] .d2{left:auto;right:46px}
 /* data-h : côté de la tuile qui touche le bouton central (1 en haut, 0 en bas) ; plaque et noms s'en écartent */
-[data-h="1"] .eq{top:36px}.eqp[data-f=plat][data-h="1"] .eq{top:28px}.eqp[data-f=plat] .eq{min-height:0}[data-f=mini][data-h="0"] .nm,[data-f=pile][data-seul][data-h="0"] .nm{bottom:36px}[data-f=plat][data-seul][data-h="1"]:not(.eqp) .nm{left:46px;transform:none;max-width:40%}
+[data-h="1"] .eq{top:36px}[data-h="0"] .eq{top:auto;bottom:36px}.eqp[data-f=plat][data-h="0"] .eq{bottom:28px}[data-f=plat][data-h="0"] .nm{top:auto;bottom:11px}[data-f=duo][data-h="0"] .nm{bottom:auto;top:14px}[data-f=duo][data-h="0"] .ch{bottom:auto;top:62px}.eqp[data-f=plat][data-h="1"] .eq{top:28px}.eqp[data-f=plat] .eq{min-height:0}[data-f=mini][data-h="0"] .nm,[data-f=pile][data-seul][data-h="0"] .nm{bottom:36px}[data-f=plat][data-seul]:not(.eqp) .nm{left:46px;transform:none;max-width:40%}
 /* Tirage au sort du premier joueur */
 #de{border:0;padding:16px;width:min(360px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 16px);border-radius:24px;background:#16181d;color:#fff;box-shadow:0 0 0 1px #ffffff2e,0 20px 70px #000}#de::backdrop{background:#000b}
 #de h2{margin:0 0 12px;text-align:center;font-size:19px}#dt{position:relative;height:min(380px,calc(100dvh - 160px));border-radius:18px}
@@ -819,7 +819,9 @@ function track(j, i, v) {
     el.dataset.k = key; j.dataset.f = f;
     const flat = f === "plat";
     // Place réservée au nom d'équipe (haut) et au pseudo (bas)
-    const E = flat ? 12 : T ? 24 : 22, a0 = flat ? 40 : (hi ? E : 0) + ( T ? (f === "duo" ? 60 : Math.min(32, Math.max(17, Math.min(W, H) * .07)) * 1.87 + 20) : 13), a1 = flat ? 40 : (hi ? 0 : E) + (low ? 60 : 13);
+    // Tuiles du haut non retournées : en miroir de celles du bas, 0 vers l'extérieur, victoire et nom d'équipe côté centre
+    const E = flat ? 12 : T ? 24 : 22, pq = T ? (f === "duo" ? 60 : Math.min(32, Math.max(17, Math.min(W, H) * .07)) * 1.87 + 20) : 13, bas = T ? 13 : low ? 60 : 13;
+    const a0 = flat ? 40 : hi ? E + pq : 13, a1 = flat ? 40 : hi ? bas : E + (T ? pq : bas);
     const A = (flat ? W : H) - a0 - a1, B = flat ? H - 70 - E : f === "mini" ? W - 16 : W * .42;
     const d = Math.min(flat ? 44 : f === "mini" ? Math.min(38, W * .225) : 68, A / (1.3 + (m - 1) * .6), B / (flat ? 2 : 2.24)), st = Math.min((A - d * 1.3) / (m - 1), d * (flat ? 1.1 : .8)), off = T && f === "large" ? d / 2 + 18 : Math.min(d * .62, (B - d) / 2), tw = d + 2 * off;
     const art = Math.min(Math.max(W, H * .868), H * 1.35);
@@ -828,7 +830,7 @@ function track(j, i, v) {
     if (!T && dir < 0) j.dataset.g = 1; else delete j.dataset.g;
     const sg = px && sigOf(i);
     if (sg) { j.dataset.sig = 1; if (!j.querySelector(".sig")) { { const kl = `sig${sg.type === "Unit" ? " un" : sg.n === "Icathian Rain" ? " loin" : ""}`; j.querySelector(".tn").insertAdjacentHTML("beforebegin", `<div class="fo fd ${kl}" data-f="${esc(sg.id)}"></div>`); j.querySelector(".fo:not(.fd)").insertAdjacentHTML("afterend", `<div class="fo ${kl}" data-f="${esc(sg.id)}"></div>`); } paint(j); } } else delete j.dataset.sig;
-    const p0 = a1 + (A - st * (m - 1)) / 2, pos = k => flat ? [a0 + (A - st * (m - 1)) / 2 + k * st, H - 11 - (hi ? 0 : E) - B / 2 + (k % 2 ? -off : off)] : [cx + (k % 2 ? off : -off), H - p0 - k * st];
+    const p0 = a1 + (A - st * (m - 1)) / 2, pos = k => flat ? [a0 + (A - st * (m - 1)) / 2 + k * st, hi ? H - 11 - B / 2 + (k % 2 ? -off : off) : 11 + B / 2 + (k % 2 ? off : -off)] : [cx + (k % 2 ? off : -off), H - p0 - (hi ? k : m - 1 - k) * st];
     j.style.setProperty("--tw", tw + "px");
     // Largeur libre pour le pseudo, jusqu'au parcours
     const free = c1 - tw / 2, nx = T || flat || low ? W / 2 : f === "pile" || (px && W < 800) ? free / 2 : W / 2 + px, x1 = dir > 0 ? nx : W - nx;
