@@ -77,8 +77,8 @@ h1{font-size:20px;margin:0}
 .st[data-r="1"] svg,.st[data-r="1"]:hover svg{fill:#5ea2ef;stroke:light-dark(#1f5fa8,#5ea2ef)}.st[data-r="1"] text{fill:#06152b}
 #ts{position:fixed;z-index:50;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100vw - 32px);padding:11px 18px;border-radius:24px;background:#16181df2;color:#fff;font-weight:600;text-align:center;box-shadow:0 0 0 1px #ffffff33,0 8px 28px #0009;pointer-events:none;opacity:0;transition:opacity .15s}#ts.vu{opacity:1}
 /* Étoile et punaise posées sur la carte, en bas à droite ; la zone à toucher dépasse un peu du rond */
-.ti .st,#pk{position:absolute;right:4px;bottom:4px;width:clamp(28px,20%,48px);height:auto;aspect-ratio:1;min-height:0;display:grid;place-items:center;padding:0;border-radius:50%;background:#101216e0;box-shadow:0 0 0 1px #ffffff40,0 2px 8px #0009}.ti .st::after,#pk::after{content:"";position:absolute;inset:-6px}
-.ti .st:not([aria-pressed=true]) svg{stroke:#fff}.ti .st svg,#pk svg{width:60%;height:60%}.ti .st[data-r] svg{width:80%;height:80%}
+.ti .st,#pk,.cc{position:absolute;right:4px;bottom:4px;width:clamp(28px,20%,48px);height:auto;aspect-ratio:1;min-height:0;display:grid;place-items:center;padding:0;border-radius:50%;background:#101216e0;box-shadow:0 0 0 1px #ffffff40,0 2px 8px #0009}.ti .st::after,#pk::after,.cc::after{content:"";position:absolute;inset:-6px}
+.ti .st:not([aria-pressed=true]) svg{stroke:#fff}.ti .st svg,#pk svg,.cc svg{width:60%;height:60%}.ti .st[data-r] svg{width:80%;height:80%}
 .st:hover svg{stroke:light-dark(#a87a1f,#e2b33c)}
 .cd .ht{display:flex;align-items:center;gap:12px;margin:16px 0 12px}.cd .ht h2{flex:1;min-width:0;margin:0;overflow-wrap:break-word}
 .cd .st{flex:none;width:48px;height:48px;display:grid;place-items:center;padding:0;border-radius:12px;background:light-dark(#fff,#2d313a);box-shadow:inset 0 0 0 1px light-dark(#17191d30,#ffffff30),inset 0 -3px 0 #0000001f,0 2px 6px #00000033}.cd .st:active{transform:translateY(2px)}
@@ -97,6 +97,8 @@ h1{font-size:20px;margin:0}
 .im{display:grid;place-items:center;aspect-ratio:744/1039;border-radius:5% / 3.6%;background:var(--panel);overflow:hidden}
 .im img{width:100%;height:100%;object-fit:contain;display:block}
 .im p{margin:0;padding:8px;font-size:13px;text-align:center;color:var(--soft)}
+/* Champion choisi : épingle en bas à gauche */
+.cc{right:auto;left:4px;color:#fff}.cc svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}.cc[aria-pressed=true]{background:#f3dc9a;color:#17191d}.cc[aria-pressed=true] svg{fill:currentColor}
 /* Le nom se lit sur la carte : il reste seulement pour les lecteurs d'écran */
 #zone .ti span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .dfl{display:flex;gap:8px;padding-top:8px;border-top:1px solid var(--line)}.dfl button{padding:0 12px;border-radius:10px;font-size:14px;font-weight:600;line-height:1.2;box-shadow:inset 0 0 0 1px var(--line)}#df1{flex:1}#df1:disabled{opacity:1;box-shadow:none;color:var(--soft)}.dfl+.sf{border-top:0!important}
@@ -219,7 +221,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 #zone{position:relative}#pins{position:relative;height:0;z-index:4}#pins.up{position:sticky;top:var(--bh,100px)}
 .pg{display:grid;grid-template-columns:repeat(var(--nz,2),minmax(0,1fr));gap:10px;padding-top:12px;pointer-events:none}.pg>*{pointer-events:auto}
 #pins.up .pg{display:flex;align-items:flex-start;width:max-content;max-width:100%;padding-top:8px;padding-bottom:8px;padding-right:5px;background:var(--bg);border-bottom-right-radius:16px;box-shadow:0 8px 22px #0007;pointer-events:auto}
-.amb #pins.up .pg{background:var(--g1)}#pins.up .ti{width:var(--pw)}#pins.up .ti span,#pins.up .ti .st{display:none}
+.amb #pins.up .pg{background:var(--g1)}#pins.up .ti{width:var(--pw)}#pins.up .ti span,#pins.up .ti .st,#pins.up .cc{display:none}
 .ph{visibility:hidden}
 #pk svg{fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}#pk[aria-pressed=true] svg{fill:#fff}
 #pins.up #pk{right:4px;top:4px;bottom:auto}
@@ -391,7 +393,7 @@ const LANGS = {
 };
 const TX = {
   en: {
-    lang: "Language", dark: "Switch to dark mode", light: "Switch to light mode", soon: "", filters: "Filters", close: "Close", clear: "Clear all", dfs: ["Save as my default filters", "Replace my default filters", "✓ These are your default filters", "Delete", "Default filters saved"], bi: "+ Dual",
+    lang: "Language", dark: "Switch to dark mode", light: "Switch to light mode", soon: "", filters: "Filters", close: "Close", clear: "Clear all", chOn: x => `Pick ${x} as your Champion`, chOff: x => `Unpin ${x} and show every Champion`, chSet: x => `Your Champion: ${x}`, chAll: "Every Champion shown", dfs: ["Save as my default filters", "Replace my default filters", "✓ These are your default filters", "Delete", "Default filters saved"], bi: "+ Dual",
     ph: "Name, text, tag or code", search: "Search for a card", none: "None", less: "Colorless", legend: "Legend", pick: "Or pick a Legend",
     sort: "Sort by", s_e: "Energy, then name", s_n: "Name", s_m: "Might, then name", s_x: "Set and number",
     type: "Type", kw: "Keywords", sup: "Supertype", set: "Set", rar: "Rarity", pr: "Printing", tag: "Tag", art: "Artist", e: "Energy", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
@@ -402,7 +404,7 @@ const TX = {
     f2: "Rift Pacte is a free, unofficial fan-made card library for Riftbound.", legal: "Terms and privacy", href: "legal.html#en",
   },
   fr: {
-    lang: "Langue", dark: "Passer en mode nuit", light: "Passer en mode jour", soon: "cartes en anglais pour l'instant", filters: "Filtres", close: "Fermer", clear: "Tout effacer", dfs: ["Enregistrer comme filtres par défaut", "Remplacer mes filtres par défaut", "✓ Ce sont tes filtres par défaut", "Supprimer", "Filtres par défaut enregistrés"], bi: "+ Bicolores",
+    lang: "Langue", dark: "Passer en mode nuit", light: "Passer en mode jour", soon: "cartes en anglais pour l'instant", filters: "Filtres", close: "Fermer", clear: "Tout effacer", chOn: x => `Choisir ${x} comme champion`, chOff: x => `Désépingler ${x} et remettre tous les champions`, chSet: x => `Ton champion : ${x}`, chAll: "Tous les champions affichés", dfs: ["Enregistrer comme filtres par défaut", "Remplacer mes filtres par défaut", "✓ Ce sont tes filtres par défaut", "Supprimer", "Filtres par défaut enregistrés"], bi: "+ Bicolores",
     ph: "Nom, texte, tag ou code", search: "Rechercher une carte", none: "Aucune", less: "Incolore", legend: "Légende", pick: "Ou choisis une légende",
     sort: "Trier par", s_e: "Coût, puis nom", s_n: "Nom", s_m: "Might, puis nom", s_x: "Extension et numéro",
     type: "Type", kw: "Mots-clés", sup: "Supertype", set: "Extension", rar: "Rareté", pr: "Version", tag: "Tag", art: "Artiste", e: "Coût", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
@@ -590,6 +592,14 @@ let tops = [], keep = true; try { keep = localStorage.getItem("rp-collees") !== 
 // Seulement si l'écran est assez grand (PC, grande tablette couchée) ; ailleurs elles défilent avec le reste
 const pc = matchMedia("(min-width:960px) and (min-height:600px)"); pc.addEventListener("change", () => redraw());
 const pinBtn = () => !pc.matches ? "" : `<button id="pk" aria-pressed="${keep}" aria-label="${t(keep ? "unkeep" : "keep")}" title="${t(keep ? "unkeep" : "keep")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg></button>`;
+// Champion choisi pour chaque légende : lui seul reste en haut, les autres champions rejoignent la liste. Aucun choisi : tous en haut
+let CHO = {}; try { CHO = JSON.parse(localStorage.getItem("rp-champions")) || {}; } catch (e) {}
+const choBtn = c => { const on = CHO[S.leg] === title(c), x = esc(t(on ? "chOff" : "chOn")(title(c))); return `<button class="cc" data-cc="${esc(title(c))}" aria-pressed="${on}" aria-label="${x}" title="${x}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg></button>`; };
+function choose(n) {
+  if (CHO[S.leg] === n) delete CHO[S.leg]; else CHO[S.leg] = n;
+  try { localStorage.setItem("rp-champions", JSON.stringify(CHO)); } catch (e) {}
+  redraw(); toast(CHO[S.leg] ? t("chSet")(n) : t("chAll")); const b = [...$("zone").querySelectorAll(".cc")].find(x => x.dataset.cc === n && x.offsetWidth); if (b) b.focus({ preventScroll: true });
+}
 const setKeep = v => { keep = v; try { localStorage.setItem("rp-collees", v ? "1" : "0"); } catch (e) {} redraw(); $("pk").focus({ preventScroll: true }); };
 function stick() {
   const zone = $("zone"), bar = document.querySelector(".bar").offsetHeight, first = $("list").querySelector(".ti"), ph = $("list").querySelectorAll(".ph");
@@ -636,9 +646,10 @@ function draw() {
   const L = LEG[S.leg], ln = L && esc(L.tag + ", " + S.leg);
   // Légende, champions à son nom (dans ses couleurs) et Signature(s) d'abord : ils restent là quels que soient les filtres
   const std = L ? CARDS.filter(c => c.pr === "Standard" && fits(c, L) && c.tags.includes(L.tag)) : [];
-  tops = L ? [L.c, ...std.filter(c => c.type === "Unit" && c.sup === "Champion").sort(byS), ...std.filter(c => c.sup === "Signature")] : [];
+  const cha = std.filter(c => c.type === "Unit" && c.sup === "Champion").sort(byS), one = L && cha.find(c => title(c) === CHO[S.leg]);
+  tops = L ? [L.c, ...cha.filter(c => !one || c === one), ...std.filter(c => c.sup === "Signature")] : [];
   const total = res.length; res = res.filter(c => !tops.includes(c));
-  const tile = (c, i) => `<div class="ti"><button data-s="${esc(c.id)}"><div class="im">${img(c)}${band(c)}</div><span>${i ? esc(title(c)) : ln}</span></button>${i ? stBtn(c) : pinBtn()}</div>`;
+  const tile = (c, i) => `<div class="ti"><button data-s="${esc(c.id)}"><div class="im">${img(c)}${band(c)}</div><span>${i ? esc(title(c)) : ln}</span></button>${i ? stBtn(c) + (c.sup === "Champion" ? choBtn(c) : "") : pinBtn()}</div>`;
   const on = keep && pc.matches && tops.length > 0; $("pins").hidden = !on; $("pins").innerHTML = on ? `<div class="pg g">${tops.map(tile).join("")}</div>` : "";
   $("list").innerHTML = tops.map((c, i) => on ? `<div class="ti ph" aria-hidden="true"><div class="im"></div><span>${i ? esc(title(c)) : ln}</span></div>` : tile(c, i)).join("") + (total ? "" : `<p class="none" style="grid-column:1/-1">${t(S.fav && ![...favs()].some(inFav) ? (L ? "nofav_l" : "nofav") : "empty")}</p>`); more();
   for (const p of $("pins").querySelectorAll("[data-p]")) near.observe(p); stick();
@@ -968,7 +979,7 @@ function show(i) {
   const w = $("card").querySelector("[data-p]"); if (w) fill(w);
   if (!$("card").open) { $("card").showModal(); push(); } $("card").scrollTop = 0;
 }
-$("zone").onclick = e => { if (e.target.closest("#pk")) return setKeep(!keep); const f = e.target.closest(".st"); if (f) return toggleFav(f); const s = e.target.closest("[data-s]"); if (s) return show(tops.indexOf(byId[s.dataset.s])); const b = e.target.closest("[data-i]"); if (b) show(tops.length + +b.dataset.i); };
+$("zone").onclick = e => { if (e.target.closest("#pk")) return setKeep(!keep); const h = e.target.closest(".cc"); if (h) return choose(h.dataset.cc); const f = e.target.closest(".st"); if (f) return toggleFav(f); const s = e.target.closest("[data-s]"); if (s) return show(tops.indexOf(byId[s.dataset.s])); const b = e.target.closest("[data-i]"); if (b) show(tops.length + +b.dataset.i); };
 $("card").addEventListener("close", () => { if (late) { late = false; redraw(); } });
 $("card").onclick = e => { const f = e.target.closest(".st"); if (f) return toggleFav(f); const b = e.target.closest("[data-g]"); if (b) +b.dataset.g ? show(cur + +b.dataset.g) : close(); };
 addEventListener("keydown", e => { if (!$("card").open) return; const n = cur + ({ ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0); if (n !== cur && seq()[n]) show(n); });
