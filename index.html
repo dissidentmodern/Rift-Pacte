@@ -243,6 +243,8 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 /* Grande tuile à un joueur : la carte Signature occupe l'autre côté, recadrée sur son dessin */
 .fo.sig{display:none;--w:135cqh;transform:translateX(calc(-50% - var(--px,0px)))}[data-sig] .fo.sig{display:block}
 .fo.sig img{left:-21.1%;width:140.8%;margin-top:-20%}.fo.sig.un img{margin-top:-26%}
+/* Sujet placé bas (Icathian Rain) : vue élargie, symboles des coins fondus */
+.fo.sig.loin{-webkit-mask:radial-gradient(circle at 88% 1%,#0000 11%,#000 22%),radial-gradient(circle at 0 1%,#0000 14%,#000 26%),radial-gradient(45% 22% at 5% 100%,#0000 84%,#000 112%),linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000);-webkit-mask-composite:source-in;mask:radial-gradient(circle at 88% 1%,#0000 11%,#000 22%),radial-gradient(circle at 0 1%,#0000 14%,#000 26%),radial-gradient(45% 22% at 5% 100%,#0000 84%,#000 112%),linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000);mask-composite:intersect}.fo.sig.loin img{left:-13.2%;width:115%;margin-top:-12.8%;filter:brightness(1.45)}
 .jo.leg::after,.hf.leg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#000a 0,#0000 45%,#0000 75%,#0004)}
 .jo.fin{box-shadow:0 0 0 4px #f3dc9a,0 0 26px #f3dc9a80}.jo button:focus-visible{outline-offset:3px;outline-color:#fff}
 .jo{--or:linear-gradient(180deg,#f9e9b8,#dcb557 45%,#8f6722)}
@@ -770,7 +772,7 @@ function track(j, i, v) {
     const c1 = T || flat || (f === "large" && solo) ? W / 2 : f === "pile" && solo ? W * .62 : edge, cx = dir > 0 ? c1 : W - c1;
     if (!T && dir < 0) j.dataset.g = 1; else delete j.dataset.g;
     const sg = px && sigOf(i);
-    if (sg) { j.dataset.sig = 1; if (!j.querySelector(".sig")) { j.querySelector(".fo").insertAdjacentHTML("afterend", `<div class="fo sig${sg.type === "Unit" ? " un" : ""}" data-f="${esc(sg.id)}"></div>`); paint(j); } } else delete j.dataset.sig;
+    if (sg) { j.dataset.sig = 1; if (!j.querySelector(".sig")) { j.querySelector(".fo").insertAdjacentHTML("afterend", `<div class="fo sig${sg.type === "Unit" ? " un" : sg.n === "Icathian Rain" ? " loin" : ""}" data-f="${esc(sg.id)}"></div>`); paint(j); } } else delete j.dataset.sig;
     const p0 = a1 + (A - st * (m - 1)) / 2, pos = k => flat ? [a0 + (A - st * (m - 1)) / 2 + k * st, H - 8 - B / 2 + (k % 2 ? -off : off)] : [cx + (k % 2 ? off : -off), H - p0 - k * st];
     j.style.setProperty("--tw", tw + "px");
     // Largeur libre pour le pseudo, jusqu'au parcours
