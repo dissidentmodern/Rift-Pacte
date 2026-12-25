@@ -71,6 +71,10 @@ h1{font-size:20px;margin:0}
 /* Étoile des favoris */
 .st svg{width:22px;height:22px;fill:none;stroke:var(--soft);stroke-width:1.8;stroke-linejoin:round;display:block}
 .st[aria-pressed=true] svg{fill:#e2b33c;stroke:light-dark(#a87a1f,#e2b33c)}
+/* Favoris d'une légende : M (or) = main deck, S (bleu) = sideboard */
+.st text{font:900 9.5px/1 system-ui,sans-serif;text-anchor:middle;fill:#1b1404;stroke:none}.st[data-r] svg{width:27px;height:27px}
+.st[data-r="1"] svg,.st[data-r="1"]:hover svg{fill:#5ea2ef;stroke:light-dark(#1f5fa8,#5ea2ef)}.st[data-r="1"] text{fill:#06152b}
+#ts{position:fixed;z-index:50;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100vw - 32px);padding:11px 18px;border-radius:24px;background:#16181df2;color:#fff;font-weight:600;text-align:center;box-shadow:0 0 0 1px #ffffff33,0 8px 28px #0009;pointer-events:none;opacity:0;transition:opacity .15s}#ts.vu{opacity:1}
 .ti .st{position:absolute;right:-3px;bottom:0;width:40px;height:40px;min-height:0;display:grid;place-items:center;padding:0}
 .st:hover svg{stroke:light-dark(#a87a1f,#e2b33c)}
 .cd .ht{display:flex;align-items:center;gap:12px;margin:16px 0 12px}.cd .ht h2{flex:1;min-width:0;margin:0;overflow-wrap:break-word}
@@ -331,6 +335,7 @@ position:relative;isolation:isolate;background:linear-gradient(170deg,#ffd9bd,#f
 </div>
 <dialog id="card" aria-label="Card"></dialog>
 <dialog id="sc"><div class="sg" id="st"></div><div class="sm" id="sm"></div><div class="sg" id="sf"></div></dialog>
+<div id="ts" role="status"></div>
 <dialog id="de" aria-labelledby="dh"><h2 id="dh"></h2><div id="dt" aria-live="polite"></div><button id="dk">OK</button></dialog>
 <dialog id="lgd"><div class="lp" id="lp" hidden><label><span id="lpt"></span><input id="lpn" maxlength="18" autocomplete="off" enterkeyhint="done"></label><p id="lpf"></p></div><div class="lh"><input id="lq" type="search" autocomplete="off"><button id="lx" data-t="close">Close</button></div><div class="ll" id="ll"></div><p class="none" id="ln" hidden></p></dialog>
 <script src="logos.js"></script>
@@ -353,7 +358,7 @@ const TX = {
     ph: "Name, text, tag or code", search: "Search for a card", none: "None", less: "Colorless", legend: "Legend", pick: "Or pick a Legend",
     sort: "Sort by", s_e: "Energy, then name", s_n: "Name", s_m: "Might, then name", s_x: "Set and number",
     type: "Type", kw: "Keywords", sup: "Supertype", set: "Set", rar: "Rarity", pr: "Printing", tag: "Tag", art: "Artist", e: "Energy", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
-    cite: "Include cards that only mention the keyword", all: "All", more: "More", score: "Score tracker", sP: (i, n) => i ? (n === 2 ? "Opponent" : "Player " + (i + 1)) : "You", sT: i => i ? "Opponents" : "Your team", sWin: "Goal reached", sM: { duo: "1v1", tri: "3-player free-for-all", qua: "4-player free-for-all", team: "2v2" }, sBut: "Goal", sTurn: "Face to face", sName: "Player name", sTeam: "Team name", sBack: "Background Legend", sAdd: "Pick a Legend", sEdit: x => `${x}: change name and Legend`, sWho: "Who goes first?", sVic: "Victory!", sQ: i => ["You", "Rival 1", "Rival 2", "Teammate"][i], sEditT: x => `${x}: change team name`, sPl: n => n + " players", sNew: "New game", sSure: "Reset scores?", sNote: "For friendly and Casual games. At Competitive and Professional events, keep score in writing.", prefs: "Settings", night: "Night mode", noleg: "No Legend", findleg: "Find a Legend", noleg2: "No Legend found.", keep: "Keep the Legend and its Signature in view", unkeep: "Stop keeping them in view", size: "Card size", smaller: "Smaller cards", larger: "Larger cards", perrow: n => `${n} per row`, tint: "Color theme", tinton: "Turn on color theme", tintoff: "Turn off color theme", fav: "Add to favorites", unfav: "Remove from favorites", favs: "Favorites", favonly: "Favorites only", fav_l: x => `Add to ${x} favorites`, unfav_l: x => `Remove from ${x} favorites`, favs_l: x => `${x} favorites`, favonly_l: x => `${x} favorites only`, nofav: "No favorites yet. Tap the star under a card to add it.", lgl: "Legality", p_std: "Regular art", l_std: "Standard legal", l_duo: "2v2 legal", l_ban: "Banned", ban1: "Banned", ban2: "Banned in 2v2", since1: d => `Banned in Standard and 2v2 since ${d}`, since2: d => `Banned in 2v2 only since ${d}`, bnote: d => `Riot's tournament ban list, last changed ${d}. Dates may differ in Korean and Traditional Chinese regions. Before an event, check the`, blink: "official list", pin: "Pin", unpin: "Unpin", find: "Find a keyword", nokw: "No keyword found.", to: "to", remove: "Remove", empty: "No card matches. Remove a filter above.",
+    cite: "Include cards that only mention the keyword", all: "All", more: "More", score: "Score tracker", sP: (i, n) => i ? (n === 2 ? "Opponent" : "Player " + (i + 1)) : "You", sT: i => i ? "Opponents" : "Your team", sWin: "Goal reached", sM: { duo: "1v1", tri: "3-player free-for-all", qua: "4-player free-for-all", team: "2v2" }, sBut: "Goal", sTurn: "Face to face", sName: "Player name", sTeam: "Team name", sBack: "Background Legend", sAdd: "Pick a Legend", sEdit: x => `${x}: change name and Legend`, sWho: "Who goes first?", sVic: "Victory!", sQ: i => ["You", "Rival 1", "Rival 2", "Teammate"][i], sEditT: x => `${x}: change team name`, sPl: n => n + " players", sNew: "New game", sSure: "Reset scores?", sNote: "For friendly and Casual games. At Competitive and Professional events, keep score in writing.", prefs: "Settings", night: "Night mode", noleg: "No Legend", findleg: "Find a Legend", noleg2: "No Legend found.", keep: "Keep the Legend and its Signature in view", unkeep: "Stop keeping them in view", size: "Card size", smaller: "Smaller cards", larger: "Larger cards", perrow: n => `${n} per row`, tint: "Color theme", tinton: "Turn on color theme", tintoff: "Turn off color theme", fav: "Add to favorites", unfav: "Remove from favorites", favs: "Favorites", favonly: "Favorites only", fav_l: x => `Add to ${x} main deck`, side_l: x => `Move to ${x} sideboard`, unfav_l: x => `Remove from ${x} favorites`, fvIn: ["Main deck", "Sideboard", "Removed from favorites"], fvNb: (m, s) => `${m} main, ${s} side`, nofav_l: "No favorites yet for this Legend. Tap the star under a card: once for the main deck, twice for the sideboard.", favs_l: x => `${x} favorites`, favonly_l: x => `${x} favorites only`, nofav: "No favorites yet. Tap the star under a card to add it.", lgl: "Legality", p_std: "Regular art", l_std: "Standard legal", l_duo: "2v2 legal", l_ban: "Banned", ban1: "Banned", ban2: "Banned in 2v2", since1: d => `Banned in Standard and 2v2 since ${d}`, since2: d => `Banned in 2v2 only since ${d}`, bnote: d => `Riot's tournament ban list, last changed ${d}. Dates may differ in Korean and Traditional Chinese regions. Before an event, check the`, blink: "official list", pin: "Pin", unpin: "Unpin", find: "Find a keyword", nokw: "No keyword found.", to: "to", remove: "Remove", empty: "No card matches. Remove a filter above.",
     n: n => n + (n === 1 ? " card" : " cards"), see: n => "Show " + n, card: "Card", noimg: "Image unavailable", load: "Loading…", fail: "Image not loaded",
     prev: "Previous", next: "Next", nodom: "No domain", illus: "Illustrated by ", text: "Official text",
     f1: d => `Data: Riot's official card gallery, retrieved ${d}. Images: Piltover Archive. Ban list: Riot, ${day(BANS.date)}. Prices are not included.`,
@@ -364,7 +369,7 @@ const TX = {
     ph: "Nom, texte, tag ou code", search: "Rechercher une carte", none: "Aucune", less: "Incolore", legend: "Légende", pick: "Ou choisis une légende",
     sort: "Trier par", s_e: "Coût, puis nom", s_n: "Nom", s_m: "Might, puis nom", s_x: "Extension et numéro",
     type: "Type", kw: "Mots-clés", sup: "Supertype", set: "Extension", rar: "Rareté", pr: "Version", tag: "Tag", art: "Artiste", e: "Coût", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
-    cite: "Inclure les cartes qui citent seulement le mot-clé", all: "Tous", more: "Plus", score: "Compteur de points", sP: (i, n) => i ? (n === 2 ? "Adversaire" : "Joueur " + (i + 1)) : "Toi", sT: i => i ? "Adversaires" : "Ton équipe", sWin: "Objectif atteint", sM: { duo: "1 contre 1", tri: "Chacun pour soi à 3", qua: "Chacun pour soi à 4", team: "2 contre 2" }, sBut: "Objectif", sTurn: "Face à face", sName: "Nom du joueur", sTeam: "Nom de l'équipe", sBack: "Légende en fond", sAdd: "Choisir une légende", sEdit: x => `${x} : changer le nom et la légende`, sWho: "Qui commence ?", sVic: "Victoire !", sQ: i => ["Toi", "Rival 1", "Rival 2", "Partenaire"][i], sEditT: x => `${x} : changer le nom de l'équipe`, sPl: n => n + " joueurs", sNew: "Nouvelle partie", sSure: "Remettre à zéro ?", sNote: "Parties amicales et Casual. En Competitive et Professional, le score se note par écrit.", prefs: "Réglages", night: "Mode nuit", noleg: "Aucune légende", findleg: "Chercher une légende", noleg2: "Aucune légende trouvée.", keep: "Garder la légende et sa Signature en vue", unkeep: "Ne plus les garder en vue", size: "Taille des cartes", smaller: "Cartes plus petites", larger: "Cartes plus grandes", perrow: n => `${n} par ligne`, tint: "Thème de couleurs", tinton: "Activer le thème de couleurs", tintoff: "Désactiver le thème de couleurs", fav: "Ajouter aux favoris", unfav: "Retirer des favoris", favs: "Favoris", favonly: "Favoris seulement", fav_l: x => `Ajouter aux favoris pour ${x}`, unfav_l: x => `Retirer des favoris pour ${x}`, favs_l: x => `Favoris pour ${x}`, favonly_l: x => `Favoris pour ${x} seulement`, nofav: "Aucun favori pour l'instant. Touche l'étoile sous une carte pour l'ajouter.", lgl: "Légalité", p_std: "Version normale", l_std: "Légale en Standard", l_duo: "Légale en 2v2", l_ban: "Bannie", ban1: "Bannie", ban2: "Bannie en 2v2", since1: d => `Bannie en Standard et en 2v2 depuis le ${d}`, since2: d => `Bannie en 2v2 seulement depuis le ${d}`, bnote: d => `Liste des cartes bannies en tournoi par Riot, modifiée le ${d}. Les dates peuvent différer en Corée et dans les régions en chinois traditionnel. Avant un tournoi, vérifie la`, blink: "liste officielle", pin: "Épingler", unpin: "Détacher", find: "Chercher un mot-clé", nokw: "Aucun mot-clé trouvé.", to: "à", remove: "Retirer", empty: "Aucune carte ne correspond. Retire un filtre ci-dessus.",
+    cite: "Inclure les cartes qui citent seulement le mot-clé", all: "Tous", more: "Plus", score: "Compteur de points", sP: (i, n) => i ? (n === 2 ? "Adversaire" : "Joueur " + (i + 1)) : "Toi", sT: i => i ? "Adversaires" : "Ton équipe", sWin: "Objectif atteint", sM: { duo: "1 contre 1", tri: "Chacun pour soi à 3", qua: "Chacun pour soi à 4", team: "2 contre 2" }, sBut: "Objectif", sTurn: "Face à face", sName: "Nom du joueur", sTeam: "Nom de l'équipe", sBack: "Légende en fond", sAdd: "Choisir une légende", sEdit: x => `${x} : changer le nom et la légende`, sWho: "Qui commence ?", sVic: "Victoire !", sQ: i => ["Toi", "Rival 1", "Rival 2", "Partenaire"][i], sEditT: x => `${x} : changer le nom de l'équipe`, sPl: n => n + " joueurs", sNew: "Nouvelle partie", sSure: "Remettre à zéro ?", sNote: "Parties amicales et Casual. En Competitive et Professional, le score se note par écrit.", prefs: "Réglages", night: "Mode nuit", noleg: "Aucune légende", findleg: "Chercher une légende", noleg2: "Aucune légende trouvée.", keep: "Garder la légende et sa Signature en vue", unkeep: "Ne plus les garder en vue", size: "Taille des cartes", smaller: "Cartes plus petites", larger: "Cartes plus grandes", perrow: n => `${n} par ligne`, tint: "Thème de couleurs", tinton: "Activer le thème de couleurs", tintoff: "Désactiver le thème de couleurs", fav: "Ajouter aux favoris", unfav: "Retirer des favoris", favs: "Favoris", favonly: "Favoris seulement", fav_l: x => `Mettre dans le main deck de ${x}`, side_l: x => `Passer dans le sideboard de ${x}`, unfav_l: x => `Retirer des favoris pour ${x}`, fvIn: ["Main deck", "Sideboard", "Retirée des favoris"], fvNb: (m, s) => `${m} main, ${s} side`, nofav_l: "Aucun favori pour cette légende. Touche l'étoile sous une carte : une fois pour le main deck, deux fois pour le sideboard.", favs_l: x => `Favoris pour ${x}`, favonly_l: x => `Favoris pour ${x} seulement`, nofav: "Aucun favori pour l'instant. Touche l'étoile sous une carte pour l'ajouter.", lgl: "Légalité", p_std: "Version normale", l_std: "Légale en Standard", l_duo: "Légale en 2v2", l_ban: "Bannie", ban1: "Bannie", ban2: "Bannie en 2v2", since1: d => `Bannie en Standard et en 2v2 depuis le ${d}`, since2: d => `Bannie en 2v2 seulement depuis le ${d}`, bnote: d => `Liste des cartes bannies en tournoi par Riot, modifiée le ${d}. Les dates peuvent différer en Corée et dans les régions en chinois traditionnel. Avant un tournoi, vérifie la`, blink: "liste officielle", pin: "Épingler", unpin: "Détacher", find: "Chercher un mot-clé", nokw: "Aucun mot-clé trouvé.", to: "à", remove: "Retirer", empty: "Aucune carte ne correspond. Retire un filtre ci-dessus.",
     n: n => n + (n > 1 ? " cartes" : " carte"), see: n => "Voir " + n, card: "Carte", noimg: "Image indisponible", load: "Chargement…", fail: "Image non chargée",
     prev: "Précédente", next: "Suivante", nodom: "Sans domaine", illus: "Illustration : ", text: "Texte officiel",
     f1: d => `Données : galerie officielle de Riot, relevée le ${d}. Images : Piltover Archive. Cartes bannies : liste de Riot du ${day(BANS.date)}. Les prix ne sont pas inclus.`,
@@ -396,6 +401,10 @@ function drawTint() {
 let FAV = new Set(); try { FAV = new Set(JSON.parse(localStorage.getItem("rp-favoris")) || []); } catch (e) {}
 const FLEG = {}; try { const o = JSON.parse(localStorage.getItem("rp-favoris-legendes")) || {}; for (const k in o) FLEG[k] = new Set(o[k]); } catch (e) {}
 const favs = () => LEG[S.leg] ? FLEG[S.leg] ||= new Set() : FAV;
+// Sideboard : cartes favorites d'une légende rangées à part ; les autres favorites sont dans le main deck
+const FSIDE = {}; try { const o = JSON.parse(localStorage.getItem("rp-favoris-side")) || {}; for (const k in o) FSIDE[k] = new Set(o[k]); } catch (e) {}
+// 0 : main deck (ou simple favori sans légende), 1 : sideboard, 2 : pas en favori
+const rank = n => !favs().has(n) ? 2 : LEG[S.leg] && FSIDE[S.leg]?.has(n) ? 1 : 0;
 const favTx = k => LEG[S.leg] ? t(k + "_l")(LEG[S.leg].tag) : t(k);
 const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg>';
 const lbl = v => ({ Standard: t("p_std"), std: t("l_std"), duo: t("l_duo"), ban: t("l_ban") })[v] || SETS[v] || v;
@@ -461,7 +470,7 @@ function test(c, skip) {
 let words = [], res = [], shown = 0;
 const SORTS = { e: ["s_e", c => c.e ?? 99], n: ["s_n", () => 0], m: ["s_m", c => c.m ?? 99], x: ["s_x", null] };
 const so = Object.keys(SETS);
-const cmp = (a, b) => favs().has(title(b)) - favs().has(title(a)) || byS(a, b);
+const cmp = (a, b) => rank(title(a)) - rank(title(b)) || byS(a, b);
 const byS = (a, b) => S.sort === "x" ? so.indexOf(a.set) - so.indexOf(b.set) || a.num - b.num || a.code.localeCompare(b.code)
   : SORTS[S.sort][1](a) - SORTS[S.sort][1](b) || title(a).localeCompare(title(b)) || a.code.localeCompare(b.code);
 
@@ -526,7 +535,10 @@ const fill = p => { const c = byId[p.dataset.p]; pack(c.z).then(() => { if (p.is
 const near = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { near.unobserve(e.target); fill(e.target); } }, { rootMargin: "500px" });
 addEventListener("claude:export", e => e.detail.setRows("#list", [...tops, ...res].map(c => ({ Carte: title(c), Code: c.code, Type: c.type, Domaines: c.d.join(" + "), Coût: c.e ?? "" }))));
 
-const stBtn = (c, txt) => { const on = favs().has(title(c)), x = favTx(on ? "unfav" : "fav"); return `<button class="st" data-f="${esc(title(c))}" aria-pressed="${on}" ${txt ? "" : `aria-label="${x} : ${esc(title(c))}" title="${x}"`}>${star}${txt ? x : ""}</button>`; };
+const stBtn = c => {
+  const n = title(c), r = rank(n), L = LEG[S.leg], x = favTx(r > 1 ? "fav" : L && !r ? "side" : "unfav");
+  return `<button class="st" data-f="${esc(n)}"${L && r < 2 ? ` data-r="${r}"` : ""} aria-pressed="${r < 2}" aria-label="${r < 2 && L ? t("fvIn")[r] + ". " : ""}${x} : ${esc(n)}" title="${x}">${L && r < 2 ? star.replace("</svg>", `<text x="12" y="16">${"MS"[r]}</text></svg>`) : star}</button>`;
+};
 // Légende et Signature : collées en haut ou non, choix mémorisé
 let tops = [], keep = true; try { keep = localStorage.getItem("rp-collees") !== "0"; } catch (e) {}
 // Seulement si l'écran est assez grand (PC, grande tablette couchée) ; ailleurs elles défilent avec le reste
@@ -546,11 +558,22 @@ function stick() {
 addEventListener("scroll", stick, { passive: true });
 // Redessine en gardant la place dans la page
 function redraw() { const n = shown, y = scrollY; draw(); while (shown < n && shown < res.length) more(); scrollTo(0, y); }
-let late = false;
+let late = false, resort = false, away = false, tst = 0;
+const toast = x => { const e = $("ts"); ($("card").open ? $("card") : document.body).append(e); e.textContent = x; e.classList.add("vu"); clearTimeout(tst); tst = setTimeout(() => e.classList.remove("vu"), 1400); };
+const favTxt = () => { const n = favs().size, s = [...favs()].filter(x => rank(x) === 1).length; $("fvt").textContent = favTx("favonly") + " (" + (LEG[S.leg] && n ? t("fvNb")(n - s, s) : n) + ")"; };
+addEventListener("scroll", () => { if (scrollY > 300) away = true; else if (away && scrollY < 60) { away = false; if (resort) redraw(); } }, { passive: true });
 function toggleFav(b) {
-  const n = b.dataset.f, F = favs(); F.has(n) ? F.delete(n) : F.add(n);
-  try { localStorage.setItem("rp-favoris", JSON.stringify([...FAV])); localStorage.setItem("rp-favoris-legendes", JSON.stringify(Object.fromEntries(Object.entries(FLEG).filter(x => x[1].size).map(([k, v]) => [k, [...v]])))); } catch (e) {}
-  if ($("card").open) { late = true; b.outerHTML = stBtn({ n, s: null }); $("card").querySelector(".st").focus(); }
+  const n = b.dataset.f, F = favs(), L = LEG[S.leg], r = rank(n);
+  if (!L) r < 2 ? F.delete(n) : F.add(n);
+  else { const D = FSIDE[S.leg] ||= new Set(); if (r > 1) F.add(n); else if (!r) D.add(n); else { F.delete(n); D.delete(n); } }
+  const pack1 = o => JSON.stringify(Object.fromEntries(Object.entries(o).filter(x => x[1].size).map(([k, v]) => [k, [...v]])));
+  try { localStorage.setItem("rp-favoris", JSON.stringify([...FAV])); localStorage.setItem("rp-favoris-legendes", pack1(FLEG)); localStorage.setItem("rp-favoris-side", pack1(FSIDE)); } catch (e) {}
+  if ($("card").open) { late = true; b.outerHTML = stBtn({ n, s: null }); $("card").querySelector(".st").focus(); if (L) toast(t("fvIn")[rank(n)]); }
+  else if (L) {
+    // La carte reste sous le doigt, pour pouvoir toucher l'étoile une deuxième fois ; le tri se refait en revenant en haut de page
+    for (const x of $("zone").querySelectorAll(".st")) if (x.dataset.f === n) { const me = x === b; const box = x.parentElement; x.outerHTML = stBtn({ n, s: null }); if (me) box.querySelector(".st").focus({ preventScroll: true }); }
+    resort = true; favTxt(); toast(t("fvIn")[rank(n)]);
+  }
   else { redraw(); const s = [...$("zone").querySelectorAll(".st")].find(x => x.dataset.f === n); if (s) s.focus({ preventScroll: true }); }
 }
 function more() {
@@ -569,7 +592,7 @@ function draw() {
   const total = res.length; res = res.filter(c => !tops.includes(c));
   const tile = (c, i) => `<div class="ti"><button data-s="${esc(c.id)}"><div class="im">${img(c)}${band(c)}</div><span>${i ? esc(title(c)) : ln}</span></button>${i ? stBtn(c) : pinBtn()}</div>`;
   const on = keep && pc.matches && tops.length > 0; $("pins").hidden = !on; $("pins").innerHTML = on ? `<div class="pg g">${tops.map(tile).join("")}</div>` : "";
-  $("list").innerHTML = tops.map((c, i) => on ? `<div class="ti ph" aria-hidden="true"><div class="im"></div><span>${i ? esc(title(c)) : ln}</span></div>` : tile(c, i)).join("") + (total ? "" : `<p class="none" style="grid-column:1/-1">${t(S.fav && !favs().size ? "nofav" : "empty")}</p>`); more();
+  $("list").innerHTML = tops.map((c, i) => on ? `<div class="ti ph" aria-hidden="true"><div class="im"></div><span>${i ? esc(title(c)) : ln}</span></div>` : tile(c, i)).join("") + (total ? "" : `<p class="none" style="grid-column:1/-1">${t(S.fav && !favs().size ? (L ? "nofav_l" : "nofav") : "empty")}</p>`); more();
   for (const p of $("pins").querySelectorAll("[data-p]")) near.observe(p); stick();
   const n = t("n")(total);
   $("cnt").innerHTML = total + `<i>${esc(n.slice(String(total).length))}</i>`; $("ok").textContent = t("see")(n);
@@ -596,7 +619,7 @@ function draw() {
   const nb = { type: S.type.length + S.sup.length, kw: S.kw.length, stats: RANGES.filter(r => S[r[0]]).length, set: S.set.length, rar: S.rar.length, lgl: S.lgl.length, more: S.pr.length + !!S.tag + !!S.art };
   for (const k in nb) { const b = $("d-" + k).querySelector("summary b"); b.textContent = nb[k]; b.hidden = !nb[k]; }
   findKw();
-  $("sort").value = S.sort; $("cite").checked = S.cite; $("fav").checked = S.fav; $("fvt").textContent = favTx("favonly") + " (" + favs().size + ")"; if ($("q").value !== S.q) $("q").value = S.q;
+  $("sort").value = S.sort; $("cite").checked = S.cite; $("fav").checked = S.fav; favTxt(); resort = false; if ($("q").value !== S.q) $("q").value = S.q;
   const ch = [];
   if (S.leg) ch.push(["leg", "", LEG[S.leg].tag]);
   if (S.fav) ch.push(["fav", "", "★ " + favTx("favs")]);
