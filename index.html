@@ -266,6 +266,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 .pn{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden}.pn.mg{left:-99.500%;transform:scaleX(-1)}.pn.md{left:99.500%;transform:scaleX(-1)}
 .sig .pn.mg{-webkit-mask:linear-gradient(90deg,#000,#0000 16%);mask:linear-gradient(90deg,#000,#0000 16%)}
 [data-sig] .fo.sig.fd{display:block}.tn{display:none;position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--a) 70%,#0c0d10),#0000 26%,#0000 74%,color-mix(in srgb,var(--b) 70%,#0c0d10));opacity:.55}@container (min-aspect-ratio:27/20){.tn{display:block}}
+@container (min-aspect-ratio:27/20){.fo img{left:calc(-34.3% + var(--gx,0) * 143%)}}
 /* Grande tuile à un joueur : la carte Signature occupe l'autre côté, recadrée sur son dessin */
 .fo.sig{display:none;--w:135cqh;transform:translateX(calc(-50% - var(--px,0px)))}[data-sig] .fo.sig:not(.fd){display:block}
 .fo.sig img{left:-21.1%;width:140.8%;margin-top:-20%}.fo.sig.un img{margin-top:-26%}
@@ -806,6 +807,8 @@ const sideOf = i => P.m === "team" ? teamOf(i) : nameOf(i);
 // Visages placés bas : part de la hauteur coupée à prendre en haut plutôt qu'en bas, dans les tuiles larges
 const FY = { "Gloomist": 1, "Hexplosives Expert": .5, "Keeper of the Hammer": .65 };
 const FX = { "Might of Demacia": 1, "Deceiver": .6, "Curator of the Sands": .8, "Nine-Tailed Fox": .4, "Starry-Eyed Songstress": .4, "Purifier": .3, "Pride of Nazumah": -.6, "Butcher of the Sands": -.5 };
+// Autres versions des légendes (Overnumbered, et Signed qui a le même dessin) : cadrage réglé un par un [décalage en case étroite, hauteur, glissement en tuile large]
+const ALT = { "Nine-Tailed Fox": [1, .9, .2], "Rogue Assassin": [0], "Matriarch of War": [-.2], "Emperor of the Sands": [.6], "Hand of Noxus": [.7], "Scorn of the Moon": [.6, .6], "Glorious Executioner": [-1, .1, -.04], "Boy Who Shattered Time": [.8, .1], "Agony's Embrace": [.5], "Prodigal Explorer": [-.6, .1], "Grand Duelist": [.4], "Blade Dancer": [.5], "Green Father": [.3, .3], "Exemplar of Demacia": [.5, .1], "Grandmaster at Arms": [.6, .5], "Defender of Tomorrow": [.2, .4], "Virtuoso": [0, .3], "Loose Cannon": [.1, .15], "Pride of Nazumah": [.5, .3], "Daughter of the Void": [.3, .4], "Voidreaver": [0, .5], "Deceiver": [.4, .8], "Blind Monk": [.7, .6], "Radiant Dawn": [.2], "Bashful Bloom": [0, .4], "Purifier": [.5], "Wuju Master": [-.3], "Soul's Reflection": [.2], "Bounty Hunter": [-1, 0, -.04], "Iron Revenant": [.2, .4], "Curator of the Sands": [.3, .15], "Lady of Clockwork": [.7], "Fire Below the Mountain": [.5], "Keeper of the Hammer": [-.2, .45], "Bloodharbor Ripper": [.1], "Void Burrower": [.4, .2], "Chem-Baroness": [.5], "Butcher of the Sands": [-.2, .8], "Pridestalker": [.2, .7], "The Exile": [.2, .3], "Mechanized Menace": [0], "Starry-Eyed Songstress": [.8, .6, .04], "The Boss": [.1], "Eye of Twilight": [0, .2], "Battle Mistress": [1, .35, .04], "Swift Scout": [.2, .5], "Gloomist": [.1, .5], "Piltover Enforcer": [-.4, .05], "Herald of the Arcane": [-.2, .1], "Relentless Storm": [.2, .6], "Unforgiven": [.2, .1], "Hexplosives Expert": [0, .3], "Heart of the Tempest": [0, .35], "Master of Shadows": [.2] };
 const keepP = () => { try { localStorage.setItem("rp-score", JSON.stringify(P)); } catch (e) {} };
 const turned = () => P.tour ?? (innerHeight > innerWidth && matchMedia("(pointer:coarse)").matches);
 let sure = false, opt = false, wake = null;
@@ -814,7 +817,8 @@ const paint = el => { for (const f of el.querySelectorAll(".fo")) { const c = by
 const BASE = ["Mind", "Fury", "Calm", "Chaos"];
 const tone = i => { const L = LEG[legOf(i)]; return `--a:${DOM[L ? L.d[0] : BASE[i]]};--b:${DOM[L ? L.d[L.d.length - 1] : BASE[i]]}`; };
 const sigOf = i => { const L = LEG[legOf(i)], v = L ? CARDS.filter(c => c.pr === "Standard" && c.sup === "Signature" && c.z != null && fits(c, L)) : []; return v[0]; };
-const art = i => { const L = LEG[legOf(i)]; return L ? ["fo fd on", "fo"].map(k => `<div class="${k}" data-f="${esc(L.c.id)}" style="--fx:${FX[legOf(i)] || 0};--fy:${FY[legOf(i)] || 0}"></div>`).join('<div class="tn"></div>') : ""; };
+const vue = i => { const L = LEG[legOf(i)]; return L ? best(L.c) : null; }; // la version préférée de la légende, sinon la normale
+const art = i => { const c = vue(i), n = legOf(i), v = c && c.pr !== "Standard" && ALT[n] || [FX[n], FY[n]]; return c ? ["fo fd on", "fo"].map(k => `<div class="${k}" data-f="${esc(c.id)}" style="--fx:${v[0] || 0};--fy:${v[1] || 0};--gx:${v[2] || 0}"></div>`).join('<div class="tn"></div>') : ""; };
 const halves = e => DUOS[e].map(i => `<div class="hf${LEG[legOf(i)] ? " leg" : ""}" style="${tone(i)}">${art(i)}</div>`).join("");
 // Tuile d'un joueur ou d'une équipe, pour les fenêtres « Qui commence ? » et « Victoire ! »
 const slide = i => {
@@ -920,7 +924,7 @@ function drawScore() {
     return `<section class="jo${T ? " eqp" : LEG[legOf(i)] ? " leg" : ""}" data-j="${i}" style="${tone(i)}" aria-label="${nm}">${T ? halves(i) : art(i)}${T ? DUOS[i].map((j, k) => tag(j, k ? " d2" : "")).join("") : tag(i, "")}${T ? `<button class="eq" data-w="e${i}" title="${esc(t("sEditT")(teamOf(i)))}" aria-label="${esc(t("sEditT")(teamOf(i)))}"><span class="plq${teamOf(i).length > 12 ? " lo" : ""}">${nm}</span></button>` : ""}<div class="pst" role="group" aria-label="${esc(t("score"))}"></div><output class="vh"></output><p class="vh" role="status"></p></section>`;
   };
   // Les cases ne sont refaites que si un joueur, un nom ou une légende change ; sinon seul le score bouge
-  const key = JSON.stringify([P.m, P.e, P.p.map((_, i) => [nameOf(i), legOf(i)])]);
+  const key = JSON.stringify([P.m, P.e, P.p.map((_, i) => [nameOf(i), legOf(i), vue(i)?.id])]);
   if ($("sc").dataset.k !== key) {
     $("sc").dataset.k = key;
     // Le joueur 1 est en bas ; les autres sont en face
