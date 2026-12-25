@@ -604,7 +604,7 @@ function stick() {
 addEventListener("scroll", stick, { passive: true });
 // Redessine en gardant la place dans la page
 function redraw() { const n = shown, y = scrollY; draw(); while (shown < n && shown < res.length) more(); scrollTo(0, y); }
-let late = false, resort = false, away = false, tst = 0;
+let late = false, resort = false, away = false, tst = 0, rst = 0;
 const toast = x => { const e = $("ts"); ($("card").open ? $("card") : document.body).append(e); e.textContent = x; e.classList.add("vu"); clearTimeout(tst); tst = setTimeout(() => e.classList.remove("vu"), 1400); };
 const favTxt = () => { const n = favs().size, s = [...favs()].filter(x => rank(x) === 1).length; $("fvt").textContent = favTx("favonly") + " (" + n + ")"; $("fms").hidden = !LEG[S.leg]; [...$("fms").children].forEach((b, i) => { b.setAttribute("aria-pressed", S.fav === b.dataset.fm); b.innerHTML = t("fvIn")[i] + ` <small>${i ? s : n - s}</small>`; }); };
 addEventListener("scroll", () => { if (scrollY > 300) away = true; else if (away && scrollY < 60) { away = false; if (resort) redraw(); } }, { passive: true });
@@ -616,9 +616,10 @@ function toggleFav(b) {
   try { localStorage.setItem("rp-favoris", JSON.stringify([...FAV])); localStorage.setItem("rp-favoris-legendes", pack1(FLEG)); localStorage.setItem("rp-favoris-side", pack1(FSIDE)); } catch (e) {}
   if ($("card").open) { late = true; b.outerHTML = stBtn({ n, s: null }); $("card").querySelector(".st").focus(); if (L) toast(t("fvIn")[rank(n)]); }
   else if (L) {
-    // La carte reste sous le doigt, pour pouvoir toucher l'étoile une deuxième fois ; le tri se refait en revenant en haut de page
+    // La carte reste sous le doigt, pour pouvoir toucher l'étoile une deuxième fois ; le tri se refait un instant après le dernier appui, ou en revenant en haut si on est plus bas dans la page
     for (const x of $("zone").querySelectorAll(".st")) if (x.dataset.f === n) { const me = x === b; const box = x.parentElement; x.outerHTML = stBtn({ n, s: null }); if (me) box.querySelector(".st").focus({ preventScroll: true }); }
     resort = true; favTxt(); toast(t("fvIn")[rank(n)]);
+    clearTimeout(rst); rst = setTimeout(() => { const d = $("list").querySelector("[data-i]"); if (!resort || $("card").open || !d || d.getBoundingClientRect().bottom < -200) return; const f = document.activeElement?.dataset?.f; redraw(); if (f) [...$("zone").querySelectorAll(".st")].find(x => x.dataset.f === f)?.focus({ preventScroll: true }); }, 1300);
   }
   else { redraw(); const s = [...$("zone").querySelectorAll(".st")].find(x => x.dataset.f === n); if (s) s.focus({ preventScroll: true }); }
 }
