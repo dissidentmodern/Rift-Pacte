@@ -232,19 +232,18 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 @media(max-width:959px){.top{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:0}.doms,.lw{margin-top:10px}.bar{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px}#list{padding-top:10px}.row,.lw{gap:10px}}
 /* Compteur de points */
 #sc{border:0;padding:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;background:#0c0d10;color:#fff}
-#sc[open]{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:2px;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
-/* Tuiles jointes : coins extérieurs arrondis, fin séparateur bronze, encoche autour des deux boutons pour qu'aucune image ne passe dessous */
-#sc{--br:#8f6130,#d9a765 50%,#8f6130}
-.sg{--e:#0000 26.500px,#000 27px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:hidden;border-radius:18px 18px 0 0;-webkit-mask:radial-gradient(circle at 18px var(--ey),var(--e)),radial-gradient(circle at calc(100% - 18px) var(--ey),var(--e));-webkit-mask-composite:source-in;mask:radial-gradient(circle at 18px var(--ey),var(--e)),radial-gradient(circle at calc(100% - 18px) var(--ey),var(--e));mask-composite:intersect}
-#st{--ey:calc(100% + 1px)}#sf{--ey:-1px;border-radius:0 0 18px 18px}.sg .jo,.sg .hf{border-radius:0}
-.sg .jo+.jo,.sg .hf+.hf{border:solid #0000;border-width:0 0 0 2px;border-image:linear-gradient(var(--br)) 1}#st.tour .jo+.jo{border-width:0 2px 0 0}.sg .hf{width:50%}.sg .hf+.hf{left:50%}
-.sm::before{content:"";position:absolute;left:48px;right:48px;top:calc(var(--mil) - 1px);height:2px;background:linear-gradient(90deg,var(--br))}
+#sc[open]{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
+/* Une tuile encadrée par joueur, petite séparation entre elles, encoche autour des deux boutons pour qu'aucune image ne passe dessous */
+.sg{--e:#0000 26.500px,#000 27px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;-webkit-mask:radial-gradient(circle at 18px var(--ey),var(--e)),radial-gradient(circle at calc(100% - 18px) var(--ey),var(--e));-webkit-mask-composite:source-in;mask:radial-gradient(circle at 18px var(--ey),var(--e)),radial-gradient(circle at calc(100% - 18px) var(--ey),var(--e));mask-composite:intersect}
+#st{--ey:calc(100% + 3px)}#sf{--ey:-3px}.sg .jo,.sg .hf{border-radius:10px}.sg .hf{width:calc(50% - 3px)}.sg .hf+.hf{left:calc(50% + 3px)}
+/* Cadre doré dessiné par cadre() : double filet, coins creusés et gemme, dans l'esprit des cartes Légende */
+.cad{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;fill:none;stroke-linejoin:round}.cad .om{stroke:#0009;stroke-width:4.500}.cad .f1{stroke:#d6a44c;stroke-width:2}.cad .f2{stroke:#d6a44c;stroke-width:1.300}.cad .gm{fill:var(--b);stroke:#f0cf85;stroke-width:1.500}.fin .cad .f1,.fin .cad .f2{stroke:#ffe9a8}
 #st.tour .jo{transform:rotate(180deg)}
 .jo{position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%,color-mix(in srgb,var(--a) 42%,#1a1d24),#1a1d24 75%);display:grid;grid-template-columns:1fr 1fr;container-type:size;user-select:none;-webkit-user-select:none}
 .jo.leg{background:linear-gradient(100deg,color-mix(in srgb,var(--a) 60%,#0c0d10),color-mix(in srgb,var(--b) 60%,#0c0d10))}
 /* Illustration de la légende : la carte est recadrée pour ne garder que le dessin, sans cadre, icônes ni texte */
-.fo{--w:min(max(var(--zw,100cqw),92.4cqh),135cqh);--ov:max(0px,(var(--w) - 100cqw) / 2);position:absolute;top:0;left:50%;height:100%;width:var(--w);transform:translateX(calc(-50% + clamp(-1 * var(--ov),var(--fx,0) * var(--ov) - var(--sx,0px),var(--ov)) + var(--px,0px)));overflow:hidden;pointer-events:none}
-.fo img{position:absolute;left:-25.2%;top:0;margin-top:calc(var(--w) * -.084 - var(--fy,0) * max(0px,var(--w) * 1.083 - 100cqh));width:132.5%;max-width:none;height:auto}
+.fo{--w:min(max(var(--zw,100cqw),86.8cqh),135cqh);--ov:max(0px,(var(--w) - 100cqw) / 2);position:absolute;top:0;left:50%;height:100%;width:var(--w);transform:translateX(calc(-50% + clamp(-1 * var(--ov),var(--fx,0) * var(--ov) - var(--sx,0px),var(--ov)) + var(--px,0px)));overflow:hidden;pointer-events:none}
+.fo img{position:absolute;left:-34.3%;top:0;margin-top:calc(var(--w) * -.108 - var(--fy,0) * max(0px,var(--w) * 1.152 - 100cqh));width:143%;max-width:none;height:auto}
 @container (min-aspect-ratio:27/20){.fo{-webkit-mask:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000);mask:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000)}}
 /* Grande tuile à un joueur : la carte Signature occupe l'autre côté, recadrée sur son dessin */
 .fo.sig{display:none;--w:135cqh;transform:translateX(calc(-50% - var(--px,0px)))}[data-sig] .fo.sig{display:block}
@@ -255,7 +254,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 .jo.fin::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 0 4px #f3dc9a,inset 0 0 26px #f3dc9a80}.jo button:focus-visible{outline-offset:3px;outline-color:#fff}
 .jo{--or:linear-gradient(180deg,#f9e9b8,#dcb557 45%,#8f6722)}
 /* Pseudo en bas, centré dans l'espace du joueur */
-.jo .nm{position:absolute;z-index:2;bottom:10px;left:var(--nx,50%);transform:translateX(-50%);max-width:var(--nw,60%);min-height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:22px;background:#000a;color:#fff;font-size:clamp(16px,6cqmin,22px);font-weight:700}.nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jo .nm{position:absolute;z-index:2;bottom:14px;left:var(--nx,50%);transform:translateX(-50%);max-width:var(--nw,60%);min-height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:22px;background:#000a;color:#fff;font-size:clamp(16px,6cqmin,22px);font-weight:700}.nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nm svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
 .jo .ch{position:absolute;z-index:2;bottom:62px;left:var(--nx,50%);transform:translateX(-50%);max-width:var(--nw,60%);min-height:44px;padding:0 14px;border-radius:22px;border:1.5px dashed #ffffff66;color:#fff;font-size:15px;font-weight:600;line-height:1.15}.jo .ch[hidden]{display:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -274,11 +273,11 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 @media(hover:hover){.jo .nd:not(.cur):hover{filter:brightness(1.35)}}@media(prefers-reduced-motion:reduce){.jo .nd{transition:none}}
 /* Petites cases à un joueur : parcours à droite, illustration décalée à gauche */
 .jo[data-f=pile],.jo[data-f=mini]{--zw:128cqw;--sx:14cqw}.jo[data-f=mini]{--sx:18cqw}
-[data-f=mini] .nm{bottom:6px;font-size:16px;padding:0 12px;max-width:calc(100% - 12px)}.jo[data-f][data-g]{--sx:-14cqw}.jo[data-f=mini][data-g]{--sx:-18cqw}
+[data-f=mini] .nm{bottom:12px;font-size:16px;padding:0 12px;max-width:calc(100% - 12px)}.jo[data-f][data-g]{--sx:-14cqw}.jo[data-f=mini][data-g]{--sx:-18cqw}
 [data-f=pile] .ch,[data-f=mini] .ch{bottom:auto;top:10px;left:10px;transform:none;max-width:var(--cw,100px)}[data-f=mini] .ch{left:4px;max-width:calc(100% - var(--tw,76px) - 18px);padding:6px 1px;border-radius:12px;font-size:12px}
 /* Cases très basses (téléphone couché) : parcours à l'horizontale */
 [data-g] .ch{left:auto!important;right:6px}[data-f=large][data-g] .ch{left:var(--nx)!important;right:auto}
-[data-f=plat] .ch{display:none}[data-f=plat] .nm{bottom:auto;top:8px}
+[data-f=plat] .ch{display:none}[data-f=plat] .nm{bottom:auto;top:11px}
 /* 2 contre 2 : une tuile arrondie par joueur, le nom d'équipe et le parcours au milieu */
 .jo.eqp{background:none}
 .hf{position:absolute;top:0;bottom:0;left:0;width:calc(50% - 2px);border-radius:18px;overflow:hidden;container-type:size;background:radial-gradient(120% 90% at 50% 110%,color-mix(in srgb,var(--a) 42%,#1a1d24),#1a1d24 75%)}.hf+.hf{left:calc(50% + 2px)}
@@ -287,7 +286,7 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 [data-f=duo]{--mi:calc((50% - var(--tw,80px) / 2) / 2)}[data-f=duo] .nm,[data-f=duo] .ch{left:var(--mi);max-width:calc(var(--mi) * 2 - 12px);padding:0 11px;font-size:16px}[data-f=duo] .d2{left:calc(100% - var(--mi))}[data-f=duo] .nm svg{display:none}[data-f=duo] .ch{bottom:60px;font-size:13px;border-radius:16px}
 .eqp[data-f=plat] .nm{left:10px;transform:none;max-width:27%}.eqp[data-f=plat] .d2{left:auto;right:10px}
 /* Nom d'équipe : la plaque de bronze des cartes « PACTE » du logo */
-.jo .eq{position:absolute;z-index:2;top:8px;left:50%;transform:translateX(-50%);max-width:min(84%,560px);min-height:44px;padding:0;background:none;filter:drop-shadow(0 0 1px #1c0f04) drop-shadow(0 0 1px #1c0f04) drop-shadow(0 4px 8px #000b)}
+.jo .eq{position:absolute;z-index:2;top:12px;left:50%;transform:translateX(-50%);max-width:min(84%,560px);min-height:44px;padding:0;background:none;filter:drop-shadow(0 0 1px #1c0f04) drop-shadow(0 0 1px #1c0f04) drop-shadow(0 4px 8px #000b)}
 .plq{display:block;padding:.34em 1.5em .38em;font-size:clamp(17px,7cqmin,32px);line-height:1.15;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#f8d98a;-webkit-text-stroke:.17em #3b2209;paint-order:stroke fill;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 position:relative;isolation:isolate;background:linear-gradient(170deg,#ffd9bd,#f0925a 22%,#c8602c 52%,#ffb98c 76%,#8f3d17)}
 /* Liseré cuivré, trait sombre, puis bronze : trois couches aux mêmes coins échancrés */
@@ -763,6 +762,22 @@ function draw1st() {
 }
 $("dk").onclick = () => $("de").close();
 $("de").addEventListener("close", () => { clearTimeout(roll); const b = $("sc").querySelector("[data-c=d]"); if (b) b.focus({ preventScroll: true }); });
+// Cadre d'une tuile. b : coins où se trouve un bouton rond [haut gauche, haut droite, bas droite, bas gauche] ; le filet le contourne
+function cadre(el, b) {
+  const w = el.clientWidth, h = el.clientHeight, k = [w, h, b.map(Number)].join(); let s = el.querySelector(":scope > .cad"); if (s && s.dataset.k === k) return;
+  if (!s) { el.insertAdjacentHTML("beforeend", '<svg class="cad" aria-hidden="true"></svg>'); s = el.lastElementChild; } s.dataset.k = k;
+  const I = 6, O = 5, m = Math.min(w, h), n = (x, y) => x.toFixed(1) + " " + y.toFixed(1); let f1 = "", f2 = "";
+  b.forEach((on, c) => {
+    const R = c === 1 || c === 2, D = c > 1, P = (x, y) => n(R ? w - x : x, D ? h - y : y), [cx, cy, r] = on ? [18, -3, 33] : [I, I, Math.min(20, Math.max(9, m * .045))];
+    // Points du coin creusé : sur le côté vertical, puis sur le côté horizontal, pour un filet décalé de o
+    const v = o => [I + o, cy + Math.sqrt((r + o) ** 2 - (I + o - cx) ** 2)], z = o => [cx + Math.sqrt((r + o) ** 2 - (I + o - cy) ** 2), I + o], arc = (o, s) => `A${r + o} ${r + o} 0 0 ${s} `;
+    const t = R === D; // sens de parcours : vertical puis horizontal
+    f1 += (c ? "L" : "M") + (t ? P(...v(0)) + arc(0, 0) + P(...z(0)) : P(...z(0)) + arc(0, 0) + P(...v(0)));
+    const V = Math.min(h / 2 - 16, Math.max(v(O)[1] + 14, Math.min(h * .2, 110))), Z = Math.min(w / 2 - 16, Math.max(z(O)[0] + 14, Math.min(w * .2, 150)));
+    f2 += `M${P(I, V + O)}L${P(I + O, V)}L${P(...v(O))}${arc(O, t ? 0 : 1)}${P(...z(O))}L${P(Z, I + O)}L${P(Z + O, I)}`;
+  });
+  s.innerHTML = `<path class="om" d="${f1}Z"/><path class="f1" d="${f1}Z"/><path class="f2" d="${f2}"/><path class="gm" d="M${n(w / 2 - 6, h - I)}l6 -5 6 5 -6 5z"/>`;
+}
 // Parcours en zigzag de 0 à l'objectif. Au-delà de 13 cases, on n'affiche que celles autour du score
 function track(j, i, v) {
   const W = j.clientWidth, H = j.clientHeight, T = P.m === "team"; if (!W) return;
@@ -770,21 +785,24 @@ function track(j, i, v) {
   const top = Math.max(P.but, v), lo = top > 12 ? Math.min(Math.max(v - 6, 0), top - 12) : 0, m = Math.min(top, 12) + 1, el = j.querySelector(".pst");
   // Le parcours se rapproche du milieu de l'écran : côté intérieur quand deux tuiles sont côte à côte
   const row = j.parentElement.children, solo = row.length < 2, dir = solo || (row[0] === j) !== (turned() && j.parentElement.id === "st") ? 1 : -1, low = f === "mini" || (f === "pile" && solo);
+  // Les boutons sont aux bords de l'écran, sur la ligne du milieu : en bas des tuiles du haut, en haut de celles du bas
+  const up = j.parentElement.id === "st", rot = up && turned(), L0 = row[0] === j, R0 = row[row.length - 1] === j, eg = rot ? [R0, L0] : [L0, R0], hi = !up || rot, bx = (l, r) => hi ? [l, r, false, false] : [false, false, r, l];
+  if (T) { const [x, y] = j.querySelectorAll(".hf"); cadre(x, bx(eg[0], false)); cadre(y, bx(false, eg[1])); } else cadre(j, bx(...eg));
   const key = [W, H, f, lo, m, P.but, solo, dir].join();
   if (el.dataset.k !== key) {
     el.dataset.k = key; j.dataset.f = f;
     const flat = f === "plat";
     // Place réservée au nom d'équipe (haut) et au pseudo (bas)
-    const a0 = flat ? 40 : T ? (f === "duo" ? 56 : Math.min(32, Math.max(17, Math.min(W, H) * .07)) * 1.87 + 16) : 8, a1 = flat ? 40 : low ? 56 : 8;
-    const A = (flat ? W : H) - a0 - a1, B = flat ? H - 64 : f === "mini" ? W - 16 : W * .42;
-    const d = Math.min(flat ? 44 : f === "mini" ? Math.min(38, W * .225) : 68, A / (1.3 + (m - 1) * .6), B / (flat ? 2 : 2.24)), st = Math.min((A - d * 1.3) / (m - 1), d * (flat ? 1.1 : .8)), off = Math.min(d * .62, (B - d) / 2), tw = d + 2 * off;
-    const art = Math.min(Math.max(W, H * .924), H * 1.35);
-    const edge = W - (f === "mini" ? d * .14 + 4 : 12) - tw / 2, px = f === "large" && !T && solo ? -Math.min(art * .42 + tw / 2, (W - art) / 2 + art * .12) : 0;
+    const a0 = flat ? 40 : T ? (f === "duo" ? 60 : Math.min(32, Math.max(17, Math.min(W, H) * .07)) * 1.87 + 20) : 13, a1 = flat ? 40 : low ? 60 : 13;
+    const A = (flat ? W : H) - a0 - a1, B = flat ? H - 70 : f === "mini" ? W - 16 : W * .42;
+    const d = Math.min(flat ? 44 : f === "mini" ? Math.min(38, W * .225) : 68, A / (1.3 + (m - 1) * .6), B / (flat ? 2 : 2.24)), st = Math.min((A - d * 1.3) / (m - 1), d * (flat ? 1.1 : .8)), off = T && f === "large" ? d / 2 + 18 : Math.min(d * .62, (B - d) / 2), tw = d + 2 * off;
+    const art = Math.min(Math.max(W, H * .868), H * 1.35);
+    const edge = W - (f === "mini" ? d * .14 + 4 : f === "large" ? 24 : 14) - tw / 2, px = f === "large" && !T && solo ? -Math.min(art * .42 + tw / 2, (W - art) / 2 + art * .12) : 0;
     const c1 = T || flat || (f === "large" && solo) ? W / 2 : f === "pile" && solo ? W * .62 : edge, cx = dir > 0 ? c1 : W - c1;
     if (!T && dir < 0) j.dataset.g = 1; else delete j.dataset.g;
     const sg = px && sigOf(i);
     if (sg) { j.dataset.sig = 1; if (!j.querySelector(".sig")) { j.querySelector(".fo").insertAdjacentHTML("afterend", `<div class="fo sig${sg.type === "Unit" ? " un" : sg.n === "Icathian Rain" ? " loin" : ""}" data-f="${esc(sg.id)}"></div>`); paint(j); } } else delete j.dataset.sig;
-    const p0 = a1 + (A - st * (m - 1)) / 2, pos = k => flat ? [a0 + (A - st * (m - 1)) / 2 + k * st, H - 8 - B / 2 + (k % 2 ? -off : off)] : [cx + (k % 2 ? off : -off), H - p0 - k * st];
+    const p0 = a1 + (A - st * (m - 1)) / 2, pos = k => flat ? [a0 + (A - st * (m - 1)) / 2 + k * st, H - 11 - B / 2 + (k % 2 ? -off : off)] : [cx + (k % 2 ? off : -off), H - p0 - k * st];
     j.style.setProperty("--tw", tw + "px");
     // Largeur libre pour le pseudo, jusqu'au parcours
     const free = c1 - tw / 2, nx = T || flat || low ? W / 2 : f === "pile" || (px && W < 800) ? free / 2 : W / 2 + px, x1 = dir > 0 ? nx : W - nx;
