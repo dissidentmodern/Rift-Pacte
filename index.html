@@ -238,8 +238,11 @@ footer a{color:inherit}footer{color:var(--soft);font-size:13px;padding-top:16px;
 .jo.leg{background:linear-gradient(100deg,color-mix(in srgb,var(--a) 60%,#0c0d10),color-mix(in srgb,var(--b) 60%,#0c0d10))}
 /* Illustration de la légende : la carte est recadrée pour ne garder que le dessin, sans cadre, icônes ni texte */
 .fo{--w:min(max(var(--zw,100cqw),92.4cqh),135cqh);--ov:max(0px,(var(--w) - 100cqw) / 2);position:absolute;top:0;left:50%;height:100%;width:var(--w);transform:translateX(calc(-50% + clamp(-1 * var(--ov),var(--fx,0) * var(--ov) - var(--sx,0px),var(--ov)) + var(--px,0px)));overflow:hidden;pointer-events:none}
-.fo img{position:absolute;left:-25.2%;top:0;margin-top:-8.4%;width:132.5%;max-width:none;height:auto}
+.fo img{position:absolute;left:-25.2%;top:0;margin-top:calc(var(--w) * -.084 - var(--fy,0) * max(0px,var(--w) * 1.083 - 100cqh));width:132.5%;max-width:none;height:auto}
 @container (min-aspect-ratio:27/20){.fo{-webkit-mask:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000);mask:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000)}}
+/* Grande tuile à un joueur : la carte Signature occupe l'autre côté, recadrée sur son dessin */
+.fo.sig{display:none;--w:135cqh;transform:translateX(calc(-50% - var(--px,0px)))}[data-sig] .fo.sig{display:block}
+.fo.sig img{left:-21.1%;width:140.8%;margin-top:-12%}.fo.sig.un img{margin-top:-26%}
 .jo.leg::after,.hf.leg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#000a 0,#0000 45%,#0000 75%,#0004)}
 .jo.fin{box-shadow:0 0 0 4px #f3dc9a,0 0 26px #f3dc9a80}.jo button:focus-visible{outline-offset:3px;outline-color:#fff}
 .jo{--or:linear-gradient(180deg,#f9e9b8,#dcb557 45%,#8f6722)}
@@ -701,6 +704,8 @@ const DUOS = [[0, 3], [1, 2]];
 const teamOf = (i, def) => !def && P.e[i] || t("sT")(i);
 const sideOf = i => P.m === "team" ? teamOf(i) : nameOf(i);
 // Personnages décentrés sur leur carte : décalage de l'image dans les cases étroites (-1 à droite, 1 à gauche)
+// Visages placés bas : part de la hauteur coupée à prendre en haut plutôt qu'en bas, dans les tuiles larges
+const FY = { "Gloomist": 1, "Hexplosives Expert": .5, "Keeper of the Hammer": .65 };
 const FX = { "Might of Demacia": 1, "Deceiver": .6, "Curator of the Sands": .8, "Nine-Tailed Fox": .4, "Starry-Eyed Songstress": .4, "Purifier": .3, "Pride of Nazumah": -.6, "Butcher of the Sands": -.5 };
 const keepP = () => { try { localStorage.setItem("rp-score", JSON.stringify(P)); } catch (e) {} };
 const turned = () => P.tour ?? (innerHeight > innerWidth && matchMedia("(pointer:coarse)").matches);
@@ -709,7 +714,8 @@ const awake = async () => { try { wake = await navigator.wakeLock.request("scree
 const paint = el => { for (const f of el.querySelectorAll(".fo")) { const c = byId[f.dataset.f]; if (c.z != null) pack(c.z).then(() => { f.innerHTML = `<img src="${urls[c.id]}" alt="">`; }, () => {}); } };
 const BASE = ["Mind", "Fury", "Calm", "Chaos"];
 const tone = i => { const L = LEG[legOf(i)]; return `--a:${DOM[L ? L.d[0] : BASE[i]]};--b:${DOM[L ? L.d[L.d.length - 1] : BASE[i]]}`; };
-const art = i => { const L = LEG[legOf(i)]; return L ? `<div class="fo" data-f="${esc(L.c.id)}" style="--fx:${FX[legOf(i)] || 0}"></div>` : ""; };
+const sigOf = i => { const L = LEG[legOf(i)], v = L ? CARDS.filter(c => c.pr === "Standard" && c.sup === "Signature" && c.z != null && fits(c, L)) : []; return v[0]; };
+const art = i => { const L = LEG[legOf(i)]; return L ? `<div class="fo" data-f="${esc(L.c.id)}" style="--fx:${FX[legOf(i)] || 0};--fy:${FY[legOf(i)] || 0}"></div>` : ""; };
 const halves = e => DUOS[e].map(i => `<div class="hf${LEG[legOf(i)] ? " leg" : ""}" style="${tone(i)}">${art(i)}</div>`).join("");
 // Tuile d'un joueur ou d'une équipe, pour les fenêtres « Qui commence ? » et « Victoire ! »
 const slide = i => {
@@ -763,10 +769,12 @@ function track(j, i, v) {
     const edge = W - (f === "mini" ? d * .14 + 4 : 12) - tw / 2, px = f === "large" && !T && solo ? -Math.min(art * .42 + tw / 2, (W - art) / 2 + art * .12) : 0;
     const c1 = T || flat || (f === "large" && solo) ? W / 2 : f === "pile" && solo ? W * .62 : edge, cx = dir > 0 ? c1 : W - c1;
     if (!T && dir < 0) j.dataset.g = 1; else delete j.dataset.g;
+    const sg = px && sigOf(i);
+    if (sg) { j.dataset.sig = 1; if (!j.querySelector(".sig")) { j.querySelector(".fo").insertAdjacentHTML("afterend", `<div class="fo sig${sg.type === "Unit" ? " un" : ""}" data-f="${esc(sg.id)}"></div>`); paint(j); } } else delete j.dataset.sig;
     const p0 = a1 + (A - st * (m - 1)) / 2, pos = k => flat ? [a0 + (A - st * (m - 1)) / 2 + k * st, H - 8 - B / 2 + (k % 2 ? -off : off)] : [cx + (k % 2 ? off : -off), H - p0 - k * st];
     j.style.setProperty("--tw", tw + "px");
     // Largeur libre pour le pseudo, jusqu'au parcours
-    const free = c1 - tw / 2, nx = T || flat || low ? W / 2 : f === "pile" ? free / 2 : W / 2 + px, x1 = dir > 0 ? nx : W - nx;
+    const free = c1 - tw / 2, nx = T || flat || low ? W / 2 : f === "pile" || (px && W < 800) ? free / 2 : W / 2 + px, x1 = dir > 0 ? nx : W - nx;
     if (T) j.style.removeProperty("--nx"); else j.style.setProperty("--nx", x1 + "px"); j.style.setProperty("--px", px + "px"); j.style.setProperty("--cw", free - 22 + "px");
     j.style.setProperty("--nw", (T ? W / 2 - tw - 60 : flat || low ? W - 16 : f === "pile" ? free - 16 : Math.min(2 * (free - nx), 2 * nx) - 20) + "px");
     el.innerHTML = '<svg aria-hidden="true"><path/><path class="ok"/></svg>' + Array.from({ length: m }, (_, k) => { const [x, y] = pos(k), n = lo + k; return `<button class="nd${n === P.but ? " but" : ""}${n < 1 || n < P.but - 4 ? "" : n < P.but - 2 ? " t1" : n < P.but ? " t2" : " t3"}" data-pt="${i}:${n}" aria-label="${n}" style="left:${(x - d / 2).toFixed(1)}px;top:${(y - d / 2).toFixed(1)}px;width:${d.toFixed(1)}px;height:${d.toFixed(1)}px;font-size:${(d * (n > 9 ? .46 : .52)).toFixed(1)}px">${n}</button>`; }).join("");
