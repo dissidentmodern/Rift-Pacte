@@ -511,11 +511,13 @@ const blank = pr => ({ leg: "", dom: [], mode: "play", q: "", fav: false, cite: 
 let S = blank(["Standard"]);
 const load = o => { S = { ...blank([]), ...o, q: o.q || "" }; if (!LEG[S.leg]) S.leg = ""; const ok = (k, v) => S[k] = [...new Set(v)].filter(x => GROUPS.find(g => g[0] === k)[2].includes(x)); ok("sup", [...S.sup, ...S.type]); ok("type", S.type); };
 // Filtres par défaut réglés par l'utilisateur : repris à chaque ouverture du site et par le logo. En rechargeant la page, on garde les filtres en cours
-let DEF = null; try { DEF = JSON.parse(localStorage.getItem("rp-filtres-defaut")); } catch (e) {}
+// La légende, ses couleurs et ses favoris n'en font jamais partie
+const noLeg = o => o && o.leg ? { ...o, leg: "", dom: [], mode: "play", fav: false } : o;
+let DEF = null; try { DEF = noLeg(JSON.parse(localStorage.getItem("rp-filtres-defaut"))); } catch (e) {}
 let again = false; try { again = !!sessionStorage.getItem("rp-visite"); sessionStorage.setItem("rp-visite", "1"); } catch (e) {}
 try { const o = JSON.parse(localStorage.getItem("rb-filtres")); if (DEF && !again) load(DEF); else if (o) load(o); } catch (e) {}
 const norm = o => JSON.stringify(Object.keys(blank([])).filter(k => k !== "q").map(k => Array.isArray(o[k]) && k !== "e" && k !== "p" && k !== "m" ? [...o[k]].sort() : o[k] ?? null));
-function drawDef() { const eq = DEF && norm(DEF) === norm(S); $("df1").textContent = t("dfs")[eq ? 2 : DEF ? 1 : 0]; $("df1").disabled = !!eq; $("df2").textContent = t("dfs")[3]; $("df2").hidden = !DEF; }
+function drawDef() { const eq = DEF && norm(DEF) === norm(noLeg(S)); $("df1").textContent = t("dfs")[eq ? 2 : DEF ? 1 : 0]; $("df1").disabled = !!eq; $("df2").textContent = t("dfs")[3]; $("df2").hidden = !DEF; }
 
 // « + Bicolores » ne sert qu'avec une seule couleur
 const mono = () => !LEG[S.leg] && S.dom.filter(d => d !== "Colorless").length === 1;
@@ -763,7 +765,7 @@ $("sb").onclick = e => { const b = e.target.closest("[data-k]"); if (b) { S[b.da
 $("chips").onclick = e => { const b = e.target.closest("button"); if (!b) return; const { x, v } = b.dataset; if (x === "leg") S.dom = []; S[x] = v ? S[x].filter(y => y !== v) : RANGES.some(r => r[0] === x) ? null : ""; go(); };
 let tm; $("q").oninput = e => { S.q = e.target.value; clearTimeout(tm); tm = setTimeout(go, 150); };
 const setDef = o => { DEF = o; try { if (o) localStorage.setItem("rp-filtres-defaut", JSON.stringify(o)); else localStorage.removeItem("rp-filtres-defaut"); } catch (e) {} drawDef(); };
-$("df1").onclick = () => { setDef(JSON.parse(JSON.stringify({ ...S, q: "" }))); toast(t("dfs")[4]); $("ok").focus({ preventScroll: true }); };
+$("df1").onclick = () => { setDef(JSON.parse(JSON.stringify({ ...noLeg(S), q: "" }))); toast(t("dfs")[4]); $("ok").focus({ preventScroll: true }); };
 $("df2").onclick = () => { setDef(null); $("df1").focus({ preventScroll: true }); };
 // Le logo ramène en haut de la page avec les filtres par défaut, ou ceux de départ (version normale) si rien n'est réglé
 $("hm").onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (DEF) load(DEF); else S = blank(["Standard"]); go(); scrollTo(0, 0); };
