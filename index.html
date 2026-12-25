@@ -97,6 +97,10 @@ h1{font-size:20px;margin:0}
 .im{display:grid;place-items:center;aspect-ratio:744/1039;border-radius:5% / 3.6%;background:var(--panel);overflow:hidden}
 .im img{width:100%;height:100%;object-fit:contain;display:block}
 .im p{margin:0;padding:8px;font-size:13px;text-align:center;color:var(--soft)}
+/* Main deck, sideboard, autres : séparation comme au compteur, double filet doré, gemme et plaque de bronze */
+.sep{--or:light-dark(#a87a1f,#d6a44c);grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:10px 0 2px;font-size:20px;min-width:0}.sep .plq{flex:none;max-width:70%;font-size:19px}
+.sep::before,.sep::after{content:"";flex:1;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 .8 11.200 6 6 11.200 .8 6z' fill='%231f6b8c' stroke='%23d6a44c' stroke-width='1.4'/%3E%3C/svg%3E") 0 1px/12px 12px no-repeat,linear-gradient(var(--or),var(--or)) 100% 5px/calc(100% - 13px) 2px no-repeat,linear-gradient(var(--or),var(--or)) 100% 10px/calc(100% - 32px) 1.300px no-repeat}.sep::after{transform:scaleX(-1)}
+@media(max-width:480px){.sep{gap:8px}.sep .plq{font-size:16px}}
 /* Autres versions de la carte : à gauche de l'étoile, et fenêtre de choix */
 .ti .vb{right:calc(9px + clamp(28px,20%,48px));color:#fff}.ti [data-s]+.vb{right:4px}.vb svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}.vb[data-on]{color:#f3dc9a}
 .cd .vb{flex:none;width:48px;height:48px;display:grid;place-items:center;padding:0;border-radius:12px;background:light-dark(#fff,#2d313a);box-shadow:inset 0 0 0 1px light-dark(#17191d30,#ffffff30),inset 0 -3px 0 #0000001f,0 2px 6px #00000033}.cd .vb svg{width:26px;height:26px}.cd .vb[data-on]{color:light-dark(#8a6a1c,#f3dc9a)}
@@ -353,7 +357,7 @@ position:relative;isolation:isolate;background:linear-gradient(170deg,#ffd9bd,#f
 <div class="wrap">
 <main>
   <header class="top g">
-    <div class="hd"><a id="hm" href="./"><img class="tete" src="tete.webp" alt="" width="96" height="96"><h1 id="logo" aria-label="Rift Pacte"><span aria-hidden="true"><i>RIFT</i> <i>PACTE</i></span></h1></a><button id="sb1"></button><div class="lg"><button id="gb" aria-expanded="false" aria-controls="gm"></button><div id="gm" hidden><button id="th" role="switch"></button><button id="tm" role="switch"></button><h2 data-t="size">Card size</h2><div class="zz" id="zz"><button id="zm"><i></i></button><div class="zr"><div id="zd"></div><input type="range" id="zi" min="0" step="1"></div><button id="zp"><i></i></button></div><h2 data-t="lang">Language</h2><div id="lm"></div></div></div></div>
+    <div class="hd"><a id="hm" href="./"><img class="tete" src="tete.webp" alt="" width="96" height="96"><h1 id="logo" aria-label="Rift Pacte"><span aria-hidden="true"><i>RIFT</i> <i>PACTE</i></span></h1></a><button id="sb1"></button><div class="lg"><button id="gb" aria-expanded="false" aria-controls="gm"></button><div id="gm" hidden><button id="th" role="switch"></button><button id="tm" role="switch"></button><button id="ts2" role="switch"></button><h2 data-t="size">Card size</h2><div class="zz" id="zz"><button id="zm"><i></i></button><div class="zr"><div id="zd"></div><input type="range" id="zi" min="0" step="1"></div><button id="zp"><i></i></button></div><h2 data-t="lang">Language</h2><div id="lm"></div></div></div></div>
     <div class="doms" id="doms"></div>
     <div class="lw"><button id="leg" aria-haspopup="dialog"></button><button id="seg" hidden></button></div>
   </header>
@@ -401,7 +405,7 @@ const LANGS = {
 };
 const TX = {
   en: {
-    lang: "Language", dark: "Switch to dark mode", light: "Switch to light mode", soon: "", filters: "Filters", close: "Close", clear: "Clear all", vOpen: x => `${x}: pick your favorite version`, vSet: x => `Favorite version: ${x}`, vShow: "Show my favorite versions", chOn: x => `Pick ${x} as your Champion`, chOff: x => `Unpin ${x} and show every Champion`, chSet: x => `Your Champion: ${x}`, chAll: "Every Champion shown", dfs: ["Save as my default filters", "Replace my default filters", "✓ These are your default filters", "Delete", "Default filters saved"], bi: "+ Dual",
+    lang: "Language", dark: "Switch to dark mode", light: "Switch to light mode", soon: "", filters: "Filters", close: "Close", clear: "Clear all", vOpen: "Pick your favorite version", secOn: "Main deck / sideboard sections", vSet: x => `Favorite version: ${x}`, vShow: "Show my favorite versions", secs: ["Main deck", "Sideboard", "Other cards"], chOn: x => `Pick ${x} as your Champion`, chOff: x => `Unpin ${x} and show every Champion`, chSet: x => `Your Champion: ${x}`, chAll: "Every Champion shown", dfs: ["Save as my default filters", "Replace my default filters", "✓ These are your default filters", "Delete", "Default filters saved"], bi: "+ Dual",
     ph: "Name, text, tag or code", search: "Search for a card", none: "None", less: "Colorless", legend: "Legend", pick: "Or pick a Legend",
     sort: "Sort by", s_e: "Energy, then name", s_n: "Name", s_m: "Might, then name", s_x: "Set and number",
     type: "Type", kw: "Keywords", sup: "Supertype", set: "Set", rar: "Rarity", pr: "Printing", tag: "Tag", art: "Artist", e: "Energy", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
@@ -412,7 +416,7 @@ const TX = {
     f2: "Rift Pacte is a free, unofficial fan-made card library for Riftbound.", legal: "Terms and privacy", href: "legal.html#en",
   },
   fr: {
-    lang: "Langue", dark: "Passer en mode nuit", light: "Passer en mode jour", soon: "cartes en anglais pour l'instant", filters: "Filtres", close: "Fermer", clear: "Tout effacer", vOpen: x => `${x} : choisir ta version préférée`, vSet: x => `Version préférée : ${x}`, vShow: "Afficher mes versions préférées", chOn: x => `Choisir ${x} comme champion`, chOff: x => `Désépingler ${x} et remettre tous les champions`, chSet: x => `Ton champion : ${x}`, chAll: "Tous les champions affichés", dfs: ["Enregistrer comme filtres par défaut", "Remplacer mes filtres par défaut", "✓ Ce sont tes filtres par défaut", "Supprimer", "Filtres par défaut enregistrés"], bi: "+ Bicolores",
+    lang: "Langue", dark: "Passer en mode nuit", light: "Passer en mode jour", soon: "cartes en anglais pour l'instant", filters: "Filtres", close: "Fermer", clear: "Tout effacer", vOpen: "Choisis ta version préférée", secOn: "Sections main deck / sideboard", vSet: x => `Version préférée : ${x}`, vShow: "Afficher mes versions préférées", secs: ["Main deck", "Sideboard", "Autres"], chOn: x => `Choisir ${x} comme champion`, chOff: x => `Désépingler ${x} et remettre tous les champions`, chSet: x => `Ton champion : ${x}`, chAll: "Tous les champions affichés", dfs: ["Enregistrer comme filtres par défaut", "Remplacer mes filtres par défaut", "✓ Ce sont tes filtres par défaut", "Supprimer", "Filtres par défaut enregistrés"], bi: "+ Bicolores",
     ph: "Nom, texte, tag ou code", search: "Rechercher une carte", none: "Aucune", less: "Incolore", legend: "Légende", pick: "Ou choisis une légende",
     sort: "Trier par", s_e: "Coût, puis nom", s_n: "Nom", s_m: "Might, puis nom", s_x: "Extension et numéro",
     type: "Type", kw: "Mots-clés", sup: "Supertype", set: "Extension", rar: "Rareté", pr: "Version", tag: "Tag", art: "Artiste", e: "Coût", p: "Power", m: "Might", stats: "Stats", min: "minimum", max: "maximum",
@@ -439,10 +443,12 @@ const title = c => c.n + (c.s ? ", " + c.s : "");
 const BAN = {}; for (const [k, duo] of [["std", false], ["duo", true]]) for (const d in BANS[k]) for (const x of BANS[k][d]) BAN[x] = [d, duo];
 for (const c of CARDS) { c.ban = BAN[title(c)]; c.lgl = c.type === "Token" || c.sup === "Token" ? [] : !c.ban ? ["std", "duo"] : c.ban[1] ? ["std", "ban"] : ["ban"]; }
 // Couleurs de la légende : activées par défaut, choix mémorisé
+let secOn = true; try { secOn = localStorage.getItem("rp-sections") !== "0"; } catch (e) {} // main deck, sideboard et autres séparés
 let tint = true; try { tint = localStorage.getItem("rp-ambiance") !== "0"; } catch (e) {}
 function drawTint() {
   $("tm").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2.1-1 1.7-2.1-.6-1.5.3-2.9 2-2.9H18a3 3 0 0 0 3-3c0-5.600-4-10-9-10z"/><circle class="d" cx="7.600" cy="11.500" r="1.300"/><circle class="d" cx="10.500" cy="7.500" r="1.300"/><circle class="d" cx="15.300" cy="8" r="1.300"/></svg>' + `<span>${t("tint")}</span>`;
   $("tm").setAttribute("aria-checked", tint);
+  $("ts2").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M5 4h6v4H5zM13 4h6v4h-6zM5 16h6v4H5zM13 16h6v4h-6z"/></svg>' + `<span>${t("secOn")}</span>`; $("ts2").setAttribute("aria-checked", secOn);
 }
 // Favoris : gardés sur l'appareil, par nom de carte (toutes ses versions). Une liste générale, et une par légende
 let FAV = new Set(); try { FAV = new Set(JSON.parse(localStorage.getItem("rp-favoris")) || []); } catch (e) {}
@@ -522,7 +528,7 @@ function test(c, skip) {
   for (const [k, , , get] of SELS) if (S[k] && !get(c).includes(S[k])) return false;
   return !words.length || words.every(w => c.find.includes(w));
 }
-let words = [], res = [], shown = 0;
+let words = [], res = [], shown = 0, secs = null;
 const SORTS = { e: ["s_e", c => c.e ?? 99], n: ["s_n", () => 0], m: ["s_m", c => c.m ?? 99], x: ["s_x", null] };
 const so = Object.keys(SETS);
 const cmp = (a, b) => rank(title(a)) - rank(title(b)) || byS(a, b);
@@ -608,7 +614,7 @@ const VER = {}; for (const c of CARDS) if (c.z != null) (VER[title(c)] ||= []).p
 let PREF = {}, prefOn = true; try { PREF = JSON.parse(localStorage.getItem("rp-versions")) || {}; prefOn = localStorage.getItem("rp-versions-off") !== "1"; } catch (e) {}
 for (const n in PREF) if (!(VER[n] || []).some(c => c.id === PREF[n])) delete PREF[n];
 const best = c => prefOn && c.pr === "Standard" && byId[PREF[title(c)]] || c;
-const verBtn = c => (VER[title(c)] || []).length < 2 ? "" : `<button class="vb" data-ver="${esc(title(c))}"${PREF[title(c)] ? " data-on" : ""} aria-label="${esc(t("vOpen")(title(c)))}" title="${esc(t("vOpen")(title(c)))}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6.500" width="11" height="14.500" rx="2"/><path d="M8 3h9.500a2 2 0 0 1 2 2v12.500"/></svg></button>`;
+const verBtn = c => (VER[title(c)] || []).length < 2 ? "" : `<button class="vb" data-ver="${esc(title(c))}"${PREF[title(c)] ? " data-on" : ""} aria-label="${esc(title(c) + ", " + t("vOpen"))}" title="${t("vOpen")}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6.500" width="11" height="14.500" rx="2"/><path d="M8 3h9.500a2 2 0 0 1 2 2v12.500"/></svg></button>`;
 let vn = null;
 function openVer(n) {
   vn = n; const v = VER[n], norm1 = v.find(c => c.pr === "Standard"), now = PREF[n] || (norm1 || v[0]).id;
@@ -667,7 +673,7 @@ function toggleFav(b) {
 }
 function more() {
   const part = res.slice(shown, shown + 60);
-  $("list").insertAdjacentHTML("beforeend", part.map((c, i) => `<div class="ti"><button data-i="${shown + i}"><div class="im">${img(c, 360)}${band(c)}</div><span>${esc(title(c))}</span></button>${stBtn(c)}${verBtn(c)}</div>`).join(""));
+  $("list").insertAdjacentHTML("beforeend", part.map((c, i) => `${secs && secs[shown + i] !== secs[shown + i - 1] ? `<h2 class="sep"><span class="plq">${t("secs")[secs[shown + i]]}</span></h2>` : ""}<div class="ti"><button data-i="${shown + i}"><div class="im">${img(c, 360)}${band(c)}</div><span>${esc(title(c))}</span></button>${stBtn(c)}${verBtn(c)}</div>`).join(""));
   shown += part.length;
   for (const p of $("list").querySelectorAll("[data-p]")) near.observe(p);
 }
@@ -682,6 +688,8 @@ function draw() {
   tops = L ? [L.c, ...cha.filter(c => !one || c === one), ...std.filter(c => c.sup === "Signature")] : [];
   tops = tops.map(best); if (S.pr.length === 1 && S.pr[0] === "Standard") res = [...new Set(res.map(best))];
   const total = res.length; res = res.filter(c => !tops.includes(c));
+  // Légende avec des favoris rangés : la liste se découpe en main deck, sideboard et autres (figé au moment du tri)
+  secs = L && secOn ? res.map(c => rank(title(c))) : null; if (secs && !secs.some(x => x < 2)) secs = null;
   const tile = (c, i) => `<div class="ti"><button data-s="${esc(c.id)}"><div class="im">${img(c)}${band(c)}</div><span>${i ? esc(title(c)) : ln}</span></button>${i ? stBtn(c) + (c.sup === "Champion" ? choBtn(c) : "") : pinBtn()}${verBtn(c)}</div>`;
   const on = keep && pc.matches && tops.length > 0; $("pins").hidden = !on; $("pins").innerHTML = on ? `<div class="pg g">${tops.map(tile).join("")}</div>` : "";
   $("list").innerHTML = tops.map((c, i) => on ? `<div class="ti ph" aria-hidden="true"><div class="im"></div><span>${i ? esc(title(c)) : ln}</span></div>` : tile(c, i)).join("") + (total ? "" : `<p class="none" style="grid-column:1/-1">${t(S.fav && ![...favs()].some(inFav) ? (L ? "nofav_l" : "nofav") : "empty")}</p>`); more();
@@ -1027,6 +1035,7 @@ function theme() {
   $("th").innerHTML += `<span>${t("night")}</span>`; $("th").setAttribute("aria-checked", n);
   document.querySelector("meta[name=theme-color]").content = n ? "#17191d" : "#ebe7de";
 }
+$("ts2").onclick = () => { secOn = !secOn; try { localStorage.setItem("rp-sections", secOn ? "1" : "0"); } catch (e) {} drawTint(); redraw(); };
 $("tm").onclick = () => { tint = !tint; try { localStorage.setItem("rp-ambiance", tint ? "1" : "0"); } catch (e) {} drawTint(); redraw(); };
 $("th").onclick = () => { root.dataset.mode = night() ? "light" : "dark"; try { localStorage.setItem("rp-theme", root.dataset.mode); } catch (e) {} };
 new MutationObserver(theme).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-mode", "lang"] });
