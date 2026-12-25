@@ -1,7 +1,7 @@
 // Réseau d'abord pour l'application (mises à jour automatiques), cache si hors ligne.
 // Les images déjà vues sont gardées pour le hors-ligne.
-const APP = "app-v77", IMG = "img-v1";
-const FILES = ["./", "index.html", "cards.js", "bans.js", "logos.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "legal.html", "tete.webp"];
+const APP = "app-v78", IMG = "img-v1";
+const FILES = ["./", "index.html", "polices.css", "cards.js", "bans.js", "logos.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "legal.html", "tete.webp"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(APP).then(c => c.addAll(FILES))); });
 self.addEventListener("activate", e => e.waitUntil(clients.claim()));
 self.addEventListener("fetch", e => {
