@@ -530,7 +530,7 @@ function test(c, skip) {
   if (S.fav && !inFav(title(c))) return false;
   if (skip !== "type" && skip !== "sup" && !kindOk(c)) return false;
   for (const [k, , , get] of GROUPS) if (k !== skip && k !== "type" && k !== "sup" && S[k].length && !get(c).some(x => S[k].includes(x))) return false;
-  for (const [k] of RANGES) if (S[k] && (c[k] == null || c[k] < S[k][0] || c[k] > S[k][1])) return false;
+  for (const [k] of RANGES) if (S[k]) { const v = k === "p" && c.e != null ? c.p || 0 : c[k]; if (v == null || v < S[k][0] || v > S[k][1]) return false; }
   for (const [k, , , get] of SELS) if (S[k] && !get(c).includes(S[k])) return false;
   return !words.length || words.every(w => c.find.includes(w));
 }
