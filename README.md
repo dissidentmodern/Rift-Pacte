@@ -1,6 +1,6 @@
 # Rift Pacte
 
-Bibliothèque de cartes Riftbound avec recherche et filtres, pour PC, tablette et téléphone.
+Bibliothèque de cartes Riftbound avec recherche, filtres, deckbuilder et compteur de points, pour PC, tablette et téléphone.
 
 Prototype. Les données et images actuelles viennent de sources communautaires et seront remplacées par celles de l'API de Riot Games avant toute diffusion.
 
