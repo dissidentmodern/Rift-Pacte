@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-ra9sBgrxmQqah6ngev73xSrEdIpkny17FD3n4viCkX0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-roYbzh89k2IrSUEGqibSHctcPU+A46XnhZnZD3ZaU20='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Rift Pacte</title>
 <meta name="robots" content="noindex">
@@ -596,15 +596,12 @@ for (const [k, , max] of RANGES) for (const s of ["lo", "hi"]) $(s + "-" + k).on
 };
 }
 
-// Les images sont rangées par paquets de 18 (i/00.json…) : on charge un paquet quand une de ses cartes approche de l'écran
+// Une image par carte (i/<id>.webp), chargée et décodée en arrière-plan quand la carte approche de l'écran
 const byId = Object.fromEntries(CARDS.map(c => [c.id, c])), packs = {}, urls = {};
-const pack = z => packs[z] ||= fetch(`i/${String(z).padStart(2, "0")}.json`).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(o => {
-  for (const k in o) urls[k] = URL.createObjectURL(new Blob([Uint8Array.from(atob(o[k]), x => x.charCodeAt(0))], { type: "image/webp" }));
-}).catch(e => { delete packs[z]; throw e; });
+const pack = c => packs[c.id] ||= (() => { const i = new Image(), u = `i/${c.id}.webp`; i.src = u; return i.decode().then(() => { urls[c.id] = u; }); })().catch(e => { delete packs[c.id]; throw e; });
 const img = c => c.z == null ? `<p><b>${esc(title(c))}</b><br>${t("noimg")}</p>` : urls[c.id] ? `<img src="${urls[c.id]}" alt="${esc(title(c))}">` : `<p data-p="${esc(c.id)}"><b>${esc(title(c))}</b><br>${t("load")}</p>`;
-const fill = p => { const c = byId[p.dataset.p]; pack(c.z).then(() => { if (p.isConnected) p.outerHTML = img(c); }, () => { p.innerHTML = `<b>${esc(title(c))}</b><br>${t("fail")}`; }); };
+const fill = p => { const c = byId[p.dataset.p]; pack(c).then(() => { if (p.isConnected) p.outerHTML = img(c); }, () => { p.innerHTML = `<b>${esc(title(c))}</b><br>${t("fail")}`; }); };
 const near = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { near.unobserve(e.target); fill(e.target); } }, { rootMargin: "500px" });
-addEventListener("claude:export", e => e.detail.setRows("#list", [...tops, ...res].map(c => ({ Carte: title(c), Code: c.code, Type: c.type, Domaines: c.d.join(" + "), Coût: c.e ?? "" }))));
 
 const stBtn = c => {
   const n = title(c), r = rank(n), L = LEG[S.leg], x = favTx(r > 1 ? "fav" : L && !r ? "side" : "unfav");
@@ -647,14 +644,15 @@ function choose(n) {
   redraw(); toast(CHO[S.leg] ? t("chSet")(n) : t("chAll")); const b = [...$("zone").querySelectorAll(".cc")].find(x => x.dataset.cc === n && x.offsetWidth); if (b) b.focus({ preventScroll: true });
 }
 const setKeep = v => { keep = v; try { localStorage.setItem("rp-collees", v ? "1" : "0"); } catch (e) {} redraw(); $("pk").focus({ preventScroll: true }); };
+const css = (e, k, v) => { if (e.style.getPropertyValue(k) !== v) e.style.setProperty(k, v); };
 function stick() {
   const zone = $("zone"), bar = document.querySelector(".bar").offsetHeight, first = $("list").querySelector(".ti"), ph = $("list").querySelectorAll(".ph");
-  zone.style.setProperty("--bh", bar - 1 + "px");
+  css(zone, "--bh", bar - 1 + "px");
   if (!first || !ph.length) return;
   // Les épinglées gardent la taille des autres cartes. Si elles prennent trop de place, seuls leurs noms restent en haut (un appui ouvre la carte)
   const m = tops.length, n = cols(zoom), w = first.offsetWidth, hgt = w * 1039 / 744 + 16, H = document.documentElement.clientHeight - bar;
   const fits = m <= n && (hgt <= H * .5 || (n > m && hgt <= H * .82)), c = $("pins").classList;
-  zone.style.setProperty("--pw", w + "px"); c.toggle("txt", !fits);
+  css(zone, "--pw", w + "px"); c.toggle("txt", !fits);
   c.toggle("up", fits ? zone.getBoundingClientRect().top < bar - 8 : ph[ph.length - 1].getBoundingClientRect().bottom < bar + 58);
 }
 addEventListener("scroll", stick, { passive: true });
@@ -820,7 +818,7 @@ const keepP = () => { try { localStorage.setItem("rp-score", JSON.stringify(P));
 const turned = () => P.tour ?? (innerHeight > innerWidth && matchMedia("(pointer:coarse)").matches);
 let sure = false, opt = false, wake = null;
 const awake = async () => { try { wake = await navigator.wakeLock.request("screen"); } catch (e) {} };
-const paint = el => { for (const f of el.querySelectorAll(".fo")) { const c = byId[f.dataset.f]; if (c.z != null) pack(c.z).then(() => { const im = `<img src="${urls[c.id]}" alt="">`; f.innerHTML = f.classList.contains("fd") ? `<div class="pn mg">${im}</div><div class="pn md">${im}</div><div class="pn">${im}</div>` : im; }, () => {}); } };
+const paint = el => { for (const f of el.querySelectorAll(".fo")) { const c = byId[f.dataset.f]; if (c.z != null) pack(c).then(() => { const im = `<img src="${urls[c.id]}" alt="">`; f.innerHTML = f.classList.contains("fd") ? `<div class="pn mg">${im}</div><div class="pn md">${im}</div><div class="pn">${im}</div>` : im; }, () => {}); } };
 const BASE = ["Mind", "Fury", "Calm", "Chaos"];
 const tone = i => { const L = LEG[legOf(i)]; return `--a:${DOM[L ? L.d[0] : BASE[i]]};--b:${DOM[L ? L.d[L.d.length - 1] : BASE[i]]}`; };
 const sigOf = i => { const L = LEG[legOf(i)], v = L ? CARDS.filter(c => c.pr === "Standard" && c.sup === "Signature" && c.z != null && fits(c, L)) : []; return v[0]; };

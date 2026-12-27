@@ -1,14 +1,14 @@
 // Réseau d'abord pour l'application (mises à jour automatiques), cache si hors ligne.
-// Les images déjà vues sont gardées pour le hors-ligne.
-const APP = "app-v91", IMG = "img-v1";
-const FILES = ["./", "index.html", "polices.css", "cards.js", "bans.js", "logos.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "legal.html", "tete.webp"];
+// Une image de carte ne change pas : déjà vue, elle vient de l'appareil sans repasser par le réseau.
+const APP = "app-v92", IMG = "img-v2";
+const FILES = ["./", "index.html", "polices.css", "cards.js", "bans.js", "logos.js", "manifest.webmanifest", "icon-192.png", "legal.html", "tete.webp"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(APP).then(c => c.addAll(FILES))); });
-self.addEventListener("activate", e => e.waitUntil(clients.claim()));
+// Les caches des anciennes versions sont supprimés, pour ne pas remplir l'appareil
+self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== APP && x !== IMG).map(x => caches.delete(x)))).then(() => clients.claim())));
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
-  if (r.method !== "GET") return;
-  if (u.origin === location.origin) e.respondWith(app(r));
-  else if (r.destination === "image") e.respondWith(image(r));
+  if (r.method !== "GET" || u.origin !== location.origin) return;
+  e.respondWith(u.pathname.endsWith(".webp") && u.pathname.includes("/i/") ? image(r) : app(r));
 });
 async function app(r) {
   const c = await caches.open(APP);
@@ -23,9 +23,7 @@ async function app(r) {
 async function image(r) {
   const c = await caches.open(IMG), hit = await c.match(r.url);
   if (hit) return hit;
-  try {
-    const a = await fetch(r.url, { mode: "cors", credentials: "omit" });
-    if (a.ok) { c.put(r.url, a.clone()).catch(() => {}); return a; }
-  } catch (err) { /* serveur sans CORS : image affichée, mais pas gardée */ }
-  return fetch(r);
+  const a = await fetch(r);
+  if (a.ok) c.put(r.url, a.clone()).catch(() => {});
+  return a;
 }

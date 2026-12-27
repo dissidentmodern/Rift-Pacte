@@ -6,7 +6,7 @@ Prototype. Les données et images actuelles viennent de sources communautaires e
 
 - `index.html` : l'application
 - `cards.js` : les données des cartes
-- `i/` : les images, par paquets de 18
+- `i/` : les images, une par carte
 - `sw.js` : fonctionnement hors ligne
 
 Rift Pacte was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.
