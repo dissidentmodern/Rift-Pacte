@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-5zW2Jpl6ma9Pakm+rTCulFqpAOj5eFvP3FLoJF/67MA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-tuiZyAqaNAJdsHAxW2YmV1leLtlGPFRVRbxgmJj1WY8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Rift Pacte</title>
 <meta name="robots" content="noindex">
@@ -2170,7 +2170,7 @@ function muBad(z) {
   for (const k of ["o", "i"]) for (const n in z[k]) if (z[k][n][1] > muMax(z, k, n)) r.push(X.miss(n, muMax(z, k, n)));
   const c = z.c; if (c && (dek.main[c] || 0) + (z.i[c]?.[0] || 0) < 1) r.push(X.noCh(c)); if (z.f && !dek.bf.includes(z.f)) r.push(X.noBf(z.f)); return r;
 }
-function drawMu() {
+function drawMu() { if (!$("dzs").open) tipM("");
   const X = w1("mu"), all = [...(dek.mu || []).filter(m => m.l).sort((a, b) => muName(a.l).localeCompare(muName(b.l)) || a.l.localeCompare(b.l)), muOf("") || MU0("")];
   if (muF !== dek.id) { muF = dek.id; MUO = new Set(wide.matches || all.length < 2 ? all.map(m => m.l) : []); }
   const chs = [...new Set([...Object.keys(dek.main), ...Object.keys(dek.side)])].filter(n => canCho(n, dek.leg)).sort(), opt = (v, l, cur) => `<option value="${esc(v)}"${cur === v ? " selected" : ""}>${esc(l)}</option>`;
@@ -2183,7 +2183,7 @@ const muFocus = (l, q) => [...$("dzu").querySelectorAll(".mcd")].find(x => x.dat
 $("dzu").onclick = e => {
   const b = e.target.closest("button"); if (!b) return; const l = b.closest(".mcd")?.dataset.ml, k = b.dataset.mk, c = b.dataset.mc;
   if (k !== "del" && muSure) { muSure = ""; if (!k && !b.dataset.mz) drawMu(); }
-  if (b.dataset.see) return seeMu(b.dataset.see);
+  tipM(""); if (b.dataset.see) return seeMu(b.dataset.see);
   if (b.dataset.mz) return openMp(l, c, b.dataset.mz);
   if (k === "print") return muPrint();
   if (k === "add") { onLeg = n => { onLeg = null; if (!muOf(n)) { const d = muOf(""), m = muGet(n); if (d) Object.assign(m, JSON.parse(JSON.stringify({ ...d, l: n, t: "", n: "" }))); keepDek(); } MUO.add(n); drawMu(); muShow(n); }; return openLeg(null); }
@@ -2210,16 +2210,18 @@ function drawMp() {
   S.innerHTML = `<div class="vh1 mph">${l ? `<i data-art="${esc(best(LEG[l].c).id)}"></i>` : ""}<h2>${esc(muName(l))} · ${X[c]}${m.t ? `<small>${esc(m.t)}</small>` : ""}</h2><button data-x1="1">${t("close")}</button></div><div class="bx1 mpk">${vuBar(VM, "mpv")}<div class="sgz" role="group" aria-label="${X.t}">${["o", "i"].map(q => `<button data-mt="${q}" aria-pressed="${k === q}">${q === "o" ? "Main deck" : "Sideboard"} <b>${q === "o" ? "−" : "+"}${muQ(muSum(z[q]))}</b></button>`).join("")}</div><div class="mp2">${list("o", "main", X.noMain)}${list("i", "side", X.noSide)}</div><div class="mpf"><p class="mpe${bad.length ? " ko" : ""}" role="status">${bad.length ? esc(bad[0]) : muNil(z) ? "" : X.ok}</p><p class="nk">${X.softN}</p></div></div><div id="dzt2" aria-hidden="true" hidden></div>`;
   strips(S); for (const x of S.querySelectorAll("[data-p]")) fill(x); [...S.querySelectorAll(".mpl")].forEach((x, i) => { x.scrollTop = top[i] || 0; }); S.scrollTop = y;
 }
-// Carte agrandie au survol, en liste et en piles : à droite du main deck, à gauche du sideboard
+// Carte agrandie au survol : dans la fenêtre de choix (liste et piles) et sur les lignes des fiches
 let tipMn = "";
 function tipM(n, r) {
-  const T = $("dzt2"); if (!T) return; if (!n) { tipMn = ""; T.hidden = true; return; } if (n === tipMn) return; tipMn = n; const c = face(n);
-  if (c.z == null) return; pack(c).then(() => {
+  const T = $("dzs").open && $("dzt2") || $("dzh"); if (!n) { tipMn = ""; T.hidden = true; return; } if (n === tipMn) return; tipMn = n; const c = face(n);
+  if (c.z == null) return; T.className = ""; pack(c).then(() => {
     if (tipMn !== n || !r.isConnected || !T.isConnected) return; T.innerHTML = `<img src="${urls[c.id]}" alt="">`; T.hidden = false; const b = r.getBoundingClientRect(), w = T.offsetWidth, h = T.offsetHeight, R = b.right + 12 + w < innerWidth - 8;
-    T.style.left = (R && (r.dataset.mz === "o" || b.left - w - 12 < 8) ? b.right + 12 : Math.max(8, b.left - w - 12)) + "px"; T.style.top = Math.max(8, Math.min(innerHeight - h - 8, b.top + 22 - h / 2)) + "px";
+    T.style.left = (R && (r.dataset.mz !== "i" || b.left - w - 12 < 8) ? b.right + 12 : Math.max(8, b.left - w - 12)) + "px"; T.style.top = Math.max(8, Math.min(innerHeight - h - 8, b.top + 22 - h / 2)) + "px";
   }, () => {});
 }
 $("dzs").addEventListener("mouseover", e => { if (!$("dzt2") || !matchMedia("(hover:hover)").matches) return; const r = VM.v === "grid" ? null : e.target.closest("[data-mn]"); tipM(r ? r.dataset.mn : "", r); });
+$("dzu").addEventListener("mouseover", e => { if (!matchMedia("(hover:hover)").matches) return; const r = e.target.closest(".mln"); tipM(r ? r.dataset.see : "", r); });
+$("dzu").addEventListener("mouseleave", () => tipM("")); addEventListener("scroll", () => { if (tipMn) tipM(""); }, { passive: true });
 $("dzs").addEventListener("mouseleave", () => tipM("")); $("dzs").addEventListener("scroll", () => tipM(""), true);
 $("dzs").addEventListener("contextmenu", e => { const r = e.target.closest("[data-mn]"); if (!r || !matchMedia("(hover:hover)").matches) return; e.preventDefault(); const b = r.querySelector('[data-md="-1"]'); if (!b.disabled) stepMp(b); });
 $("dzs").addEventListener("change", e => { const k = e.target.dataset.vu; if (!k || !MP) return; vuSet(VM, k, e.target.value); drawMp(); $("mpv" + k).focus({ preventScroll: true }); });
