@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-91DXxu94EOM9bGVtCxC4WzLrHlhOUtrYCcxLaS/3xX0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-M+HQ85RwTGs5UxwPLkbcajV9AM3vxGUXEvxD9VJZRFk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Rift Pacte</title>
 <meta name="robots" content="noindex">
@@ -1418,8 +1418,8 @@ if (d.rune) { runes(d.rune, +d.r1); $("dzb").querySelector(`[data-rune=${d.rune}
 if (d.only) { if (drawer()) close(); S.type = [d.only]; S.sup = []; go(); return; }
 if (d.act === "mu") { if (drawer()) close(); return nav("#side=" + dek.id); }
 if (d.act === "calc") { if (drawer()) close(); return nav("#labs=" + dek.id); } if (d.act === "stats") return openStats(); if (d.act === "share") return openShare();
-if (d.act === "keep") { const D = readDeck({ ...dek, id: "", name: freeName(dek.name) }); DEKS.unshift(D); saveDeks(); toast(w1("kept")); if (drawer()) close(); return nav("#deck=" + D.id); }
-if (d.act === "dup") { const D = readDeck({ ...JSON.parse(JSON.stringify(dek)), id: "", name: freeName(dek.name) }); DEKS.unshift(D); saveDeks(); toast(w1("dupd")(D.name)); if (drawer()) close(); return nav("#deck=" + D.id); }
+if (d.act === "keep") { const D = readDeck({ ...dek, id: "", vi: "", name: freeName(dek.name) }); DEKS.unshift(D); saveDeks(); toast(w1("kept")); if (drawer()) close(); return nav("#deck=" + D.id); }
+if (d.act === "dup") { const D = readDeck({ ...JSON.parse(JSON.stringify(dek)), id: "", vi: "", name: freeName(dek.name) }); DEKS.unshift(D); saveDeks(); toast(w1("dupd")(D.name)); if (drawer()) close(); return nav("#deck=" + D.id); }
 if (d.act === "del") { if (!sureDel) { sureDel = true; drawPanel(); $("dzb").querySelector("[data-act=del]").focus({ preventScroll: true }); return; } sureDel = false; DEKS = DEKS.filter(x => x !== dek); saveDeks(); cleanBg(); toast(w1("gone")); if (drawer()) close(); nav("#decks"); }
 };
 $("dzp").addEventListener("input", e => { if (e.target.id === "dzn") { dek.name = e.target.value.trim().slice(0, 40) || LEG[dek.leg].tag; keepDek(); $("dzo").querySelector("b").textContent = dek.name; } });
@@ -1448,7 +1448,7 @@ const X = w1("tri"), V = w1("vu"); tipM("");
 $("dzl").innerHTML = `<div class="lt1"><h2>${w1("mine")}</h2><button class="im1" data-new="imp">${w1("im").b}</button><button class="go1" data-new="1">${w1("new")}</button></div><div class="vu1 vud"><select id="dzvd" aria-label="${V.l.v}" title="${V.l.v}">${["list", "grid"].map(v => `<option value="${v}"${v === vuD ? " selected" : ""}>${V.v[v]}</option>`).join("")}</select></div>${cat("T:trios", X.t, 0, TRIOS.length)}<div class="mhd"><p class="nk">${X.note}</p><button class="im1" data-tq="add">${X.add}</button></div><div class="trs">${TRIOS.map(trioBox).join("")}</div></section>${cat("T:decks", X.decks, 1, DEKS.length)}<div class="lg1 ${vuD}">${DEKS.map(D => dkTile(D)).join("")}</div>${DEKS.length ? "" : `<p class="none">${w1("nodeck")}</p>`}</section>`;
 strips($("dzl")); for (const x of $("dzl").querySelectorAll("[data-p]")) fill(x); frames();
 }
-const frames = () => { for (const x of $("dzl").querySelectorAll(".dzt")) if (x.clientWidth) cadre(x, [0, 0, 0, 0]); };
+const frames = (E = $("dzl")) => { const by = {}; for (const [x, w, h] of [...E.querySelectorAll(".dzt")].map(x => [x, x.clientWidth, x.clientHeight])) if (w) (by[w + "," + h] ||= []).push(x); for (const [a, ...L] of Object.values(by)) { cadre(a, [0, 0, 0, 0]); const c = a.querySelector(":scope > .cad"); for (const x of L) { const o = x.querySelector(":scope > .cad"); if (o?.dataset.k === c.dataset.k) continue; o?.remove(); x.append(c.cloneNode(true)); } } };
 addEventListener("resize", () => { if (cv === "#decks") frames(); });
 const trEl = (q, x) => $("dzl").querySelector(`[data-t1="${q}"] ${x}`)?.focus({ preventScroll: true });
 $("dzl").onclick = e => {
