@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-AzcQ5MgDcb4lAZILgrxM+VwoLIsXQ7GtLp+w3CmS9eM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-tIb50EY7OqWwmSwJaasbcZ5WQmOLB9gNFndGN1l6rOQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Rift Pacte</title>
 <meta name="robots" content="noindex">
@@ -2030,7 +2030,7 @@ if (tipMn !== n || !r.isConnected || !T.isConnected) return; T.innerHTML = `<img
 T.style.left = (R && (r.dataset.mz !== "i" || b.left - w - 12 < 8) ? b.right + 12 : Math.max(8, b.left - w - 12)) + "px"; T.style.top = Math.max(8, Math.min(innerHeight - h - 8, b.top + 22 - h / 2)) + "px";
 }, () => {});
 }
-$("dzs").addEventListener("mouseover", e => { if (!MP || !$("dzt2") || !matchMedia("(hover:hover)").matches) return; const r = VM.v === "grid" ? null : e.target.closest("[data-mn]"); tipM(r ? r.dataset.mn : "", r); });
+$("dzs").addEventListener("mouseover", e => { if (!MP || !$("dzt2") || !matchMedia("(hover:hover)").matches) return; const r = e.target.closest("[data-mn]"); tipM(r ? r.dataset.mn : "", r); });
 $("dzu").addEventListener("mouseover", e => { if (!matchMedia("(hover:hover)").matches) return; const r = e.target.closest(".mln"); tipM(r ? r.dataset.see : "", r); });
 $("dzu").addEventListener("mouseleave", () => tipM("")); addEventListener("scroll", () => { if (tipMn) tipM(""); }, { passive: true });
 $("dzs").addEventListener("mouseleave", () => tipM("")); $("dzs").addEventListener("scroll", () => tipM(""), true);
