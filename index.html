@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-tIb50EY7OqWwmSwJaasbcZ5WQmOLB9gNFndGN1l6rOQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-yjArmHKuTwNMpr0GZniXX7GW8DyMsdBbWkZXbm7Frnc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Rift Pacte</title>
 <meta name="robots" content="noindex">
@@ -1195,7 +1195,7 @@ const mz = z => Object.fromEntries(Object.entries(z || {}).filter(([n, q]) => st
 const mu = (Array.isArray(o.mu) ? o.mu : []).filter((m, i, A) => m && typeof m.l === "string" && (m.l === "" || Object.hasOwn(LEG, m.l)) && A.findIndex(x => x?.l === m.l) === i).map(m => ({ l: m.l, t: String(m.t || "").slice(0, 40), n: String(m.n || "").slice(0, 1500), a: mc(m.a), b: mc(m.b) })); if (mu.length) D.mu = mu; // plans de la page Matchups
 if (VISI.includes(o.vi) && o.vi !== VISI[0]) { D.vi = o.vi; if (o.vi === "some") D.vp = String(o.vp || "").slice(0, 200); } // qui pourra voir le deck
 if (o.cho && canCho(o.cho, o.leg)) { D.cho = o.cho; D.main[o.cho] ||= 1; }
-const a = Math.max(0, Math.min(NRUNE, Math.floor(o.runes?.[L.d[0]] ?? NRUNE / 2))); D.runes[L.d[0]] = L.d[1] ? a : NRUNE; if (L.d[1]) D.runes[L.d[1]] = NRUNE - a;
+const a = Math.max(0, Math.min(NRUNE, Math.floor(o.runes?.[L.d[0]] ?? NRUNE - (o.runes?.[L.d[1]] ?? NRUNE / 2)))); D.runes[L.d[0]] = L.d[1] ? a : NRUNE; if (L.d[1]) D.runes[L.d[1]] = NRUNE - a;
 return D;
 }
 let DEKS = []; try { DEKS = (JSON.parse(localStorage.getItem("rp-decks")) || []).map(o => { try { return readDeck(o); } catch (e) { return null; } }).filter(Boolean); } catch (e) {}
@@ -1555,7 +1555,7 @@ const codeDeck = D => { const L = LEG[D.leg], all = [[title(L.c), 1], ...Object.
 const linkDeck = D => SITE + "#d=" + codeDeck(D) + "&name=" + encodeURIComponent(D.name);
 const flat1 = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘`´]/g, "'").replace(/[–—]/g, "-").toLowerCase().replace(/\s+/g, " ").trim();
 let NAMES = null;
-const nameIx = () => { if (NAMES) return NAMES; const m = new Map(), one = new Map(); for (const n in VER) { const c = std1(n); if (c.sup === "Token") continue; m.set(flat1(n), n); if (c.type === "Legend") for (const g of c.tags) m.set(flat1(g + ", " + n), n); const k = flat1(c.n); one.set(k, one.has(k) && one.get(k) !== n ? null : n); } for (const [k, n] of one) if (n && !m.has(k)) m.set(k, n); return NAMES = m; };
+const nameIx = () => { if (NAMES) return NAMES; const m = new Map(), one = new Map(); for (const n in VER) { const c = std1(n); if (c.sup === "Token") continue; m.set(flat1(n), n); if (c.type === "Legend") for (const g of c.tags) for (const y of [n, c.n]) if (y === n || !m.has(flat1(g + ", " + y))) m.set(flat1(g + ", " + y), n); const k = flat1(c.n); one.set(k, one.has(k) && one.get(k) !== n ? null : n); } for (const [k, n] of one) if (n && !m.has(k)) m.set(k, n); return NAMES = m; };
 const HEAD = { legend: "leg", legends: "leg", champion: "cho", "chosen champion": "cho", maindeck: "main", "main deck": "main", main: "main", deck: "main", battlefield: "bf", battlefields: "bf", rune: "runes", runes: "runes", "rune deck": "runes", side: "side", sideboard: "side" };
 function buildDeck(rows, name) {
 const o = { main: {}, side: {}, runes: {}, bf: [], leg: "", cho: "" }, out = [], X = w1("im"); let run = 0;
