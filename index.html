@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-X6WuMlPf+Ib07a12Fv7KcUHv+iQI6IU4UN+LOahjoG0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-6+tQBcouOS4DaDTNltN2Gws5LjEws+5kpylGMGXkUuY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Rift Pacte</title>
 <meta name="robots" content="noindex">
@@ -554,7 +554,7 @@ position:relative;isolation:isolate;background:linear-gradient(170deg,#ffd9bd,#f
 <script>{
 const $ = i => document.getElementById(i);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
-const flat = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’]/g, "'");
+const flat = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’‘ʼ`´]/g, ""); // apostrophes ignorées : kaisa, kai'sa et kai’sa se valent
 const svg = s => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40">${s}</svg>`);
 const LANGS = {
 en: { name: "English", cards: true, flag: svg('<clipPath id="a"><path d="M30 20h30v20zv20H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40m0-40L0 40"/><path stroke="#c8102e" stroke-width="5" clip-path="url(#a)" d="m0 0 60 40m0-40L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/>') },
@@ -886,7 +886,7 @@ const go = () => { draw(); const y = document.querySelector(".top").offsetHeight
 const flip = (a, v) => a.includes(v) ? a.filter(x => x !== v) : [...a, v];
 $("doms").onclick = e => { const b = e.target.closest("button"); if (b && dek) { S.dom = flip(S.dom, b.dataset.d); go(); } else if (b) { S.leg = ""; S.dom = flip(S.dom, b.dataset.d); if (!mono()) S.mode = "play"; go(); } };
 const setLeg = n => { S.leg = n; S.dom = n ? [...LEG[n].d] : []; S.mode = "play"; go(); };
-const findLeg = () => { const w = flat($("lq").value.trim()); let k = 0; for (const b of $("ll").children) { b.hidden = !!w && (!b.dataset.n || !flat(b.innerText || b.textContent).includes(w)) || who === null && !!onLeg && !b.dataset.n; if (!b.hidden) k++; } $("ln").hidden = k > 0; };
+const findLeg = () => { const w = flat($("lq").value).split(/\s+/).filter(Boolean); let k = 0; for (const b of $("ll").children) { const l = flat(b.innerText || b.textContent); b.hidden = !!w.length && (!b.dataset.n || !w.every(x => l.includes(x))) || who === null && !!onLeg && !b.dataset.n; if (!b.hidden) k++; } $("ln").hidden = k > 0; };
 let onLeg = null; // choix d'une légende pour un nouveau deck
 let who = null; // joueur du compteur dont on choisit le nom et la légende ; null : légende des cartes
 const openLeg = i => {
@@ -1561,9 +1561,9 @@ const byCode = {}; for (const c of CARDS) { const x = cut1(c.code); if (x && c.z
 const codeOf = n => { const L = [face(n), ...(VER[n] || []).filter(c => c.pr === "Standard").sort((a, b) => (cut1(a.code)?.s ?? 99) - (cut1(b.code)?.s ?? 99))], c = std1(n).type === "Rune" || !cut1(L[0].code) ? L.slice(1).find(x => cut1(x.code)) || L[0] : L[0]; return glue1(cut1(c.code)); };
 const codeDeck = D => { const L = LEG[D.leg], all = [[title(L.c), 1], ...Object.entries(D.main), ...D.bf.map(n => [n, 1]), ...L.d.filter(d => D.runes[d]).map(d => [d + " Rune", D.runes[d]])], z = l => l.map(([n, q]) => [codeOf(n), q]); return encDeck(z(all), z(Object.entries(D.side)), D.cho ? codeOf(D.cho) : ""); };
 const linkDeck = D => SITE + "#d=" + codeDeck(D) + "&name=" + encodeURIComponent(D.name);
-const flat1 = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘`´]/g, "'").replace(/[–—]/g, "-").toLowerCase().replace(/\s+/g, " ").trim();
-let NAMES = null;
-const nameIx = () => { if (NAMES) return NAMES; const m = new Map(), one = new Map(); for (const n in VER) { const c = std1(n); if (c.sup === "Token") continue; m.set(flat1(n), n); if (c.type === "Legend") for (const g of c.tags) for (const y of [n, c.n]) if (y === n || !m.has(flat1(g + ", " + y))) m.set(flat1(g + ", " + y), n); const k = flat1(c.n); one.set(k, one.has(k) && one.get(k) !== n ? null : n); } for (const [k, n] of one) if (n && !m.has(k)) m.set(k, n); return NAMES = m; };
+const flat1 = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’‘ʼ`´]/g, "").replace(/[–—]/g, "-").toLowerCase().replace(/\s+/g, " ").trim();
+let NAMES = null; const loose = x => "~" + flat1(x).replace(/[^a-z0-9]/g, ""); // dernier recours : lettres et chiffres seulement (Kai Sa, Dorans-Blade)
+const nameIx = () => { if (NAMES) return NAMES; const m = new Map(), one = new Map(); for (const n in VER) { const c = std1(n); if (c.sup === "Token") continue; m.set(flat1(n), n); if (c.type === "Legend") for (const g of c.tags) for (const y of [n, c.n]) if (y === n || !m.has(flat1(g + ", " + y))) m.set(flat1(g + ", " + y), n); const k = flat1(c.n); one.set(k, one.has(k) && one.get(k) !== n ? null : n); } for (const [k, n] of one) if (n && !m.has(k)) m.set(k, n); const lo = new Map(); for (const [k, n] of m) { const l = loose(k); lo.set(l, lo.has(l) && lo.get(l) !== n ? null : n); } for (const [l, n] of lo) if (n) m.set(l, n); return NAMES = m; };
 const HEAD = { legend: "leg", legends: "leg", champion: "cho", "chosen champion": "cho", maindeck: "main", "main deck": "main", main: "main", deck: "main", battlefield: "bf", battlefields: "bf", rune: "runes", runes: "runes", "rune deck": "runes", side: "side", sideboard: "side" };
 function buildDeck(rows, name) {
 const o = { main: {}, side: {}, runes: {}, bf: [], leg: "", cho: "" }, out = [], X = w1("im"); let run = 0;
@@ -1594,7 +1594,7 @@ for (let l of x.split(/\r?\n/)) {
 l = l.replace(/^[\s•*-]+/, "").trim(); if (!l) continue; const h = /^([A-Za-z ]+?)\s*(?:\(\d+\))?\s*:\s*(.*)$/.exec(l), k = HEAD[flat1((h ? h[1] : l).replace(/\s*\(\d+\)$/, ""))];
 if (k) { z = k; l = h ? h[2].trim() : ""; if (!l) continue; }
 const m = /^(\d+)\s*[x×]?\s+(.+)$/i.exec(l) || /^(\d+)[x×]\s*(.+)$/i.exec(l), e = m ? null : /^(.+?)\s*[x×]\s*(\d+)$/i.exec(l), nm = (m ? m[2] : e ? e[1] : l).trim(), q = +(m ? m[1] : e ? e[2] : 1);
-const code = /[([]?\b([A-Z]{3}-(?:SP|R)?\d+[a-z*]?)(?:\/\d+)?[)\]]?\s*$/.exec(nm), n = ix.get(flat1(nm)) || code && (ix.get(flat1(nm.slice(0, code.index))) || cut1(code[1]) && byCode[glue1(cut1(code[1]))] && title(byCode[glue1(cut1(code[1]))]));
+const code = /[([]?\b([A-Z]{3}-(?:SP|R)?\d+[a-z*]?)(?:\/\d+)?[)\]]?\s*$/.exec(nm), n = ix.get(flat1(nm)) || ix.get(loose(nm)) || code && (ix.get(flat1(nm.slice(0, code.index))) || ix.get(loose(nm.slice(0, code.index))) || cut1(code[1]) && byCode[glue1(cut1(code[1]))] && title(byCode[glue1(cut1(code[1]))]));
 rows.push({ n, q, z, raw: l });
 }
 return buildDeck(rows, "");
