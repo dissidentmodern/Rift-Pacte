@@ -1,0 +1,22 @@
+# Poste NOUVEAUTES.md dans le salon Discord de la bêta, seulement quand ce fichier change
+name: Discord
+on:
+  push:
+    branches: [main]
+    paths: [NOUVEAUTES.md]
+permissions: {}
+jobs:
+  message:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          HOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          set -euo pipefail
+          [ -n "$HOOK" ] || { echo "Secret DISCORD_WEBHOOK absent"; exit 1; }
+          curl -fsS --retry 5 --retry-all-errors "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/NOUVEAUTES.md" -o m.md
+          n=$(wc -m < m.md); [ "$n" -gt 0 ] && [ "$n" -le 2000 ] || { echo "Message vide ou trop long : $n"; exit 1; }
+          jq -Rs '{content: ., flags: 4, allowed_mentions: {parse: []}}' m.md > m.json
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d @m.json "$HOOK?wait=true")
+          echo "Discord : $code"; [ "$code" = 200 ]
