@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-PH4q7TfpfOfTX91qiY+OL7RZvZska8nY/pCvDNnWihY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-A6TnVvNObqBA+0aIbiMSdtyusou24wRu2Q9Dm7CWP94='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Rift Pacte bêta</title>
 <meta name="robots" content="noindex">
@@ -542,6 +542,8 @@ position:relative;isolation:isolate;background:linear-gradient(170deg,#ffd9bd,#f
 .tml1.rk{flex-wrap:wrap;padding:8px 0}.tml1.rk p{display:flex;gap:6px;margin:0}.tml1.rk .im1{min-height:40px;padding:0 12px;font-size:14px}.cpk{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin-top:8px;padding:8px 12px;border-radius:12px;background:#0f1115;box-shadow:inset 0 0 0 1px #ffffff24;color:#fff;text-align:left;font-weight:600}.cpk small{display:block;color:#f3dc9a;font-size:13px;font-weight:400}@media(hover:hover){.cpk:hover{box-shadow:inset 0 0 0 1px #f3dc9a}}.fl1 small{color:var(--soft);font-weight:400}@media(max-width:600px){.tml1.rk>span{flex:1 1 100%}.tml1.rk p{flex:1}.tml1.rk .im1{flex:1}}
 #dzs.amb .tft{background:light-dark(#fff,#17191d)}#dzs.amb .tck small{color:var(--ink)}
 img.avt{padding:0!important}
+#dzs.amb.pbg .tft{background:#17191d}#dzs.amb.pbg{background:linear-gradient(90deg,#0c0d10c7,#0c0d109e 50%,#0c0d1099 75%,#0c0d10a6),var(--pa) 50% 10%/auto 185% no-repeat #17191d}.pbg :is(.fl1>span:first-child,.tmw h3,.tmw .nk,.tml1,.tml1 small,.im1){color:#fff;text-shadow:0 1px 3px #000,0 0 10px #000}.pbg :is(.fld,textarea){background:#0f1115d9!important}.pbg .tmw .im1{background:#16181de6}
+@media(orientation:landscape) and (max-height:560px){#dzs.amb.pbg{background-size:auto,130% auto}}
 </style>
 </head>
 <body>
@@ -2478,7 +2480,10 @@ if (TW.s === "pro") return hd(X1("mine3")) + `<div class="bx1 tmw">${seg}<div cl
 if (TW.s === "fr") return hd(X1("mine3")) + `<div class="bx1 tmw">${seg}${valid() ? frSec() : verB()}</div>`;
 return hd(X1("mine3")) + `<div class="bx1 tmw">${seg}${row(X1(TM.ok ? "verY" : "verX"), "", TM.ok ? "" : `<button class="go1" data-ac="val">${X1("verB")}</button>`)}<h3>${X1("secu")}</h3>${["Discord", "Google", "E-mail"].map(x => row(x, X1("soon"))).join("")}${row(X1("ses"), X1("soon"))}<h3>${X1("blk")}</h3>${TM.b.map(x => row(esc(x.n), x.t ? esc(x.t) : "", `<button class="im1" data-tm="unb" data-c1="${esc(x.i)}">${X1("unB")}</button>`)).join("") || `<p class="nk">${X1("noBlk")}</p>`}<button class="im1 tmw1 acl" data-ac="out">${X1("outB")}</button><button class="tdl" data-tm="dela">${X1("delA")}</button></div>`;
 }
-function proTint() { const p = TW?.v === "me" ? TW.d : TW?.v === "pro" && (TW.u === "u1" || proOf(TW.u).pub) ? proOf(TW.u) : null, l = p && LEG[p.fav] ? p.fav : ""; if (l) muTint(l); else $("dzs").classList.remove("amb"); }
+$("dzs").addEventListener("close", () => { const S = $("dzs"); if (S.open) return; S.classList.remove("pbg"); delete S.dataset.pa; });
+function proTint() { const p = TW?.v === "me" ? TW.d : TW?.v === "pro" && (TW.u === "u1" || proOf(TW.u).pub) ? proOf(TW.u) : null, l = p && LEG[p.fav] ? p.fav : ""; const S = $("dzs"); if (l) muTint(l); else S.classList.remove("amb");
+const c = l && TW.v === "me" && best(LEG[l].c), k = c ? c.id : ""; if (S.dataset.pa === k) return; S.dataset.pa = k; S.classList.remove("pbg"); // Mon profil : l'illustration de la légende favorite en fond
+if (c && c.z != null) pack(c).then(() => { if (S.dataset.pa === k) { S.style.setProperty("--pa", `url("${urls[k]}")`); S.classList.add("pbg"); } }, () => {}); }
 const ACV = ["dela", "signup", "login", "pro", "rep", "blo", "me"];
 const proSync = () => { for (const T of TM.t) for (const m of T.m) if (m.i === "u1") m.n = TM.p.n; };
 const block = (i, n, t) => { if (!isB(i)) TM.b.push({ i, n, t }); TM.f = TM.f.filter(x => x.i !== i); };
