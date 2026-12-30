@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-yjArmHKuTwNMpr0GZniXX7GW8DyMsdBbWkZXbm7Frnc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-tV+F4xXjRjQa7nNBhTC9OZ5Rj99ZTPyzrADVrpKeE+A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Rift Pacte</title>
 <meta name="robots" content="noindex">
@@ -501,6 +501,7 @@ position:relative;isolation:isolate;background:linear-gradient(170deg,#ffd9bd,#f
 .tpo span{white-space:nowrap}@media(max-width:359px){.tr3.grid .tpo span{display:none}}
 .mpk h3 .sep.s2{--or:#b8703a}@media(min-width:760px){.sq3.z3{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.sq3.z3 .o{grid-row:1/3}}@media(min-width:1200px){.sq3.z3{grid-template:minmax(0,1fr)/minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}.sq3.z3 .o{grid-row:auto}}@media(max-width:480px){.mpk .sgz:has(>:nth-child(3)) button{font-size:13px;padding:0 4px}}
 .sqe.sgo{color:light-dark(#7d5813,#f3dc9a);font-weight:600}
+.lg1 .dzt{width:100%}.lg1 .dzt b{padding-right:44px}.tch.sur1{display:flex;align-items:center;gap:6px;width:auto;max-width:calc(100% - 8px);padding:0 12px 0 9px;background:#b81c28;font-size:14px;font-weight:700;line-height:1.2}.tch.sur1 svg{margin:0;flex:none}.lg1.grid .tch{top:4px;right:4px}.lg1.list .tch.sur1{top:auto;bottom:13px}.ac3 button{display:flex;align-items:center;justify-content:center;gap:7px}.ac3 svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -1375,7 +1376,7 @@ ${vuBar()}<div class="secs${pics ? " pics" : ""}">${legSec(L, pics)}</section>${
 </section>${cat("side", "Sideboard", 1, `${s} / ${NSIDE}`, s > NSIDE)}${K.side.length ? lot(K.side.sort(byVu), "side", n => D.side[n]) : `<p class="vide">${w1("addSide")[+matchMedia("(hover:hover)").matches]}</p>`}
 </section>${cat("bf", "Battlefields", 2, `${D.bf.length} / ${NBF}`)}${lot(K.bf, "bf", () => 1)}${D.bf.length < NBF ? `<button class="voir" data-only="Battlefield">${w1("seeBf")}</button>` : ""}
 </section>${cat("runes", "Runes", 2, `${NRUNE} / ${NRUNE}`)}${runeBox(L, D)}
-</section></div>${tmpDeck ? "" : `${online ? "" : viBox(D)}<div class="ac3"><button data-act="dup">${w1("dup")}</button><button data-act="del" class="${sureDel ? "sur1" : ""}">${w1(sureDel ? "sure" : "del")}</button></div>`}`;
+</section></div>${tmpDeck ? "" : `${online ? "" : viBox(D)}<div class="ac3"><button data-act="dup">${w1("dup")}</button><button data-act="del" class="${sureDel ? "sur1" : ""}">${BIN}${w1(sureDel ? "sure" : "del")}</button></div>`}`;
 if (tipN && !inDeck(tipN)) tip("");
 if (!$("dzb") || $("dzp").dataset.id !== D.id + lang + tmpDeck) {
 $("dzp").dataset.id = D.id + lang + tmpDeck;
@@ -1423,7 +1424,7 @@ if (d.act === "mu") { if (drawer()) close(); return nav("#side=" + dek.id); }
 if (d.act === "calc") { if (drawer()) close(); return nav("#labs=" + dek.id); } if (d.act === "stats") return openStats(); if (d.act === "share") return openShare();
 if (d.act === "keep") { const D = readDeck({ ...dek, id: "", vi: "", name: freeName(dek.name) }); DEKS.unshift(D); saveDeks(); toast(w1("kept")); if (drawer()) close(); return nav("#deck=" + D.id); }
 if (d.act === "dup") { const D = readDeck({ ...JSON.parse(JSON.stringify(dek)), id: "", vi: "", name: freeName(dek.name) }); DEKS.unshift(D); saveDeks(); toast(w1("dupd")(D.name)); if (drawer()) close(); return nav("#deck=" + D.id); }
-if (d.act === "del") { if (!sureDel) { sureDel = true; drawPanel(); $("dzb").querySelector("[data-act=del]").focus({ preventScroll: true }); return; } sureDel = false; DEKS = DEKS.filter(x => x !== dek); saveDeks(); cleanBg(); toast(w1("gone")); if (drawer()) close(); nav("#decks"); }
+if (d.act === "del") { if (!sureDel) { sureDel = true; drawPanel(); $("dzb").querySelector("[data-act=del]").focus({ preventScroll: true }); return; } sureDel = false; rmDeck(dek); if (drawer()) close(); nav("#decks"); }
 };
 $("dzp").addEventListener("input", e => { if (e.target.id === "dzn") { dek.name = e.target.value.trim().slice(0, 40) || LEG[dek.leg].tag; keepDek(); $("dzo").querySelector("b").textContent = dek.name; } });
 $("dzp").addEventListener("change", e => {
@@ -1438,7 +1439,11 @@ let vuD = "list", trSure = -1, TK = null; try { if (localStorage.getItem("rp-mes
 const deckOf = i => i && DEKS.find(x => x.id === i) || null, SIX = Object.keys(DOM).filter(d => d !== "Colorless"), ABC = ["A", "B", "C"];
 const trDom = o => Object.fromEntries(SIX.map(d => [d, o.d.flatMap((i, q) => deckOf(i) && LEG[deckOf(i).leg].d.includes(d) ? [ABC[q]] : [])]));
 const domIm = d => `<img src="${LOGOS[d]}" alt="${d}" title="${d}">`;
+const BIN = ico("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5");
 const dkSay = D => `${base(D)} / ${NMAIN} · ${w1(checkDeck(D).bad.length ? "wip" : "done")}`, dkVi = D => online ? "" : `<span class="vit" role="img" aria-label="${w1("vis")[D.vi || VISI[0]]}" title="${w1("vis").t} : ${w1("vis")[D.vi || VISI[0]]}">${viIco(D)}</span>`;
+let dkSure = ""; // deck dont la suppression attend une confirmation
+const rmDeck = D => { DEKS = DEKS.filter(x => x !== D); saveDeks(); cleanBg(); toast(w1("gone")); };
+const dkBox = D => { const on = dkSure === D.id, l = esc(w1(on ? "sure" : "del")); return `<div class="ts1">${dkTile(D)}<button class="tch${on ? " sur1" : ""}" data-rm="${esc(D.id)}" aria-label="${l} ${esc(D.name)}" title="${l}">${BIN}${on ? `<span>${l}</span>` : ""}</button></div>`; };
 const dkTile = (D, x = "") => { const L = LEG[D.leg], c = best(L.c); return vuD === "grid" ? `<button class="dki" data-open="${esc(D.id)}"><div class="im">${img(c)}</div><b>${x}${esc(D.name)}</b><small>${dkSay(D)}${dkVi(D)}</small></button>` : `<button class="dzt" data-open="${esc(D.id)}" data-leg="${esc(D.leg)}" style="--b:${DOM[L.d[L.d.length - 1]]}"><i data-art="${esc(c.id)}"></i><b>${x}${esc(D.name)}</b><small>${esc(D.leg)}</small><span>${dkSay(D)}${dkVi(D)}</span></button>`; };
 function trioBox(o, q) {
 const X = w1("tri"), M = trDom(o), dup = SIX.filter(d => M[d].length > 1), left = SIX.filter(d => !M[d].length), full = o.d.every(deckOf);
@@ -1448,7 +1453,7 @@ return `<section class="mcd trb" data-t1="${q}"><div class="trh"><input class="m
 }
 function drawList() {
 const X = w1("tri"), V = w1("vu"); tipM("");
-$("dzl").innerHTML = `<div class="lt1"><h2>${w1("mine")}</h2><button class="im1" data-new="imp">${w1("im").b}</button><button class="go1" data-new="1">${w1("new")}</button></div><div class="vu1 vud"><select id="dzvd" aria-label="${V.l.v}" title="${V.l.v}">${["list", "grid"].map(v => `<option value="${v}"${v === vuD ? " selected" : ""}>${V.v[v]}</option>`).join("")}</select></div>${cat("T:trios", X.t, 0, TRIOS.length)}<div class="mhd"><p class="nk">${X.note}</p><button class="im1" data-tq="add">${X.add}</button></div><div class="trs">${TRIOS.map(trioBox).join("")}</div></section>${cat("T:decks", X.decks, 1, DEKS.length)}<div class="lg1 ${vuD}">${DEKS.map(D => dkTile(D)).join("")}</div>${DEKS.length ? "" : `<p class="none">${w1("nodeck")}</p>`}</section>`;
+$("dzl").innerHTML = `<div class="lt1"><h2>${w1("mine")}</h2><button class="im1" data-new="imp">${w1("im").b}</button><button class="go1" data-new="1">${w1("new")}</button></div><div class="vu1 vud"><select id="dzvd" aria-label="${V.l.v}" title="${V.l.v}">${["list", "grid"].map(v => `<option value="${v}"${v === vuD ? " selected" : ""}>${V.v[v]}</option>`).join("")}</select></div>${cat("T:trios", X.t, 0, TRIOS.length)}<div class="mhd"><p class="nk">${X.note}</p><button class="im1" data-tq="add">${X.add}</button></div><div class="trs">${TRIOS.map(trioBox).join("")}</div></section>${cat("T:decks", X.decks, 1, DEKS.length)}<div class="lg1 ${vuD}">${DEKS.map(dkBox).join("")}</div>${DEKS.length ? "" : `<p class="none">${w1("nodeck")}</p>`}</section>`;
 strips($("dzl")); for (const x of $("dzl").querySelectorAll("[data-p]")) fill(x); frames();
 }
 const frames = (E = $("dzl")) => { const by = {}; for (const [x, w, h] of [...E.querySelectorAll(".dzt")].map(x => [x, x.clientWidth, x.clientHeight])) if (w) (by[w + "," + h] ||= []).push(x); for (const [a, ...L] of Object.values(by)) { cadre(a, [0, 0, 0, 0]); const c = a.querySelector(":scope > .cad"); for (const x of L) { const o = x.querySelector(":scope > .cad"); if (o?.dataset.k === c.dataset.k) continue; o?.remove(); x.append(c.cloneNode(true)); } } };
@@ -1458,6 +1463,9 @@ $("dzl").onclick = e => {
 const fo = e.target.closest("[data-fold]"); if (fo) return fold(fo.dataset.fold);
 const b = e.target.closest("button"); if (!b) return; const k = b.dataset.tq, q = +b.closest("[data-t1]")?.dataset.t1; tipM("");
 if (k !== "del" && trSure >= 0) trSure = -1;
+const rm = b.dataset.rm;
+if (rm) { const i = DEKS.findIndex(D => D.id === rm), sure = dkSure === rm; if (i < 0) return; dkSure = sure ? "" : rm; if (sure) rmDeck(DEKS[i]); drawList(); const A = $("dzl").querySelectorAll("[data-rm]"); return (A[Math.min(i, A.length - 1)] || $("dzl").querySelector("[data-new]"))?.focus({ preventScroll: true }); }
+if (dkSure) { dkSure = ""; if (!k && !b.dataset.new && !b.dataset.open) drawList(); }
 if (b.dataset.open) return nav("#deck=" + b.dataset.open);
 if (k === "add") { TRIOS.unshift({ n: "", d: ["", "", ""], p: -1 }); saveTrios(); drawList(); return trEl(0, ".mti"); }
 if (k === "po") { const o = TRIOS[q], i = +b.dataset.k1; o.p = o.p === i ? -1 : i; saveTrios(); drawList(); return trEl(q, `.tpo[data-k1="${i}"]`); }
