@@ -1,6 +1,6 @@
 // Réseau d'abord pour l'application (mises à jour automatiques). Sans réponse en 2 s, la page et tous ses fichiers viennent du cache.
 // Une image de carte ne change pas : déjà vue, elle vient de l'appareil sans repasser par le réseau.
-const APP = "app-v120", IMG = "img-v2";
+const APP = "app-v121", IMG = "img-v2";
 const FILES = ["./", "index.html", "polices.css", "cards.js", "bans.js", "logos.js", "manifest.webmanifest", "icon-192.png", "legal.html", "tete.webp"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(APP).then(c => c.addAll(FILES))); });
 // Les caches des anciennes versions sont supprimés, pour ne pas remplir l'appareil

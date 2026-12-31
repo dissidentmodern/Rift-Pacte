@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-fVifHwVHTRCgPPqp9Y0AUSgihUSA6H9hfX8pV9ZVQrE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-qCYqtmY5q8L3acN30V1ft6gdx0Yril6UfNgOKe33JOE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Rift Pacte bêta</title>
 <meta name="robots" content="noindex">
@@ -502,8 +502,9 @@ position:relative;isolation:isolate;background:linear-gradient(170deg,#ffd9bd,#f
 .sqe.sgo{color:light-dark(#7d5813,#f3dc9a);font-weight:600}
 .lg1 .dzt{width:100%}.lg1 .dzt b{padding-right:44px}.tch.sur1{display:flex;align-items:center;gap:6px;width:auto;max-width:calc(100% - 8px);padding:0 12px 0 9px;background:#b81c28;font-size:14px;font-weight:700;line-height:1.2}.tch.sur1 svg{margin:0;flex:none}.lg1.grid .tch{top:4px;right:4px}.lg1.list .tch.sur1{top:auto;bottom:13px}.ac3 button{display:flex;align-items:center;justify-content:center;gap:7px}.ac3 svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #dzb .ru.rk{grid-column:1/-1;gap:8px}.ru.rk>div{position:relative;display:block;background:none}.rk em{position:absolute;top:-4px;left:50%;z-index:1;translate:-50%;padding:1px 12px;border-radius:99px;background:#f3dc9a;color:#17191d;font:800 16px/24px "RP Nom",sans-serif;font-variant-numeric:lining-nums;white-space:nowrap}
-.rk .im img{width:100%;height:auto;filter:none}#dzb .rk button{position:absolute;bottom:4%;z-index:1;width:38px;height:38px;min-height:38px;border-radius:50%;background:#0f1115e6;color:#fff;box-shadow:0 0 0 1px #ffffff40}.rk button:first-of-type{left:5%}.rk button:last-of-type{right:5%}#dzb .rk button:disabled{opacity:.45}@media(pointer:coarse){#dzb .rk button{width:44px;height:44px;min-height:44px}}
+.rk .im img{width:100%;height:auto;filter:none}#dzb .rk button{position:absolute;bottom:4%;z-index:1;width:38px;height:38px;min-height:38px;border-radius:50%;background:#0f1115e6;color:#fff;box-shadow:0 0 0 1px #ffffff40}.rk [data-r1='-1']{left:5%}.rk [data-r1='1']{right:5%}#dzb .rk button:disabled{opacity:.45}@media(pointer:coarse){#dzb .rk button{width:44px;height:44px;min-height:44px}}
 @container (min-width:1200px){#dzb .secs.pics{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,5.86fr) minmax(0,2.04fr)}#dzb .secs.pics>[data-sec=bf]{grid-column:3;order:-2}#dzb .secs.pics>[data-sec=runes]{grid-column:4}}@container (min-width:640px){#dzb .secs.pics>[data-sec=runes]{margin-top:-2px}}@container (min-width:1200px){#dzb .secs.pics>[data-sec=bf]{margin-top:-2px}}
+#dzb .rk .vb{inset:4% 5% auto auto;display:grid;place-items:center;padding:0}#dzb .rk .vb svg{width:19px;height:19px}
 .tm0{display:grid;gap:10px;justify-items:center;padding:42px 16px;margin-bottom:14px;border-radius:14px;background:var(--panel)}.tm0 p{margin:0 0 6px;font:800 19px "RP Nom",sans-serif}.tm0 button{min-width:230px}
 #tmz .lt1{flex-wrap:wrap}#tmz .lt1 h2{min-width:0;overflow-wrap:anywhere}#tmz .lt1 .prm{margin-left:4px}.tlg{width:52px;height:52px;object-fit:contain;flex:none}.tlg.g{width:72px;height:72px;border-radius:12px;background:#0f1115}
 .tms{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.tmb{display:flex;align-items:center;gap:11px;padding:10px 12px;min-width:0;border-radius:12px;background:#0f1115;box-shadow:inset 0 0 0 1px #ffffff24;color:#fff}.tmb>div{min-width:0}.tmb b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 16px/1.3 "RP Nom",sans-serif}.tmb small{color:#f3dc9a;font-size:13px}
@@ -881,6 +882,7 @@ function draw() {
 if (dek) { S.leg = dek.leg; S.mode = "play"; S.fav = false; S.dom = S.dom.filter(d => LEG[S.leg].d.includes(d)); if (!S.dom.length) S.dom = [...LEG[S.leg].d]; }
 GONE = goneNow(); words = flat(S.q).split(/\s+/).filter(Boolean);
 res = CARDS.filter(c => test(c)).sort(cmp); shown = 0;
+if (S.pr.length === 1 && S.pr[0] === "Standard") { const vu = new Set(); res = res.filter(c => c.type !== "Rune" || !vu.has(c.n) && vu.add(c.n)); } // runes : rééditions identiques, une seule suffit
 near.disconnect();
 const L = LEG[S.leg], ln = L && esc(L.tag + ", " + S.leg);
 const std = L ? CARDS.filter(c => c.pr === "Standard" && fits(c, L) && c.tags.includes(L.tag)) : [];
@@ -1402,8 +1404,8 @@ return [...m.values()].sort((a, b) => a.o - b.o).map(g => [g.l, g.a]);
 }
 const rate = (n, V) => { const c = std1(n); if (V.r === "none" || c.e == null || !["Unit", "Spell", "Gear"].includes(c.type)) return null; const r = castAt(c, null, V.r === "second"), v = r?.v; if (v == null) return null; return { x: (v > 1 - 1e-9 ? 100 : Math.min(99, Math.round(v * 100))) + " %", low: v < .8, t: `${w1("vu").r[V.r]} : ${w1("turns").turn(r.turn)}, ${w1("cast").seen(r.n)}` }; };
 const rateB = (n, V) => { const r = rate(n, V); return r ? `<small class="tl${r.low ? " lo" : ""}" title="${esc(r.t)}">${r.x}</small>` : ""; }, rateT = (n, V, x = "") => { const r = rate(n, V); return r ? `${x ? x + " · " : ""}${r.x}` : x; };
-const runeIm = d => { const K = CARDS.filter(c => c.n === d + " Rune" && c.pr === "Standard"); return img(K.find(c => c.set === "OGN") || K[0]); }; // la rune de base d'Origins
-const runeBox = (L, D, pics) => `<div class="ru${pics ? " rk" : ""}">${L.d.map(d => `<div style="--c:${DOM[d]}">${pics ? `<div class="im">${runeIm(d)}</div>` : ""}<button data-rune="${d}" data-r1="-1" aria-label="${d} −1" ${D.runes[d] ? "" : "disabled"}>−</button>${pics ? `<em aria-hidden="true">× ${D.runes[d]}</em>` : `<span><img src="${LOGOS[d]}" alt="${d}"><b>${D.runes[d]}</b></span>`}<button data-rune="${d}" data-r1="1" aria-label="${d} +1" ${D.runes[d] < NRUNE ? "" : "disabled"}>+</button></div>`).join("")}</div>`;
+const runeIm = d => { const K = CARDS.filter(c => c.n === d + " Rune" && c.pr === "Standard"); return best(K.find(c => c.set === "OGN") || K[0]); }; // la rune de base d'Origins, ou la version préférée
+const runeBox = (L, D, pics) => `<div class="ru${pics ? " rk" : ""}">${L.d.map(d => `<div style="--c:${DOM[d]}">${pics ? `<div class="im">${img(runeIm(d))}</div>${verBtn(runeIm(d))}` : ""}<button data-rune="${d}" data-r1="-1" aria-label="${d} −1" ${D.runes[d] ? "" : "disabled"}>−</button>${pics ? `<em aria-hidden="true">× ${D.runes[d]}</em>` : `<span><img src="${LOGOS[d]}" alt="${d}"><b>${D.runes[d]}</b></span>`}<button data-rune="${d}" data-r1="1" aria-label="${d} +1" ${D.runes[d] < NRUNE ? "" : "disabled"}>+</button></div>`).join("")}</div>`;
 const cardIm = (n, z, q) => { const c = face(n); return `<div class="vi${c.l ? " l" : ""}" data-dn="${esc(n)}" data-dz="${z}"><button class="rn" data-see="${esc(n)}" aria-label="${esc(n)}${q > 1 ? " × " + q : ""}"><div class="im${c.l ? " l" : ""}">${img(c)}</div><span aria-hidden="true">${esc(n)}</span></button>${z === "bf" ? "" : `<em aria-hidden="true">${rateT(n, VU, "× " + q)}</em>`}<button data-dq="-1" data-dz="${z}" class="mo" aria-label="${esc(w1("minus")(n))}">−</button>${z === "bf" ? "" : `<button data-dq="1" data-dz="${z}" class="pl1" aria-label="${esc(w1("plus")(n, z))}">+</button>`}</div>`; };
 const legSec = (L, pics) => { const n = title(L.c), N = esc(n), c = best(L.c); return cat("leg", w1("zn").leg, 0, "1 / 1") + (pics ? `<div class="vi" data-dn="${N}"><button class="rn" data-see="${N}" aria-label="${N}"><div class="im">${img(c)}</div></button></div>` : `<div class="rw" data-dn="${N}"><i data-art="${esc(c.id)}"></i><button class="rn" data-see="${N}">${esc(L.tag + ", " + n)}</button></div>`); };
 function lot(names, z, q, grouped, V = VU, item = null, pre = "g:") {
@@ -1456,7 +1458,7 @@ const seeDeck = n => { tip(""); const K = deckCards(dek); only = [...new Set([de
 $("dzp").onclick = $("dzq").onclick = e => {
 const fo = e.target.closest("[data-fold]"); if (fo) return fold(fo.dataset.fold);
 if (e.target.closest("[data-sec=leg] [data-dn]")) return seeDeck(dek.leg);
-if (matchMedia("(hover:hover)").matches && !e.target.closest("[data-dq],[data-cho],[data-rune]")) {
+if (matchMedia("(hover:hover)").matches && !e.target.closest("[data-dq],[data-cho],[data-rune],[data-ver]")) {
 const r = e.target.closest(".rw,.vi"), u = e.target.closest(".ru>div");
 if (r) { const n = r.dataset.dn, z = zoneRow(r); e.shiftKey && kind(std1(n)) === "main" ? toOther(n, z) : change(n, z, 1); if (!e.detail) [...$("dzb").querySelectorAll(".rw,.vi")].find(x => x.dataset.dn === n && zoneRow(x) === z)?.querySelector(".rn").focus({ preventScroll: true }); return; }
 if (u) return runes(u.querySelector("[data-rune]").dataset.rune, 1);
@@ -1465,7 +1467,7 @@ const b = e.target.closest("button"); if (!b || onQ(e)) return; const d = b.data
 if (d.act !== "del" && sureDel) sureDel = false;
 if (b.id === "dzx") return close(); if (b.id === "dzo") return openDrawer();
 if (d.to) { zoneTo = d.to; refresh(); [...b.isConnected ? [] : (e.currentTarget.querySelectorAll(`[data-to=${d.to}]`))].forEach(x => x.focus({ preventScroll: true })); return; }
-if (d.see) return seeDeck(d.see); if (d.cho) return setCho(d.cho);
+if (d.ver) return openVer(d.ver); if (d.see) return seeDeck(d.see); if (d.cho) return setCho(d.cho);
 if (d.rune) { runes(d.rune, +d.r1); $("dzb").querySelector(`[data-rune=${d.rune}][data-r1="${d.r1}"]`).focus({ preventScroll: true }); return; }
 if (d.only) { if (drawer()) close(); S.type = [d.only]; S.sup = []; go(); return; }
 if (d.act === "mu") { if (drawer()) close(); return nav("#side=" + dek.id); }
