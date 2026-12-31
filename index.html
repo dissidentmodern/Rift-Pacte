@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-cAmu96b8aRztwztRbj9lPLZ3tDx/gILtAb3Kipm2Rdc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-+F5L9sodi+CNIwIPKI3BkscDrZBekjoKTKMvNXh7p4I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Rift Pacte</title>
 <meta name="robots" content="noindex">
@@ -1418,7 +1418,7 @@ const p = $("dzp").getBoundingClientRect(), r = row.getBoundingClientRect(), h =
 T.style.left = Math.max(8, p.left - T.offsetWidth - 16) + "px"; T.style.top = Math.max(8, Math.min(innerHeight - h - 8, r.top + r.height / 2 - h / 2)) + "px";
 }, () => {});
 }
-$("dzp").addEventListener("mouseover", e => { if (!matchMedia("(hover:hover)").matches) return; const r = e.target.closest(".rw,.vi"); tip(r ? r.dataset.dn : "", r); });
+$("dzp").addEventListener("mouseover", e => { if (!matchMedia("(hover:hover)").matches) return; const r = e.target.closest(".rw,.vi,.cands [data-cho]"); tip(r ? r.dataset.dn || r.dataset.cho : "", r); });
 $("dzp").addEventListener("mouseleave", () => tip("")); $("dzp").addEventListener("scroll", () => tip(""), true); addEventListener("scroll", () => tip(""), { passive: true });
 const drawer = () => $("dzp").classList.contains("open");
 const openDrawer = () => { $("dzp").classList.add("open"); document.body.style.overflow = "hidden"; $("dzo").setAttribute("aria-expanded", true); push(); };
