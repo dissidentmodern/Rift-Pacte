@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-Ma1V2ECfSFtQ6QfDduhakksaJlxzcwMjOQQGlqR3SKE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM=' 'sha256-cAmu96b8aRztwztRbj9lPLZ3tDx/gILtAb3Kipm2Rdc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Rift Pacte</title>
 <meta name="robots" content="noindex">
@@ -1479,7 +1479,7 @@ strips($("dzl")); for (const x of $("dzl").querySelectorAll("[data-p]")) fill(x)
 const frames = (E = $("dzl")) => { const by = {}; for (const [x, w, h] of [...E.querySelectorAll(".dzt")].map(x => [x, x.clientWidth, x.clientHeight])) if (w) (by[w + "," + h] ||= []).push(x); for (const [a, ...L] of Object.values(by)) { cadre(a, [0, 0, 0, 0]); const c = a.querySelector(":scope > .cad"); for (const x of L) { const o = x.querySelector(":scope > .cad"); if (o?.dataset.k === c.dataset.k) continue; o?.remove(); x.append(c.cloneNode(true)); } } };
 addEventListener("resize", () => { if (cv === "#decks") frames(); });
 const trEl = (q, x) => $("dzl").querySelector(`[data-t1="${q}"] ${x}`)?.focus({ preventScroll: true });
-$("dzl").onclick = e => {
+$("dzl").onclick = e => { if (e.target.closest("[data-ac]")) return; // boutons du compte : traités plus loin
 const fo = e.target.closest("[data-fold]"); if (fo) return fold(fo.dataset.fold);
 const b = e.target.closest("button"); if (!b) return; const k = b.dataset.tq, q = +b.closest("[data-t1]")?.dataset.t1; tipM("");
 if (k !== "del" && trSure >= 0) trSure = -1;
