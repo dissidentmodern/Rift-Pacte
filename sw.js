@@ -1,6 +1,6 @@
 // Réseau d'abord pour l'application (mises à jour automatiques). Sans réponse en 2 s, la page et tous ses fichiers viennent du cache.
 // Une image de carte ne change pas : déjà vue, elle vient de l'appareil sans repasser par le réseau.
-const APP = "app-v122", IMG = "img-v2";
+const APP = "app-v123", IMG = "img-v2";
 const FILES = ["./", "index.html", "polices.css", "cards.js", "bans.js", "logos.js", "manifest.webmanifest", "icon-192.png", "legal.html", "tete.webp"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(APP).then(c => c.addAll(FILES))); });
 // Les caches des anciennes versions sont supprimés, pour ne pas remplir l'appareil
@@ -8,7 +8,7 @@ self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promi
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return;
-  e.respondWith(u.pathname.endsWith(".webp") && u.pathname.includes("/i/") ? image(r) : app(r, e));
+  e.respondWith(u.pathname.endsWith(".webp") && /\/[ih]\//.test(u.pathname) ? image(r) : app(r, e));
 });
 const old = new Set(); // pages ouvertes depuis le cache : leurs fichiers en viennent aussi, pour ne pas mélanger deux versions
 self.addEventListener("message", e => { if (e.data === "old?" && old.has(e.source.id)) e.source.postMessage("old"); });
