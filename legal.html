@@ -2,64 +2,48 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vJnqG52U2ee6goWoJEaFICGs0imTw5DPbq/vSXDEQuM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-KKP7pkjUPaldYrC157+9hU/MnfXi85EmPj2Kp4z3Py0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Conditions et confidentialité – Rift Pacte</title>
-<meta name="darkreader-lock">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17191d">
 <meta name="robots" content="noindex">
+<title>Rift Pacte</title>
 <link rel="icon" href="icon-192.png">
-<script>try { const m = localStorage.getItem("rp-theme"); if (m) document.documentElement.dataset.mode = m; } catch (e) {}</script>
-<link rel="stylesheet" href="polices.css">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ebe7de,#17191d);--ink:light-dark(#17191d,#f1f2f4)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-body{margin:auto;max-width:640px;padding:20px 16px 48px;background:var(--bg);color:var(--ink);font:16px/1.55 "RP Interface",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:inherit}h1{font-size:26px;line-height:1.2;margin:28px 0 8px}h2{font-size:18px;margin:24px 0 4px}p{margin:6px 0}hr{margin:40px 0;border:0;border-top:1px solid #8b919c}
-/* Le choix fait avec le bouton passe avant tout réglage extérieur */
-:root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}
-</style>
+<style>html{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:#17191d;color:#f2f2f2;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{width:min(440px,100%);padding:24px;border-radius:18px;background:#1d2026;box-shadow:inset 0 0 0 1px #d6a44c;text-align:center}img{width:72px;height:72px;border-radius:16px}h1{margin:12px 0 8px;font-size:24px;line-height:1.25}p{margin:0 0 14px;color:#c9ccd2}b{color:#f3dc9a}button,.b{display:block;width:100%;min-height:48px;margin-top:10px;padding:12px;border:0;border-radius:12px;background:#f3dc9a;color:#17191d;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}button.s{background:#2a2e36;color:#f2f2f2}button:focus-visible,.b:focus-visible{outline:3px solid #9ecbff;outline-offset:2px}[hidden]{display:none!important}small{display:block;margin-top:12px;color:#a9adb5}</style>
 </head>
 <body>
-<p><a href="./">Retour aux cartes</a> · <a href="#en">English</a></p>
-<h1>Conditions d'utilisation</h1>
-<p>Dernière mise à jour : 31 décembre 2026.</p>
-<h2>Le service</h2>
-<p>Rift Pacte est une bibliothèque de cartes avec un deckbuilder pour Riftbound, gratuite, sans publicité et sans achat. Aucun compte n'est nécessaire ; la page de bêta-test propose un compte facultatif. C'est un projet de fan, non commercial.</p>
-<h2>Riot Games</h2>
-<p>Ce projet n'est ni approuvé ni sponsorisé par Riot Games. Riftbound, les cartes, leurs textes et leurs illustrations appartiennent à Riot Games. Le projet ne reflète pas les opinions de Riot Games. Riot Games et ses marques sont des marques, déposées ou non, de Riot Games, Inc.</p>
-<h2>Exactitude</h2>
-<p>Les données peuvent contenir des erreurs ou être en retard sur les dernières publications. En tournoi, seuls les documents officiels et les arbitres font foi. Le service est fourni en l'état, sans garantie de disponibilité.</p>
-<h2>Utilisation</h2>
-<p>Tu peux utiliser l'application librement pour un usage personnel. Elle peut être modifiée ou arrêtée à tout moment, notamment à la demande de Riot Games.</p>
-<h1>Confidentialité</h1>
-<h2>Données collectées par l'application</h2>
-<p>Aucune si tu n'ouvres pas de compte. Il n'y a ni cookie, ni outil de mesure d'audience.</p>
-<h2>Compte facultatif (page de bêta-test)</h2>
-<p>Un compte demande seulement un pseudo : ni nom, ni e-mail, ni mot de passe. Une clé secrète est créée sur ton appareil et n'est jamais envoyée au serveur.</p>
-<p>Avant l'envoi, ton appareil chiffre tes decks, tes matchups, tes trios, tes cartes favorites, tes champions et versions préférés, et ton profil s'il est privé. Nous ne pouvons pas les lire. Le serveur connaît en clair : ton pseudo, ton avatar, ton profil si tu le rends public, le jour de création du compte, le nombre et la taille des éléments sauvegardés et la date de leur dernier changement.</p>
-<p>Si tu perds ta clé, personne ne peut la refaire ni récupérer tes données. Tu peux supprimer ton compte à tout moment depuis ton profil : tout ce qui est sur le serveur est alors effacé. Des copies de sécurité et des journaux techniques peuvent subsister quelque temps chez l'hébergeur.</p>
-<p>Le serveur est fourni par Supabase, Inc. et les données sont stockées à Paris. Supabase peut enregistrer l'adresse IP des appareils qui s'y connectent. Voir la <a href="https://supabase.com/privacy">politique de confidentialité de Supabase</a>.</p>
-<h2>Données gardées sur ton appareil</h2>
-<p>Tes derniers filtres et tes filtres par défaut, tes cartes favorites et leur rangement (main deck ou sideboard), le champion choisi pour chaque légende, tes versions préférées des cartes, la langue, le mode jour ou nuit, le thème de couleurs, l'affichage en sections, la taille des cartes, la qualité des images et les images déjà vues, l'épinglage, le score, les noms et les légendes des joueurs de ta dernière partie, tes decks (avec leurs noms, leurs réglages d'affichage, tes plans et tes notes de matchups, tes séquences), tes trios de decks, ta clé secrète si tu ouvres un compte, les équipes et les amis d'essai de la page de bêta-test, l'image de fond que tu importes pour un deck, et enfin les pages et images déjà vues pour l'usage hors ligne. Sans compte, elles restent sur ton appareil. Un lien de partage ou un QR code contient le deck lui-même (cartes, et nom du deck pour le lien), jamais tes matchups ni tes séquences, et il n'est enregistré sur aucun serveur. Pour les supprimer, efface les données du site dans ton navigateur.</p>
-<h2>Hébergement</h2>
-<p>Le site est hébergé par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, téléphone +1 877 448 4820. GitHub peut enregistrer l'adresse IP des visiteurs pour des raisons de sécurité. Voir la <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité de GitHub</a>.</p>
-<h2>Contact</h2>
-<p><a href="https://github.com/dissidentmodern/Rift-Pacte/issues">Ouvrir un message sur GitHub</a>. Ces messages sont publics.</p>
-<hr>
-<div lang="en" id="en">
-<h1>Terms of use</h1>
-<p>Last updated: December 31, 2026.</p>
-<p>Rift Pacte is a free, non-commercial fan-made card library and deckbuilder for Riftbound. It has no ads or purchases. No account is needed; the beta test page offers an optional one.</p>
-<p>Rift Pacte was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
-<p>Rift Pacte isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
-<p>Card data may contain errors or be out of date. At events, only official documents and judges are authoritative. The service is provided as is, for personal use, and may change or stop at any time, including at Riot Games' request.</p>
-<h1>Privacy policy</h1>
-<p>The app collects no data if you don't open an account. It uses no cookies or analytics.</p>
-<p>Optional account (beta test page): it only asks for a player name, no real name, email or password. A secret key is created on your device and is never sent to the server. Before sending, your device encrypts your decks, matchups, trios, favorite cards, preferred Champions and versions, and your profile if it is private. We can't read them. The server knows, unencrypted: your player name, your avatar, your profile if you make it public, the day the account was created, how many items are saved, their size and when they last changed. If you lose your key, nobody can make it again or recover your data. You can delete your account at any time from your profile: everything on the server is then erased. Backups and technical logs may remain for some time with the host. The server is provided by Supabase, Inc. and the data is stored in Paris, France. Supabase may log the IP address of connecting devices. See the <a href="https://supabase.com/privacy">Supabase privacy policy</a>.</p>
-<p>Your last and default filters, favorite cards and how you sorted them (main deck or sideboard), the Champion you picked for each Legend, your favorite card versions, chosen language, light or dark mode, color theme, section display, card size, image quality and the images you have already seen, pinned cards, the score, player names and Legends of your last game, your decks (with their names, display settings, matchup plans and notes, sequences), your deck trios, your secret key if you open an account, the trial teams and friends of the beta test page, the background image you import for a deck, and pages and images you have already viewed, are stored on your device, and only there if you have no account. A share link or QR code contains the deck itself (its cards, plus the deck name for the link), never your matchups or sequences, and is not saved on any server. Clear the site data in your browser to delete them.</p>
-<p>The site is hosted on GitHub Pages: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, phone +1 877 448 4820. GitHub may log visitors' IP addresses for security purposes. See the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
-<p>Contact: <a href="https://github.com/dissidentmodern/Rift-Pacte/issues">open an issue on GitHub</a>. Issues are public.</p>
-</div>
+<main>
+<img src="icon-192.png" alt="">
+<h1 id="h"></h1><p id="p"></p>
+<button id="go" hidden></button><button id="alt" class="s" hidden></button><a class="b" id="lk" hidden></a>
+<small id="n"></small>
+</main>
+<noscript><p><a href="https://riftpacte.com/">riftpacte.com</a></p></noscript>
+<script>
+// Le site a changé d'adresse. Cette page transmet les données de l'appareil à la nouvelle adresse, d'une fenêtre à l'autre, sans serveur
+let L = "en"; try { L = localStorage.getItem("rp-langue") || (/^fr/.test(navigator.language) ? "fr" : "en"); } catch (e) {} const fr = L === "fr"; document.documentElement.lang = fr ? "fr" : "en"; const $ = i => document.getElementById(i);
+const NEW = "https://riftpacte.com", page = (location.pathname.split("/").pop() || "").replace(/^index\.html$/, ""), dest = (page === "beta.html" ? page : "") + location.hash;
+// L'ancienne copie hors ligne ne sert plus
+try { navigator.serviceWorker?.getRegistrations().then(r => r.forEach(x => x.unregister())); caches.keys().then(k => k.forEach(x => caches.delete(x))); } catch (e) {}
+const ls = {}; let gone = false; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^rp-[a-z-]+$/.test(k)) ls[k] = localStorage.getItem(k); } gone = !!ls["rp-parti"]; delete ls["rp-parti"]; } catch (e) {}
+const full = k => { const v = ls[k]; return !!v && !/^(\[\]|\{\}|null)$/.test(v); }, some = ["rp-decks", "rp-trios", "rp-favoris", "rp-favoris-legendes", "rp-favoris-side", "rp-champions", "rp-versions", "rp-compte", "rp-teams", "rp-score", "rp-filtres-defaut"].some(full);
+if (gone || !some) location.replace(NEW + "/" + dest);
+else {
+  $("h").textContent = fr ? "Rift Pacte a changé d'adresse" : "Rift Pacte has moved";
+  $("p").innerHTML = fr ? "Le site est maintenant sur <b>riftpacte.com</b>. Tes decks et tes réglages te suivent." : "The site is now at <b>riftpacte.com</b>. Your decks and settings come with you.";
+  $("go").textContent = fr ? "Continuer avec mes decks" : "Continue with my decks"; $("alt").textContent = fr ? "Ça n'a pas marché ? Essayer autrement" : "Didn't work? Try another way"; $("n").textContent = fr ? "Pense à changer ton favori. Si tu avais ajouté le site à ton écran d'accueil, ajoute-le à nouveau depuis la nouvelle adresse." : "Remember to update your bookmark. If the site was on your home screen, add it again from the new address."; $("go").hidden = false;
+  // Images de fond choisies par le joueur
+  let img = []; try { const q = indexedDB.open("rp-images", 1); q.onupgradeneeded = () => q.result.createObjectStore("fonds"); q.onsuccess = () => { const b = q.result, s = b.transaction("fonds").objectStore("fonds"), k = s.getAllKeys(), v = s.getAll(); v.onsuccess = () => { img = k.result.map((x, i) => [x, v.result[i]]); b.close(); }; }; } catch (e) {}
+  let w = null, t = 0;
+  addEventListener("message", e => {
+    if (e.origin !== NEW || !w || e.source !== w) return;
+    if (e.data === "pret") w.postMessage({ rp: 1, ls, img, dest }, NEW);
+    if (e.data === "ok") { clearTimeout(t); try { localStorage.setItem("rp-parti", "1"); } catch (x) {} $("h").textContent = fr ? "C'est fait" : "All done"; $("p").textContent = fr ? "Tes decks sont sur riftpacte.com. Tu peux fermer cet onglet." : "Your decks are on riftpacte.com. You can close this tab."; $("go").hidden = $("alt").hidden = true; $("lk").hidden = false; $("lk").href = NEW + "/" + dest; $("lk").textContent = fr ? "Ouvrir riftpacte.com" : "Open riftpacte.com"; }
+  });
+  $("go").onclick = () => { w = open(NEW + "/reprise.html", "_blank"); clearTimeout(t); t = setTimeout(() => { $("alt").hidden = false; }, w ? 8000 : 0); };
+  // Secours : dans l'adresse elle-même, sans la clé secrète du compte
+  $("alt").onclick = async () => { const o = { ...ls }; delete o["rp-compte"]; delete o["rp-synchro"]; let s = JSON.stringify({ ls: o, dest }); if (s.length > 4e6) { delete o["rp-teams"]; s = JSON.stringify({ ls: o, dest }); } const b = new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer()); let x = ""; for (const c of b) x += String.fromCharCode(c); location.href = NEW + "/reprise.html#" + btoa(x).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, ""); };
+}
+</script>
 </body>
 </html>
