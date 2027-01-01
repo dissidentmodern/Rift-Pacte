@@ -1,24 +1,30 @@
-**Les vraies équipes arrivent sur la bêta**
-https://riftpacte.com/beta.html, onglet Team
+**Rift Pacte, bêta : les nouveautés à tester**
+https://riftpacte.com/beta.html
 
-Jusqu'ici, les équipes restaient sur ton appareil. Maintenant, elles sont partagées entre les joueurs. Les équipes d'exemple disparaissent.
+**Matchups**
+- Nouvelle colonne « Aveugle » : la manche 1, sans sideboard, avec ton battlefield
+- Colonnes « 1er » et « 2nd » : choisis les cartes qui sortent et qui entrent, puis vérifie le total après l'échange
+- Sur PC, passe la souris sur un battlefield ou un champion : la carte s'affiche en grand
 
-**À tester quand vous avez le temps**
-- Créer une équipe et inviter quelqu'un avec un code (il marche une seule fois, pendant 7 jours)
-- Partager un deck et choisir qui peut le modifier
-- Envoyer une suggestion, l'accepter, la refuser, annuler la réponse
-- Nommer un second, retirer un membre, changer de capitaine
-- Ajouter un ami, bloquer un joueur
-- Utiliser le même compte sur ton PC et ton téléphone
+**Labs**
+- Séquences : onglets Aveugle, 1er et 2nd, avec le texte de ton battlefield
+- Les taux de lancement sont maintenant ici, dans « Lancer ses cartes à temps »
 
-Les decks d'équipe sont chiffrés : seuls les membres peuvent les lire.
+**Decks**
+- Affichage et visibilité sont derrière l'engrenage
+- Dupliquer est dans Exporter, Supprimer est en rouge en haut
 
-**Ce qui change pour tout le monde**
-- Le compte est ouvert sur https://riftpacte.com : un pseudo et une clé secrète, sans e-mail
-- Il faut un compte pour enregistrer ses decks. Sans compte, le deckbuilder marche, mais le deck disparaît quand tu fermes la page
-- Tes decks déjà sur ton appareil ne sont pas effacés : crée un compte pour continuer à les modifier
-- Team, Labs et Matchups sont sur la bêta uniquement pour l'instant
+**Team**
+- « + Suggestion » : choisis tes cartes, relis, ajoute une note, envoie
+- Sur un deck partagé, le bouton Suggestions montre une pastille rouge quand une suggestion est en attente
+- Accepte une suggestion, et refuses-en une autre
 
-**Garde bien ta clé secrète** : si tu la perds, personne ne peut la refaire.
+**Profil**
+- L'illustration de ta légende favorite s'affiche en fond dans « Voir mon profil »
+
+**À essayer en priorité**
+1. Faire un plan « Aveugle », fermer la page, revenir : est-il toujours là ?
+2. Envoyer une suggestion à un coéquipier, qui la refuse
+3. Si tu as un iPhone : ajouter le site à l'écran d'accueil et refaire les deux essais
 
 Un souci ? Dis-le dans rapport-bug avec le modèle de ton appareil, ton navigateur et ce que tu faisais. Ne mets jamais ta clé secrète dans un message ou une capture. Merci !
