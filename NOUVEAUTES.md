@@ -1,13 +1,16 @@
-**Rift Pacte : des images de cartes bien plus nettes**
-Les cartes s'affichent maintenant avec les images officielles de Riot, presque deux fois plus grandes. Une image légère apparaît d'abord, puis la belle prend sa place. Déjà vue, une image reste sur ton appareil : elle revient tout de suite, même hors ligne.
+**Rift Pacte a une nouvelle adresse : https://riftpacte.com**
+La bêta est maintenant sur https://riftpacte.com/beta.html
 
-**Le choix est dans les réglages (roue dentée), « Images des cartes »**
-- Auto : images plus légères en données mobiles ou si la connexion est lente
-- Belles : toujours les plus nettes
-- Légères : moins de données
-- « Vider les images gardées » libère la place sur ton appareil
+**Pour garder tes decks**
+- Ouvre l'ancienne adresse sur chaque appareil où tu as des decks
+- Appuie sur « Continuer avec mes decks » : tes decks, favoris et réglages arrivent sur le nouveau site
+- Si rien ne se passe, choisis « Ça n'a pas marché ? Essayer autrement »
 
-**À tester**
-- Est-ce que ça reste fluide sur ton téléphone quand tu fais défiler les cartes ?
-- L'image d'un deck enregistrée est-elle plus nette ?
-Un souci ? Dis-le dans rapport-bug avec le modèle de ton appareil. Merci !
+Tes decks ne sont pas effacés de l'ancienne adresse.
+
+**Ensuite**
+- Change ton favori
+- Si le site était sur ton écran d'accueil, ajoute-le à nouveau depuis riftpacte.com
+- Si tu as un compte et que ta clé est dans un gestionnaire de mots de passe, ajoute-lui la nouvelle adresse
+
+Un souci ? Dis-le dans rapport-bug avec le modèle de ton appareil et ton navigateur. Merci !
